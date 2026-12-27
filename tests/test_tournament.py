@@ -34,14 +34,14 @@ def test_generate_splits_stratified_two_families() -> None:
 def test_generate_splits_single_family_self_play() -> None:
     rng = random.Random(0)
     splits = generate_splits(
-        family_names=["neon_deterministic"],
+        family_names=["baseline_deterministic"],
         num_players=5,
         split_mode="stratified",
         matches_per_split=4,
         num_matches=0,
         rng=rng,
     )
-    assert splits == [{"neon_deterministic": 5}] * 4
+    assert splits == [{"baseline_deterministic": 5}] * 4
 
 
 def test_generate_splits_random_guarantees_each_family() -> None:
@@ -68,8 +68,8 @@ def test_build_variant_matrix_produces_8_variants() -> None:
 
 def test_tournament_deterministic_vs_neural_across_variants() -> None:
     families = {
-        "neon_det": DeterministicAdaptiveBot,
-        "neon_nn": OnlineNeuralBot,
+        "baseline_det": DeterministicAdaptiveBot,
+        "baseline_nn": OnlineNeuralBot,
     }
     for cfg in build_variant_matrix(num_players=5, num_rounds=15, cap_value=50.0):
         tcfg = TournamentConfig(
@@ -81,11 +81,11 @@ def test_tournament_deterministic_vs_neural_across_variants() -> None:
         results = run_tournament(families, tcfg)
         assert len(results) == 4
         summary = summarize_tournament(results)
-        assert summary["neon_det"].forfeit_rate == 0.0
-        assert summary["neon_nn"].forfeit_rate == 0.0
-        assert summary["neon_det"].hook_error_rate == 0.0
-        assert summary["neon_nn"].hook_error_rate == 0.0
-        assert 1.0 <= summary["neon_det"].mean_rank <= 5.0
+        assert summary["baseline_det"].forfeit_rate == 0.0
+        assert summary["baseline_nn"].forfeit_rate == 0.0
+        assert summary["baseline_det"].hook_error_rate == 0.0
+        assert summary["baseline_nn"].hook_error_rate == 0.0
+        assert 1.0 <= summary["baseline_det"].mean_rank <= 5.0
 
 
 def test_tournament_runs_and_summarizes_baselines() -> None:

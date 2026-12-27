@@ -8,7 +8,7 @@ from lupi_arena.types import GameConfig, GameMode, HistoryVisibility, RoundResul
 
 
 class DeterministicAdaptiveBot(BaseBot):
-    family_name = "neon_deterministic"
+    family_name = "baseline_deterministic"
 
     def __init__(self, player_id: int, config: GameConfig, seed: int) -> None:
         super().__init__(player_id, config, seed)

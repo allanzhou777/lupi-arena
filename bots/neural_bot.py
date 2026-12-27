@@ -24,7 +24,7 @@ class MLPWeights:
 
 
 class OnlineNeuralBot(BaseBot):
-    family_name = "neon_neural"
+    family_name = "baseline_neural"
 
     INPUT_DIM = 8
     HIDDEN_DIM = 16
@@ -250,7 +250,7 @@ def _make_trained_seat_cls(
     collector: list[OnlineNeuralBot],
 ) -> type[OnlineNeuralBot]:
     class _TrainedSeat(OnlineNeuralBot):
-        family_name = "neon_neural_train"
+        family_name = "baseline_neural_train"
 
         def __init__(self, player_id: int, config: GameConfig, seed: int) -> None:
             super().__init__(

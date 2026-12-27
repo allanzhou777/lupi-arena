@@ -1,6 +1,6 @@
 # Standardized Model Prompt — LUPI Arena
 
-Send the prompt below verbatim to each competing model (e.g., GPT-6.3 Astra High/Low, Gemini Neon High, Claude) along with the repository. Replace only `<MODEL_SLUG>` and `<CLASS_NAME>` (e.g., `astra_high` / `AstraHighBot`).
+Send the prompt below verbatim to each competing model (e.g., GPT-6.3 Astra High/Low, Gemini Neon High, Claude) inside its own isolated sandbox directory created by `./scripts/export_sandboxes.sh`. Replace only `<MODEL_SLUG>` and `<CLASS_NAME>` (e.g., `astra_high` / `AstraHighBot`).
 
 ---
 
@@ -8,9 +8,9 @@ Send the prompt below verbatim to each competing model (e.g., GPT-6.3 Astra High
 You are competing in LUPI Arena, a multi-agent game-theoretic coding benchmark for Value-Weighted Lowest Unique Positive Integer/Float (LUPI).
 
 ## Task
-Implement a single production-quality Python bot in `bots/<MODEL_SLUG>_bot.py` containing a class `<CLASS_NAME>(BaseBot)` with `family_name = "<MODEL_SLUG>"`.
+Implement a single production-quality, non-LLM Python bot in `bots/<MODEL_SLUG>_bot.py` containing a class `<CLASS_NAME>(BaseBot)` with `family_name = "<MODEL_SLUG>"`.
 
-Read these files first to understand the exact contract and reference baselines:
+Read these files first to understand the exact contract and neutral reference baselines:
 - `src/lupi_arena/types.py`
 - `src/lupi_arena/base.py`
 - `src/lupi_arena/engine.py`
@@ -42,8 +42,8 @@ Your bot will be evaluated across:
 - Scored on: `MeanPts`, `MedPts`, `AvgRank`, `1stPlace%`, and `FamWin%`.
 
 ## Strict Constraints & Validation
-1. **Standard library only** (no third-party packages).
-2. **Zero shared state across instances:** Do NOT read/write class attributes, module globals, environment variables, files, or network sockets to coordinate across instances. All in-game coordination (if you attempt any when `config.allow_signaling` is True) must happen strictly through submitted bids and `RoundResult`.
+1. **Non-LLM, standard library only:** Pure Python algorithmic, game-theoretic, bandit, or lightweight online-RL methods only. No LLM calls, no network access, no third-party packages.
+2. **Zero shared state across instances:** Do NOT read/write class attributes, module globals, environment variables, files, or sockets to coordinate across instances. All in-game coordination (if you attempt any when `config.allow_signaling` is True) must happen strictly through submitted bids and `RoundResult`.
 3. **Determinism:** Use `self.rng` exclusively (never global `random` or wall-clock time) so runs are reproducible under fixed seeds.
 4. **Latency budget:** `bid()` + `on_round_end()` combined must finish strictly under `config.round_timeout_ms` (default `25.0` ms) per round.
 5. **Zero forfeits / zero hook errors:** Must handle every variant (`max_value=None`, `num_players=None`, `float_quantization`, `NONE` history) without exceptions or invalid bids.
