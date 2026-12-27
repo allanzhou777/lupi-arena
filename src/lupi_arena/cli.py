@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import importlib
 import inspect
+import json
 import sys
 from pathlib import Path
 
@@ -68,19 +69,20 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--time-seed", action="store_true")
     parser.add_argument("--all-variants", action="store_true")
     parser.add_argument("--by-split", action="store_true")
+    parser.add_argument("--output", type=Path, default=None)
     parser.add_argument(
         "--validate",
         action="store_true",
-        help="Run contract & isolation validation on each supplied bot and exit.",
+        help="Run static anti-cheat, contract, and isolation validation on each bot.",
     )
     return parser
 
 
-def _run_and_print(
+def _run_and_collect(
     families: dict[str, type[BaseBot]],
     game_cfg: GameConfig,
     args: argparse.Namespace,
-) -> None:
+) -> dict[str, object]:
     tourney_cfg = TournamentConfig(
         game=game_cfg,
         split_mode=args.split_mode,
@@ -90,6 +92,7 @@ def _run_and_print(
     )
     results = run_tournament(families, tourney_cfg)
     overall = summarize_tournament(results)
+    by_split = summarize_by_split(results) if len(families) > 1 else {}
 
     print(
         f"\n=== LUPI Arena | {game_cfg.variant_label} | "
@@ -97,11 +100,23 @@ def _run_and_print(
     )
     print(format_summary_table(overall))
 
-    if args.by_split and len(families) > 1:
+    if args.by_split and by_split:
         print("\n--- Breakdown by seat split ---")
-        for split_label, split_summary in summarize_by_split(results).items():
+        for split_label, split_summary in by_split.items():
             print(f"\n[{split_label}]")
             print(format_summary_table(split_summary))
+
+    return {
+        "variant": game_cfg.variant_label,
+        "num_players": game_cfg.num_players,
+        "num_rounds": game_cfg.num_rounds,
+        "matches": len(results),
+        "overall": {k: v.to_dict() for k, v in overall.items()},
+        "by_split": {
+            split_label: {k: v.to_dict() for k, v in split_summary.items()}
+            for split_label, split_summary in by_split.items()
+        },
+    }
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -127,6 +142,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if all_ok else 1
 
     history_vis = HistoryVisibility(args.history)
+    payloads: list[dict[str, object]] = []
 
     if args.all_variants:
         configs = build_variant_matrix(
@@ -137,19 +153,23 @@ def main(argv: list[str] | None = None) -> int:
             float_quantization=args.quantization,
         )
         for cfg in configs:
-            _run_and_print(families, cfg, args)
-        return 0
+            payloads.append(_run_and_collect(families, cfg, args))
+    else:
+        game_cfg = GameConfig(
+            mode=GameMode(args.mode),
+            num_players=args.players,
+            num_rounds=args.rounds,
+            max_value=None if args.unbounded else args.max_value,
+            float_quantization=args.quantization,
+            hide_num_players=args.hide_num_players,
+            history_visibility=history_vis,
+        )
+        payloads.append(_run_and_collect(families, game_cfg, args))
 
-    game_cfg = GameConfig(
-        mode=GameMode(args.mode),
-        num_players=args.players,
-        num_rounds=args.rounds,
-        max_value=None if args.unbounded else args.max_value,
-        float_quantization=args.quantization,
-        hide_num_players=args.hide_num_players,
-        history_visibility=history_vis,
-    )
-    _run_and_print(families, game_cfg, args)
+    if args.output is not None:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(payloads, indent=2) + "\n", encoding="utf-8")
+
     return 0
 
 

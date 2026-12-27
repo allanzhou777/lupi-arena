@@ -5,16 +5,9 @@ from typing import ClassVar
 
 import pytest
 
-from bots.baselines import (
-    EmpiricalBestResponseBot,
-    GeometricDecayBot,
-    MinValueBot,
-    UniformRandomBot,
-)
-from bots.deterministic_bot import DeterministicAdaptiveBot
-from bots.neural_bot import OnlineNeuralBot, train_self_play
+from bots.baselines import FixedMidBot, MinValueBot, UniformRandomBot
 from lupi_arena.base import BaseBot
-from lupi_arena.engine import run_match, score_round, validate_bid
+from lupi_arena.engine import OPAQUE_ID_MAX, OPAQUE_ID_MIN, run_match, score_round, validate_bid
 from lupi_arena.types import (
     MAX_FINITE_BID,
     MAX_FINITE_INT_BID,
@@ -23,7 +16,7 @@ from lupi_arena.types import (
     HistoryVisibility,
     RoundResult,
 )
-from lupi_arena.validator import validate_bot_class
+from lupi_arena.validator import check_source_file, validate_bot_class
 
 
 def make_fixed_bot(value: object, name: str = "fixed") -> type[BaseBot]:
@@ -90,8 +83,9 @@ def test_float_quantization_collision() -> None:
     assert pts == pytest.approx(5.0)
 
 
-def test_hide_num_players_and_history_visibility() -> None:
+def test_hide_num_players_uses_opaque_ids_and_respects_visibility() -> None:
     observed_configs: list[GameConfig] = []
+    observed_ids: list[int] = []
     observed_results: list[RoundResult] = []
 
     class SpyBot(BaseBot):
@@ -100,16 +94,18 @@ def test_hide_num_players_and_history_visibility() -> None:
         def __init__(self, player_id: int, config: GameConfig, seed: int) -> None:
             super().__init__(player_id, config, seed)
             observed_configs.append(config)
+            observed_ids.append(player_id)
 
         def bid(self, round_index: int) -> int:
-            return self.player_id + 1
+            return (self.player_id % 9) + 1
 
         def on_round_end(self, result: RoundResult) -> None:
-            if self.player_id == 0:
+            if self.player_id == observed_ids[0]:
                 observed_results.append(result)
 
     for vis in HistoryVisibility:
         observed_configs.clear()
+        observed_ids.clear()
         observed_results.clear()
         cfg = GameConfig(
             mode=GameMode.INTEGER,
@@ -121,24 +117,26 @@ def test_hide_num_players_and_history_visibility() -> None:
         )
         run_match([("spy", SpyBot)] * 3, cfg, seed=7, shuffle_seats=False)
         assert all(c.num_players is None for c in observed_configs)
+        assert all(OPAQUE_ID_MIN <= pid <= OPAQUE_ID_MAX for pid in observed_ids)
+        assert len(set(observed_ids)) == 3
+
         r0 = observed_results[0]
         if vis == HistoryVisibility.FULL:
             assert len(r0.bids) == 3
             assert len(r0.anonymous_bids) == 3
-            assert r0.winning_bid == 1
         elif vis == HistoryVisibility.ANONYMIZED:
             assert r0.bids == {}
-            assert r0.anonymous_bids == (1, 2, 3)
-            assert r0.winning_bid == 1
+            assert len(r0.anonymous_bids) == 3
         elif vis == HistoryVisibility.WINNER_ONLY:
             assert r0.bids == {}
             assert r0.anonymous_bids == ()
-            assert r0.winning_bid == 1
+            assert list(r0.cumulative_scores.keys()) == [observed_ids[0]]
         elif vis == HistoryVisibility.NONE:
             assert r0.bids == {}
             assert r0.anonymous_bids == ()
             assert r0.winning_bid is None
             assert r0.points_awarded == 0.0
+            assert list(r0.cumulative_scores.keys()) == [observed_ids[0]]
 
 
 def test_run_match_cartel_lockout() -> None:
@@ -156,20 +154,62 @@ def test_run_match_cartel_lockout() -> None:
     assert res.final_scores[4] == 0.0
 
 
-def test_hook_errors_are_recorded() -> None:
+def test_init_error_and_hook_error_tracking() -> None:
+    class BrokenInitBot(BaseBot):
+        family_name = "bad_init"
+
+        def __init__(self, player_id: int, config: GameConfig, seed: int) -> None:
+            super().__init__(player_id, config, seed)
+            raise RuntimeError("init boom")
+
+        def bid(self, round_index: int) -> int:
+            return 1
+
     class BadHookBot(BaseBot):
         family_name = "bad_hook"
 
         def bid(self, round_index: int) -> int:
-            return 1
+            return 2
 
         def on_round_end(self, result: RoundResult) -> None:
             raise ValueError("broken hook")
 
     cfg = GameConfig(mode=GameMode.INTEGER, num_players=2, num_rounds=3, max_value=10)
-    res = run_match([("bad", BadHookBot), ("ok", make_fixed_bot(2, "ok"))], cfg, seed=0, shuffle_seats=False)
-    assert res.hook_errors[0] == 3
-    assert res.hook_errors[1] == 0
+    res = run_match(
+        [("bad_init", BrokenInitBot), ("bad_hook", BadHookBot)],
+        cfg,
+        seed=0,
+        shuffle_seats=False,
+    )
+    assert 0 in res.init_errors
+    assert res.forfeit_counts[0] == 3
+    assert res.hook_errors[1] == 3
+    assert res.final_scores[1] == 6.0
+
+
+def test_hard_timeout_terminates_infinite_loop() -> None:
+    class HangBot(BaseBot):
+        family_name = "hang"
+
+        def bid(self, round_index: int) -> int:
+            while True:
+                pass
+
+    cfg = GameConfig(
+        mode=GameMode.INTEGER,
+        num_players=2,
+        num_rounds=1,
+        max_value=10,
+        round_timeout_ms=10.0,
+    )
+    res = run_match(
+        [("hang", HangBot), ("ok", make_fixed_bot(5, "ok"))],
+        cfg,
+        seed=0,
+        shuffle_seats=False,
+    )
+    assert res.forfeit_counts[0] == 1
+    assert res.final_scores[1] == 5.0
 
 
 def test_validator_catches_shared_class_state() -> None:
@@ -181,26 +221,29 @@ def test_validator_catches_shared_class_state() -> None:
             self.shared_log.append(self.player_id)
             return 1
 
-    report = validate_bot_class(CheatingBot, num_players=3, num_rounds=5)
+    report = validate_bot_class(CheatingBot, num_players=3, num_rounds=5, check_source=False)
     assert not report.passed
     assert any("class-level" in msg for msg in report.failures)
 
 
-def test_all_shipped_bots_pass_validator() -> None:
-    for bot_cls in (
-        MinValueBot,
-        UniformRandomBot,
-        GeometricDecayBot,
-        EmpiricalBestResponseBot,
-        DeterministicAdaptiveBot,
-        OnlineNeuralBot,
-    ):
+def test_ast_checker_catches_forbidden_imports_and_builtins(tmp_path) -> None:
+    bad_file = tmp_path / "bad_bot.py"
+    bad_file.write_text(
+        "import os\nimport random\nfrom lupi_arena.base import BaseBot\n"
+        "class BadBot(BaseBot):\n"
+        "    family_name = 'bad'\n"
+        "    def bid(self, round_index: int) -> int:\n"
+        "        open('x')\n"
+        "        return random.randint(1, 5)\n",
+        encoding="utf-8",
+    )
+    violations = check_source_file(bad_file)
+    assert any("os" in v for v in violations)
+    assert any("open" in v for v in violations)
+    assert any("random.randint" in v for v in violations)
+
+
+def test_all_shipped_baselines_pass_validator() -> None:
+    for bot_cls in (MinValueBot, FixedMidBot, UniformRandomBot):
         report = validate_bot_class(bot_cls, num_players=5, num_rounds=10)
         assert report.passed, f"{bot_cls.__name__} failed: {report.failures}"
-
-
-def test_neural_offline_self_play_training() -> None:
-    cfg = GameConfig(mode=GameMode.INTEGER, num_players=5, num_rounds=10, max_value=50)
-    weights = train_self_play(cfg, episodes=3, seed=99)
-    assert len(weights.w1) == OnlineNeuralBot.HIDDEN_DIM
-    assert len(weights.w2) == OnlineNeuralBot.NUM_ACTIONS

@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+import contextlib
 import math
 import random
+import signal
+import threading
 import time
 from collections import Counter
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterator, Mapping, Sequence
 
 from lupi_arena.base import BaseBot
 from lupi_arena.types import (
@@ -18,6 +21,40 @@ from lupi_arena.types import (
 )
 
 SEAT_SEED_MIXER = 0x9E3779B97F4A7C15
+OPAQUE_ID_MIN = 100_000
+OPAQUE_ID_MAX = 999_999
+HARD_TIMEOUT_MULTIPLIER = 4.0
+MIN_HARD_TIMEOUT_SECONDS = 0.05
+
+
+class _HardTimeoutError(TimeoutError):
+    pass
+
+
+def _alarm_handler(signum: int, frame: object) -> None:
+    raise _HardTimeoutError("hard timeout exceeded")
+
+
+@contextlib.contextmanager
+def _hard_deadline(timeout_ms: float) -> Iterator[None]:
+    can_use_alarm = (
+        hasattr(signal, "setitimer")
+        and hasattr(signal, "SIGALRM")
+        and threading.current_thread() is threading.main_thread()
+    )
+    if not can_use_alarm:
+        yield
+        return
+
+    seconds = max(MIN_HARD_TIMEOUT_SECONDS, (timeout_ms / 1000.0) * HARD_TIMEOUT_MULTIPLIER)
+    prev_handler = signal.getsignal(signal.SIGALRM)
+    signal.signal(signal.SIGALRM, _alarm_handler)
+    signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0.0)
+        signal.signal(signal.SIGALRM, prev_handler)
 
 
 def validate_bid(value: object, config: GameConfig) -> tuple[int | float | None, str | None]:
@@ -128,8 +165,18 @@ def _build_bot_round_view(
     )
 
 
-def _derive_seat_seed(match_rng: random.Random, seat_id: int) -> int:
-    return match_rng.randrange(0, 2**63) ^ ((seat_id + 1) * SEAT_SEED_MIXER)
+def _derive_seat_seed(match_rng: random.Random, seat_index: int) -> int:
+    return match_rng.randrange(0, 2**63) ^ ((seat_index + 1) * SEAT_SEED_MIXER)
+
+
+def _assign_seat_ids(
+    num_players: int,
+    hide_num_players: bool,
+    match_rng: random.Random,
+) -> list[int]:
+    if not hide_num_players:
+        return list(range(num_players))
+    return match_rng.sample(range(OPAQUE_ID_MIN, OPAQUE_ID_MAX + 1), k=num_players)
 
 
 def run_match(
@@ -149,21 +196,36 @@ def run_match(
     if shuffle_seats:
         match_rng.shuffle(ordered_specs)
 
+    seat_ids = _assign_seat_ids(config.num_players, config.hide_num_players, match_rng)
     bot_config = config.for_bot_view()
     seat_families: dict[int, str] = {}
-    bots: dict[int, BaseBot] = {}
-    for pid, (family, bot_cls) in enumerate(ordered_specs):
-        seat_families[pid] = family
-        bots[pid] = bot_cls(
-            player_id=pid,
-            config=bot_config,
-            seed=_derive_seat_seed(match_rng, pid),
-        )
+    bots: dict[int, BaseBot | None] = {}
+    init_errors: dict[int, str] = {}
 
-    cumulative_scores: dict[int, float] = {pid: 0.0 for pid in bots}
-    round_wins: dict[int, int] = {pid: 0 for pid in bots}
-    forfeit_counts: dict[int, int] = {pid: 0 for pid in bots}
-    hook_errors: dict[int, int] = {pid: 0 for pid in bots}
+    for idx, (pid, (family, bot_cls)) in enumerate(zip(seat_ids, ordered_specs, strict=True)):
+        seat_families[pid] = family
+        seat_seed = _derive_seat_seed(match_rng, idx)
+        t0 = time.perf_counter()
+        try:
+            with _hard_deadline(config.init_timeout_ms):
+                instance = bot_cls(player_id=pid, config=bot_config, seed=seat_seed)
+        except Exception as exc:
+            bots[pid] = None
+            init_errors[pid] = f"init exception: {type(exc).__name__}: {exc}"
+            continue
+        elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        if elapsed_ms > config.init_timeout_ms:
+            bots[pid] = None
+            init_errors[pid] = (
+                f"init timeout: {elapsed_ms:.2f}ms > {config.init_timeout_ms:.2f}ms"
+            )
+            continue
+        bots[pid] = instance
+
+    cumulative_scores: dict[int, float] = {pid: 0.0 for pid in seat_ids}
+    round_wins: dict[int, int] = {pid: 0 for pid in seat_ids}
+    forfeit_counts: dict[int, int] = {pid: 0 for pid in seat_ids}
+    hook_errors: dict[int, int] = {pid: 0 for pid in seat_ids}
     rounds: list[RoundResult] = []
 
     for r in range(config.num_rounds):
@@ -172,10 +234,19 @@ def run_match(
         forfeits: dict[int, str] = {}
         bid_elapsed_ms: dict[int, float] = {}
 
-        for pid, bot in bots.items():
+        for pid in seat_ids:
+            bot = bots[pid]
+            if bot is None:
+                forfeits[pid] = init_errors[pid]
+                forfeit_counts[pid] += 1
+                all_bids[pid] = None
+                bid_elapsed_ms[pid] = 0.0
+                continue
+
             t0 = time.perf_counter()
             try:
-                raw_bid = bot.bid(r)
+                with _hard_deadline(config.round_timeout_ms):
+                    raw_bid = bot.bid(r)
             except Exception as exc:
                 forfeits[pid] = f"exception: {type(exc).__name__}: {exc}"
                 forfeit_counts[pid] += 1
@@ -220,11 +291,15 @@ def run_match(
         )
         rounds.append(full_result)
 
-        for pid, bot in bots.items():
+        for pid in seat_ids:
+            bot = bots[pid]
+            if bot is None:
+                continue
             bot_view = _build_bot_round_view(full_result, pid, config.history_visibility)
             t0 = time.perf_counter()
             try:
-                bot.on_round_end(bot_view)
+                with _hard_deadline(config.round_timeout_ms):
+                    bot.on_round_end(bot_view)
             except Exception:
                 hook_errors[pid] += 1
                 continue
@@ -239,6 +314,7 @@ def run_match(
         round_wins=round_wins,
         forfeit_counts=forfeit_counts,
         hook_errors=hook_errors,
+        init_errors=init_errors,
         rounds=tuple(rounds),
         seed=effective_seed,
     )

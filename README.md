@@ -1,8 +1,8 @@
 # LUPI Arena
 
-A Python benchmark harness for **Value-Weighted Lowest Unique Positive Integer / Float (LUPI)** bots across all **8 core variants** (`integer/float` × `capped/unbounded` × `known/masked N`) and **4 history visibility modes** (`full`, `anonymized`, `winner_only`, `none`).
+A production benchmark harness for **Value-Weighted Lowest Unique Positive Integer / Float (LUPI)** bots across all **8 core variants** (`integer/float` × `capped/unbounded` × `known/masked N`) and **4 history visibility modes** (`full`, `anonymized`, `winner_only`, `none`).
 
-All bots must be **non-LLM** at runtime (pure Python algorithmic, game-theoretic, or lightweight RL/bandit approaches — no LLM API calls or network access).
+Designed for **pure analytical / game-theoretic non-LLM bots** (standard library only, no offline RL training or neural network loops).
 
 ## Quickstart
 
@@ -11,26 +11,18 @@ uv sync
 uv run pytest
 ```
 
-## 1. Self-Play Check (5 Clones of a Single Baseline, Wall-Clock Seeded)
+Validate the trivial baselines:
 
 ```bash
-uv run lupi-arena \
-  --bot bots.deterministic_bot:DeterministicAdaptiveBot \
-  --players 5 --rounds 200 --matches-per-split 5 --time-seed
+uv run lupi-arena --validate \
+  --bot bots.baselines:MinValueBot \
+  --bot bots.baselines:FixedMidBot \
+  --bot bots.baselines:UniformRandomBot
 ```
 
-## 2. Deterministic vs. Online Neural Baseline Across All 8 Variants
+## Isolated Model Evaluation Workflow (No Cross-Model Leakage)
 
-```bash
-uv run lupi-arena \
-  --bot bots.deterministic_bot:DeterministicAdaptiveBot \
-  --bot bots.neural_bot:OnlineNeuralBot \
-  --players 5 --rounds 150 --matches-per-split 5 --all-variants
-```
-
-## 3. Isolated Model Evaluation Workflow (No Cross-Model Leakage)
-
-Export clean copies of `main` without `.git` so no model can inspect another model's bot or git history:
+Export clean snapshots of `main` without `.git` so no model can inspect another model's bot or git history:
 
 ```bash
 ./scripts/export_sandboxes.sh astra_high astra_low neon_high claude
@@ -46,19 +38,21 @@ uv run lupi-arena --validate \
 uv run lupi-arena \
   --bot bots.astra_high_bot:AstraHighBot \
   --bot bots.neon_high_bot:NeonHighBot \
-  --players 5 --rounds 200 --matches-per-split 10 --all-variants --by-split
+  --players 5 --rounds 200 --matches-per-split 10 \
+  --all-variants --by-split --output results/astra_vs_neon.json
 ```
 
 ## CLI Flags
 
 - `--mode {integer,float}`
 - `--unbounded` (removes `max_value` cap, up to `1e150`)
-- `--hide-num-players` (masks `num_players` from bots)
+- `--hide-num-players` (masks `num_players` and assigns opaque random `player_id`s)
 - `--history {full,anonymized,winner_only,none}`
 - `--quantization 0.01` (optional float grid)
 - `--time-seed` (wall-clock `time.time_ns()` seeding + per-seat position mixing)
 - `--all-variants` (runs all 8 core variants)
 - `--by-split` (per-composition breakdown: `1v4`, `2v3`, `3v2`, `4v1`)
-- `--validate` (contract, reproducibility, and shared-state isolation check)
+- `--output <path.json>` (structured JSON results export with mean, SE, median, rank)
+- `--validate` (AST anti-cheat, contract, reproducibility, and class/module shared-state checks)
 
-See [`PLAN.md`](PLAN.md) for the game-theoretic specification and [`PROMPT.md`](PROMPT.md) for the standardized authoring prompt.
+See [`PLAN.md`](PLAN.md) for the game-theoretic spec and [`PROMPT.md`](PROMPT.md) for the standardized model prompt.

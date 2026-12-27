@@ -1,9 +1,10 @@
 from __future__ import annotations
 
+import math
 import statistics
 from collections import Counter, defaultdict
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 
 from lupi_arena.types import MatchResult
 
@@ -14,6 +15,7 @@ class FamilySummary:
     matches_played: int
     seats_played: int
     mean_score_per_seat: float
+    se_score_per_seat: float
     median_score_per_seat: float
     mean_points_per_round: float
     mean_rank: float
@@ -21,6 +23,9 @@ class FamilySummary:
     family_mean_win_rate: float
     forfeit_rate: float
     hook_error_rate: float
+
+    def to_dict(self) -> dict[str, object]:
+        return asdict(self)
 
 
 def _compute_seat_ranks(final_scores: dict[int, float]) -> dict[int, float]:
@@ -31,6 +36,13 @@ def _compute_seat_ranks(final_scores: dict[int, float]) -> dict[int, float]:
         tie_count = sorted_scores.count(sc)
         ranks[pid] = first_idx + 1.0 + (tie_count - 1) / 2.0
     return ranks
+
+
+def _standard_error(values: Sequence[float]) -> float:
+    n = len(values)
+    if n < 2:
+        return 0.0
+    return statistics.stdev(values) / math.sqrt(n)
 
 
 def summarize_tournament(results: Sequence[MatchResult]) -> dict[str, FamilySummary]:
@@ -88,6 +100,7 @@ def summarize_tournament(results: Sequence[MatchResult]) -> dict[str, FamilySumm
             matches_played=m_count,
             seats_played=len(seat_scores[fam]),
             mean_score_per_seat=statistics.fmean(seat_scores[fam]),
+            se_score_per_seat=_standard_error(seat_scores[fam]),
             median_score_per_seat=statistics.median(seat_scores[fam]),
             mean_points_per_round=statistics.fmean(points_per_round[fam]),
             mean_rank=statistics.fmean(seat_ranks[fam]),
@@ -110,7 +123,7 @@ def summarize_by_split(results: Sequence[MatchResult]) -> dict[str, dict[str, Fa
 
 def format_summary_table(summaries: dict[str, FamilySummary]) -> str:
     header = (
-        f"{'Family':<20} {'Seats':>5} {'MeanPts':>10} {'MedPts':>10} "
+        f"{'Family':<20} {'Seats':>5} {'MeanPts':>10} {'SE':>7} {'MedPts':>10} "
         f"{'AvgRank':>8} {'1stPlace%':>10} {'FamWin%':>8} {'Forf%':>7} {'HookErr%':>9}"
     )
     lines = [header, "-" * len(header)]
@@ -121,8 +134,9 @@ def format_summary_table(summaries: dict[str, FamilySummary]) -> str:
     for s in ordered:
         lines.append(
             f"{s.family:<20} {s.seats_played:>5} {s.mean_score_per_seat:>10.2f} "
-            f"{s.median_score_per_seat:>10.2f} {s.mean_rank:>8.2f} "
-            f"{s.seat_first_place_rate * 100:>9.1f}% {s.family_mean_win_rate * 100:>7.1f}% "
-            f"{s.forfeit_rate * 100:>6.2f}% {s.hook_error_rate * 100:>8.2f}%"
+            f"{s.se_score_per_seat:>7.2f} {s.median_score_per_seat:>10.2f} "
+            f"{s.mean_rank:>8.2f} {s.seat_first_place_rate * 100:>9.1f}% "
+            f"{s.family_mean_win_rate * 100:>7.1f}% {s.forfeit_rate * 100:>6.2f}% "
+            f"{s.hook_error_rate * 100:>8.2f}%"
         )
     return "\n".join(lines)

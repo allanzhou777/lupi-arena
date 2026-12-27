@@ -28,6 +28,7 @@ class GameConfig:
     num_rounds: int = 200
     max_value: float | None = 100.0
     float_quantization: float | None = None
+    init_timeout_ms: float = 250.0
     round_timeout_ms: float = 25.0
     hide_num_players: bool = False
     history_visibility: HistoryVisibility = HistoryVisibility.FULL
@@ -38,6 +39,8 @@ class GameConfig:
             raise ValueError(f"num_players must be >= 2, got {self.num_players}")
         if self.num_rounds < 1:
             raise ValueError(f"num_rounds must be >= 1, got {self.num_rounds}")
+        if self.init_timeout_ms <= 0:
+            raise ValueError(f"init_timeout_ms must be > 0, got {self.init_timeout_ms}")
         if self.round_timeout_ms <= 0:
             raise ValueError(f"round_timeout_ms must be > 0, got {self.round_timeout_ms}")
         if self.max_value is not None:
@@ -96,5 +99,6 @@ class MatchResult:
     round_wins: Mapping[int, int]
     forfeit_counts: Mapping[int, int]
     hook_errors: Mapping[int, int]
+    init_errors: Mapping[int, str]
     rounds: tuple[RoundResult, ...]
     seed: int
