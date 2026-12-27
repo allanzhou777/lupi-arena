@@ -28,7 +28,7 @@ Export clean snapshots of `main` without `.git` so no model can inspect another 
 ./scripts/export_sandboxes.sh astra_high astra_low neon_high claude
 ```
 
-This creates `/tmp/lupi-eval-<model>` for each model. Run each model inside its own directory using [`PROMPT.md`](PROMPT.md), then copy only `bots/<model>_bot.py` back into `lupi-arena/bots/`, validate, and run the tournament:
+This creates `/tmp/lupi-eval-<model>` for each model. Run each model inside its own directory using [`PROMPT.md`](PROMPT.md), recording its full development trace into [`transcripts/<model>.log`](transcripts/README.md) from the outer shell (so no model can read sibling traces). Then copy only `bots/<model>_bot.py` back into `lupi-arena/bots/`, validate, and run the tournament:
 
 ```bash
 uv run lupi-arena --validate \
