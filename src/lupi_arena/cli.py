@@ -149,18 +149,15 @@ def main(argv: list[str] | None = None) -> int:
             num_players=args.players,
             num_rounds=args.rounds,
             cap_value=args.max_value,
-            history_visibility=history_vis,
-            float_quantization=args.quantization,
         )
         for cfg in configs:
             payloads.append(_run_and_collect(families, cfg, args))
     else:
         game_cfg = GameConfig(
-            mode=GameMode(args.mode),
+            mode=GameMode.INTEGER,
             num_players=args.players,
             num_rounds=args.rounds,
             max_value=None if args.unbounded else args.max_value,
-            float_quantization=args.quantization,
             hide_num_players=args.hide_num_players,
             history_visibility=history_vis,
         )

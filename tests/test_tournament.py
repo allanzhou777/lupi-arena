@@ -60,9 +60,10 @@ def test_generate_splits_random_guarantees_each_family() -> None:
         assert sum(s.values()) == 5
 
 
-def test_build_variant_matrix_produces_8_variants() -> None:
+def test_build_variant_matrix_produces_8_integer_variants() -> None:
     configs = build_variant_matrix(num_players=5, num_rounds=20, cap_value=100.0)
     assert len(configs) == 8
+    assert all(c.mode == GameMode.INTEGER for c in configs)
     assert len({c.variant_label for c in configs}) == 8
 
 
@@ -113,12 +114,12 @@ def test_cli_json_output(tmp_path) -> None:
     assert set(payload[0]["overall"].keys()) == {"baseline_min", "baseline_uniform"}
 
 
-def test_float_min_value_bot_zero_forfeits() -> None:
+def test_unbounded_integer_tournament_zero_forfeits() -> None:
     families = {
         "min": MinValueBot,
         "uniform": UniformRandomBot,
     }
-    cfg = GameConfig(mode=GameMode.FLOAT, num_players=5, num_rounds=15, max_value=100)
+    cfg = GameConfig(mode=GameMode.INTEGER, num_players=5, num_rounds=15, max_value=None)
     tcfg = TournamentConfig(game=cfg, split_mode="random", num_matches=6, seed=1)
     results = run_tournament(families, tcfg)
     summary = summarize_tournament(results)

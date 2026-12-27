@@ -25,22 +25,19 @@ def build_variant_matrix(
     num_players: int = 5,
     num_rounds: int = 200,
     cap_value: float = 100.0,
-    history_visibility: HistoryVisibility = HistoryVisibility.FULL,
-    float_quantization: float | None = None,
 ) -> list[GameConfig]:
     configs: list[GameConfig] = []
-    for mode in (GameMode.INTEGER, GameMode.FLOAT):
-        for max_val in (cap_value, None):
-            for hide_n in (False, True):
+    for max_val in (cap_value, None):
+        for hide_n in (False, True):
+            for hist in (HistoryVisibility.FULL, HistoryVisibility.NONE):
                 configs.append(
                     GameConfig(
-                        mode=mode,
+                        mode=GameMode.INTEGER,
                         num_players=num_players,
                         num_rounds=num_rounds,
                         max_value=max_val,
-                        float_quantization=float_quantization if mode == GameMode.FLOAT else None,
                         hide_num_players=hide_n,
-                        history_visibility=history_visibility,
+                        history_visibility=hist,
                     )
                 )
     return configs

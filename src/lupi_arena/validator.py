@@ -10,7 +10,7 @@ from pathlib import Path
 from lupi_arena.base import BaseBot
 from lupi_arena.engine import run_match
 from lupi_arena.tournament import build_variant_matrix
-from lupi_arena.types import GameConfig, GameMode, HistoryVisibility
+from lupi_arena.types import GameConfig, GameMode
 
 FORBIDDEN_MODULES: frozenset[str] = frozenset(
     {
@@ -150,23 +150,6 @@ def validate_bot_class(
             failures.append(f"{cfg.variant_label}: {total_forfeits} bid forfeits")
         if total_hook_errors > 0:
             failures.append(f"{cfg.variant_label}: {total_hook_errors} hook errors/timeouts")
-
-    for vis in HistoryVisibility:
-        cfg = GameConfig(
-            mode=GameMode.INTEGER,
-            num_players=num_players,
-            num_rounds=num_rounds,
-            max_value=100.0,
-            hide_num_players=True,
-            history_visibility=vis,
-        )
-        res = run_match([(name, bot_cls)] * num_players, cfg, seed=202)
-        if (
-            res.init_errors
-            or sum(res.forfeit_counts.values()) > 0
-            or sum(res.hook_errors.values()) > 0
-        ):
-            failures.append(f"visibility={vis.value}: non-zero init/bid/hook errors")
 
     repro_cfg = GameConfig(mode=GameMode.INTEGER, num_players=3, num_rounds=20, max_value=50.0)
     run_a = run_match([(name, bot_cls)] * 3, repro_cfg, seed=777)
