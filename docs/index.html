@@ -48,54 +48,64 @@
         </table>
       </div>
 
-      <details class="matrix-details" id="heatmap-section">
-        <summary>Pairwise Win-Rate Matrix</summary>
+      <div class="matrix-block" id="heatmap-section">
+        <div class="matrix-head">
+          <h3>Pairwise Win-Rate Matrix</h3>
+          <p class="matrix-caption">
+            <strong>Row (Winner) ↓ vs. Column (Loser) →</strong> — cell shows % of matches where the row model beat the column model.
+            <span class="swatch-inline swatch-win"></span> &gt;50% Row wins
+            <span class="swatch-inline swatch-loss"></span> &lt;50% Column wins
+          </p>
+        </div>
         <div class="table-wrap" id="heatmap-container"></div>
-      </details>
+      </div>
     </section>
 
     <section id="replays" class="section">
-      <div class="section-head">
+      <div class="section-head center-text">
         <h2>Match Replays</h2>
-        <p class="muted">Inspect past games round by round and watch cumulative scores evolve over time.</p>
+        <p class="muted">Watch past games round by round as cumulative scores change over time.</p>
       </div>
 
-      <div class="replay-controls">
-        <select id="replay-select" aria-label="Select match replay"></select>
-        <div class="replay-btns">
-          <button class="btn" id="btn-play">Play</button>
-          <button class="btn" id="btn-step">Step</button>
-          <button class="btn" id="btn-reset">Reset</button>
+      <div class="replay-panel">
+        <div class="replay-controls">
+          <select id="replay-select" aria-label="Select match replay"></select>
+          <div class="replay-btns">
+            <button class="btn" id="btn-play">Play</button>
+            <button class="btn" id="btn-step">Step</button>
+            <button class="btn" id="btn-reset">Reset</button>
+          </div>
         </div>
+
         <div class="scrubber-wrap">
           <input type="range" id="round-slider" min="1" max="150" value="150" />
           <span class="mono" id="round-label">Round 150 / 150</span>
         </div>
-      </div>
 
-      <p class="arena-desc" id="replay-subtitle"></p>
+        <p class="arena-desc center-text" id="replay-subtitle"></p>
 
-      <div class="chart-wrap">
-        <svg id="score-chart" viewBox="0 0 840 280" preserveAspectRatio="xMidYMid meet"></svg>
-      </div>
+        <div class="chart-wrap">
+          <svg id="score-chart" viewBox="0 0 840 290" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
 
-      <div class="legend" id="replay-legend"></div>
+        <div class="legend" id="replay-legend"></div>
 
-      <div class="round-summary" id="round-summary"></div>
+        <div class="round-summary center-text" id="round-summary"></div>
 
-      <div class="table-wrap">
-        <table class="data-table compact-table">
-          <thead>
-            <tr>
-              <th>Seat</th>
-              <th>Model</th>
-              <th class="num">Round Bid</th>
-              <th class="num">Outcome</th>
-              <th class="num">Cumulative Score</th>
-            </tr>
-          </thead>
-          <tbody id="replay-round-body"></tbody>
-        </table>
+        <div class="table-wrap">
+          <table class="data-table compact-table">
+            <thead>
+              <tr>
+                <th class="center">Rank</th>
+                <th>Model</th>
+                <th class="center">Round Bid</th>
+                <th class="center">Outcome</th>
+                <th class="center">Cumulative Score</th>
+              </tr>
+            </thead>
+            <tbody id="replay-round-body"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -126,13 +136,13 @@
       </div>
       <div class="prose">
         <p>
-          <strong>Value-Weighted Lowest Unique Positive Integer (LUPI)</strong> is an <em>N</em>-player simultaneous-move game. In each round, every seat submits a positive integer between <code>1</code> and a finite cap <code>M</code>. Among all <strong>unique</strong> bids submitted that round, the smallest unique integer wins points <strong>equal to its own value</strong>; every other player receives <code>0</code>. If no bid is unique, everyone receives <code>0</code>.
+          <strong>Value-Weighted Lowest Unique Positive Integer (LUPI)</strong> is an <em>N</em>-player simultaneous-move game. In each round, every model submits a positive integer between <code>1</code> and a finite cap <code>M</code>. Among all <strong>unique</strong> bids submitted that round, the smallest unique integer wins points <strong>equal to its own value</strong>; every other player receives <code>0</code>. If no bid is unique, everyone receives <code>0</code>.
         </p>
         <p>
-          For example, if 5 seats submit <code>1, 2, 2, 5, 100</code>, the seat that bid <code>1</code> wins <code>1</code> point. If they submit <code>1, 1, 3, 3, 100</code>, both <code>1</code> and <code>3</code> collide, so the seat that bid <code>100</code> wins <code>100</code> points.
+          For example, if 5 players submit <code>1, 2, 2, 5, 100</code>, the player who bid <code>1</code> wins <code>1</code> point. If they submit <code>1, 1, 3, 3, 100</code>, both <code>1</code> and <code>3</code> collide, so the player who bid <code>100</code> wins <code>100</code> points.
         </p>
         <p>
-          Because full bid history is visible after every round, strong bots must balance equilibrium bidding, opponent modeling, collision sniping, and (in multi-seat matchups) either covert clone coordination or counter-coalition defense. Ratings are computed using a <strong>Bradley-Terry Elo</strong> model over stratified mirrored splits with 95% bootstrap confidence intervals.
+          With full bid history visible after every round, models must balance equilibrium bidding, opponent modeling, and collision sniping. Focusing on <strong>10-Player Arenas (0 clones)</strong> and the <strong>1v1 Matrix</strong> isolates direct exploitation and game-theoretic adaptation from clone-collusion cartels. Ratings use a <strong>Bradley-Terry Elo</strong> model with 95% bootstrap confidence intervals.
         </p>
       </div>
     </section>

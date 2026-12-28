@@ -1,5 +1,5 @@
 let DATA = null;
-let currentArena = "overall";
+let currentArena = "melee_10p_100";
 let currentSort = "elo";
 let currentReplay = null;
 let currentRound = 1;
@@ -20,24 +20,36 @@ const PALETTE = [
 
 function getArenaObj(key) {
   if (key === "overall") return DATA.overall;
-  if (key === "grand_melee") return DATA.grand_melee;
   return DATA.arenas[key];
+}
+
+function matrixCellStyle(wr) {
+  const diff = wr - 50;
+  if (Math.abs(diff) < 1.5) {
+    return "background:#f3f4f6;color:#374151;";
+  }
+  const intensity = Math.min(1, Math.abs(diff) / 42);
+  const alpha = (0.14 + 0.44 * intensity).toFixed(2);
+  if (diff > 0) {
+    return `background:rgba(22, 163, 74, ${alpha});color:#052e16;`;
+  }
+  return `background:rgba(220, 38, 38, ${alpha});color:#450a0a;`;
 }
 
 function renderMeta() {
   const nModels = Object.keys(DATA.models).length;
-  const nMatches = DATA.overall.total_matches + DATA.grand_melee.total_matches;
+  const nMatches = DATA.overall.total_matches;
+  const nArenas = Object.keys(DATA.arenas).length;
   document.getElementById("meta-line").textContent =
-    `${nModels} models · ${nMatches.toLocaleString()} matches · 5 integer arenas · updated ${DATA.generated_at}`;
+    `${nModels} models · ${nMatches.toLocaleString()} matches · ${nArenas} integer arenas · updated ${DATA.generated_at}`;
   document.getElementById("footer-meta").textContent =
     `${DATA.rules_summary} · ${DATA.generated_at}`;
 }
 
 function renderTabs() {
   const tabs = [
-    { id: "overall", label: "Overall" },
     ...Object.values(DATA.arenas).map((a) => ({ id: a.arena_id, label: a.title })),
-    { id: "grand_melee", label: DATA.grand_melee.title },
+    { id: "overall", label: "Overall" },
   ];
   const el = document.getElementById("arena-tabs");
   el.innerHTML = tabs
@@ -60,47 +72,8 @@ function renderArena() {
   document.getElementById("arena-subtitle").textContent =
     `${arena.subtitle} (${arena.total_matches.toLocaleString()} matches)`;
 
-  const sortToggle = document.getElementById("sort-toggle");
-  const heatmapSection = document.getElementById("heatmap-section");
   const head = document.getElementById("leaderboard-head");
   const body = document.getElementById("leaderboard-body");
-
-  if (currentArena === "grand_melee") {
-    sortToggle.style.display = "none";
-    heatmapSection.style.display = "none";
-    head.innerHTML = `
-      <tr>
-        <th>#</th>
-        <th>Model</th>
-        <th class="num">Avg Rank</th>
-        <th class="num">1st Place %</th>
-        <th class="num">Avg Score</th>
-        <th class="num">Median</th>
-      </tr>
-    `;
-    body.innerHTML = arena.leaderboard
-      .map((row, idx) => {
-        const meta = DATA.models[row.id];
-        return `
-          <tr>
-            <td class="mono">${idx + 1}</td>
-            <td>
-              <div class="model-name">${meta.display_name}</div>
-              <div class="model-sub">${meta.provider} · ${meta.strategy_tag}</div>
-            </td>
-            <td class="num"><strong>${row.avg_rank.toFixed(2)}</strong></td>
-            <td class="num">${row.first_place_rate.toFixed(1)}%</td>
-            <td class="num">${row.mean_pts.toFixed(1)}</td>
-            <td class="num">${row.median_pts.toFixed(1)}</td>
-          </tr>
-        `;
-      })
-      .join("");
-    return;
-  }
-
-  sortToggle.style.display = "flex";
-  heatmapSection.style.display = "block";
   const rows = [...arena.leaderboard];
   if (currentSort === "mean_pts") {
     rows.sort((a, b) => b.mean_pts - a.mean_pts);
@@ -108,24 +81,59 @@ function renderArena() {
     rows.sort((a, b) => b.elo - a.elo);
   }
 
-  head.innerHTML = `
-    <tr>
-      <th>#</th>
-      <th>Model</th>
-      <th class="num">Elo (95% CI)</th>
-      <th class="num">Win %</th>
-      <th class="num">W–D–L</th>
-      <th class="num">Avg Score</th>
-      <th class="num">Median</th>
-    </tr>
-  `;
+  const isMelee = Boolean(arena.is_melee);
+  head.innerHTML = isMelee
+    ? `
+      <tr>
+        <th class="center">#</th>
+        <th>Model</th>
+        <th class="num">Elo (95% CI)</th>
+        <th class="num">Avg Rank</th>
+        <th class="num">1st Place %</th>
+        <th class="num">Pairwise Win %</th>
+        <th class="num">Avg Score</th>
+        <th class="num">Median</th>
+      </tr>
+    `
+    : `
+      <tr>
+        <th class="center">#</th>
+        <th>Model</th>
+        <th class="num">Elo (95% CI)</th>
+        <th class="num">Win %</th>
+        <th class="num">W–D–L</th>
+        <th class="num">Avg Score</th>
+        <th class="num">Median</th>
+      </tr>
+    `;
+
   body.innerHTML = rows
     .map((row, idx) => {
       const meta = DATA.models[row.id];
       const ciHalf = ((row.elo_hi - row.elo_lo) / 2).toFixed(0);
+      if (isMelee) {
+        return `
+          <tr>
+            <td class="center">${idx + 1}</td>
+            <td>
+              <div class="model-name">${meta.display_name}</div>
+              <div class="model-sub">${meta.provider} · ${meta.strategy_tag}</div>
+            </td>
+            <td class="num">
+              <strong>${row.elo.toFixed(1)}</strong>
+              <span class="ci">±${ciHalf}</span>
+            </td>
+            <td class="num">${row.avg_rank.toFixed(2)}</td>
+            <td class="num">${row.first_place_rate.toFixed(1)}%</td>
+            <td class="num">${row.win_rate.toFixed(1)}%</td>
+            <td class="num">${row.mean_pts.toFixed(1)}</td>
+            <td class="num">${row.median_pts.toFixed(1)}</td>
+          </tr>
+        `;
+      }
       return `
         <tr>
-          <td class="mono">${idx + 1}</td>
+          <td class="center">${idx + 1}</td>
           <td>
             <div class="model-name">${meta.display_name}</div>
             <div class="model-sub">${meta.provider} · ${meta.strategy_tag}</div>
@@ -153,13 +161,11 @@ function renderHeatmap(arena, order) {
     .map((a) => {
       const cells = order
         .map((b) => {
-          if (a === b) return `<td style="color:#9ca3af">—</td>`;
+          if (a === b) return `<td style="background:#f9fafb;color:#9ca3af">—</td>`;
           const cell = pw[a][b];
           const wr = cell.win_rate;
           const [w, d, l] = cell.wdl;
-          const alpha = Math.min(0.28, Math.abs(wr - 50) / 140);
-          const bg = wr >= 50 ? `rgba(16, 185, 129, ${alpha})` : `rgba(239, 68, 68, ${alpha})`;
-          return `<td style="background:${bg}" title="${a} vs ${b}: ${wr}% (${w}W-${d}D-${l}L)">${wr.toFixed(0)}%</td>`;
+          return `<td class="heatmap-cell" style="${matrixCellStyle(wr)}" title="Row (Winner) ${a} vs Col (Loser) ${b}: ${wr}% (${w}W-${d}D-${l}L)">${wr.toFixed(0)}%</td>`;
         })
         .join("");
       return `<tr><th class="row-head">${a}</th>${cells}</tr>`;
@@ -167,7 +173,7 @@ function renderHeatmap(arena, order) {
     .join("");
   document.getElementById("heatmap-container").innerHTML = `
     <table class="heatmap-table">
-      <thead><tr><th></th>${headerCells}</tr></thead>
+      <thead><tr><th class="corner-head">Winner ↓ / Loser →</th>${headerCells}</tr></thead>
       <tbody>${rowsHtml}</tbody>
     </table>
   `;
@@ -207,11 +213,8 @@ function initReplays() {
     renderReplayFrame();
   });
   document.getElementById("btn-play").addEventListener("click", () => {
-    if (playTimer) {
-      stopPlay();
-    } else {
-      startPlay();
-    }
+    if (playTimer) stopPlay();
+    else startPlay();
   });
   document.getElementById("btn-step").addEventListener("click", () => {
     stopPlay();
@@ -254,7 +257,7 @@ function startPlay() {
     }
     currentRound += 1;
     renderReplayFrame();
-  }, 120);
+  }, 110);
 }
 
 function stopPlay() {
@@ -272,9 +275,9 @@ function renderReplayFrame() {
   document.getElementById("round-label").textContent = `Round ${currentRound} / ${rep.num_rounds}`;
 
   const W = 840;
-  const H = 280;
+  const H = 290;
   const padL = 56;
-  const padR = 16;
+  const padR = 20;
   const padT = 16;
   const padB = 30;
   const plotW = W - padL - padR;
@@ -289,9 +292,8 @@ function renderReplayFrame() {
   const xOf = (r) => padL + ((r - 1) / Math.max(1, rep.num_rounds - 1)) * plotW;
   const yOf = (sc) => padT + plotH - (sc / maxScore) * plotH;
 
-  const yTicks = [0, 0.25, 0.5, 0.75, 1.0];
   let svg = "";
-  for (const t of yTicks) {
+  for (const t of [0, 0.25, 0.5, 0.75, 1.0]) {
     const val = Math.round(maxScore * t);
     const y = yOf(val);
     svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e5e7eb" stroke-width="1" />`;
@@ -309,26 +311,26 @@ function renderReplayFrame() {
       const rObj = rep.rounds[i];
       pts.push(`${xOf(rObj.r).toFixed(1)},${yOf(rObj.scores[pidKey]).toFixed(1)}`);
     }
-    svg += `<polyline fill="none" stroke="${color}" stroke-width="1.8" points="${pts.join(" ")}" />`;
+    svg += `<polyline fill="none" stroke="${color}" stroke-width="2" points="${pts.join(" ")}" />`;
     const curY = yOf(rnd.scores[pidKey]);
-    svg += `<circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="3.2" fill="${color}" />`;
+    svg += `<circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="3.4" fill="${color}" />`;
   });
 
-  svg += `<text x="${padL}" y="${H - 8}" font-size="11" fill="#6b7280" font-family="monospace">R1</text>`;
-  svg += `<text x="${W - padR}" y="${H - 8}" text-anchor="end" font-size="11" fill="#6b7280" font-family="monospace">R${rep.num_rounds}</text>`;
+  svg += `<text x="${padL}" y="${H - 8}" font-size="11" fill="#6b7280" font-family="monospace">Round 1</text>`;
+  svg += `<text x="${W - padR}" y="${H - 8}" text-anchor="end" font-size="11" fill="#6b7280" font-family="monospace">Round ${rep.num_rounds}</text>`;
   document.getElementById("score-chart").innerHTML = svg;
 
   document.getElementById("replay-legend").innerHTML = rep.seats
     .map((seat, idx) => {
       const color = PALETTE[idx % PALETTE.length];
-      return `<span class="legend-item"><span class="swatch" style="background:${color}"></span>Seat ${seat.pid}: ${seat.family}</span>`;
+      return `<span class="legend-item"><span class="swatch" style="background:${color}"></span>${seat.family}</span>`;
     })
     .join("");
 
   if (rnd.winner !== null) {
     const winSeat = rep.seats.find((s) => s.pid === rnd.winner);
     document.getElementById("round-summary").innerHTML =
-      `<strong>Round ${rnd.r}:</strong> Seat ${rnd.winner} (${winSeat.family}) won <strong>+${rnd.points}</strong> with lowest unique bid <code>${rnd.winning_bid}</code>.`;
+      `<strong>Round ${rnd.r}:</strong> <strong>${winSeat.family}</strong> won <strong>+${rnd.points}</strong> with lowest unique bid <code>${rnd.winning_bid}</code>.`;
   } else {
     document.getElementById("round-summary").innerHTML =
       `<strong>Round ${rnd.r}:</strong> All bids collided — no winner (0 points awarded).`;
@@ -344,7 +346,7 @@ function renderReplayFrame() {
     (a, b) => rnd.scores[String(b.pid)] - rnd.scores[String(a.pid)]
   );
   document.getElementById("replay-round-body").innerHTML = sortedSeats
-    .map((seat) => {
+    .map((seat, idx) => {
       const pidKey = String(seat.pid);
       const b = rnd.bids[pidKey];
       const sc = rnd.scores[pidKey];
@@ -354,11 +356,11 @@ function renderReplayFrame() {
       else if (bidCounts[b] > 1) outcome = "collided";
       return `
         <tr class="${isWin ? "win-row" : ""}">
-          <td class="mono">${seat.pid}</td>
-          <td>${seat.family}</td>
-          <td class="num">${b}</td>
-          <td class="num">${outcome}</td>
-          <td class="num"><strong>${sc.toFixed(0)}</strong></td>
+          <td class="center">${idx + 1}</td>
+          <td class="model-name">${seat.family}</td>
+          <td class="center">${b}</td>
+          <td class="center">${outcome}</td>
+          <td class="center"><strong>${sc.toFixed(0)}</strong></td>
         </tr>
       `;
     })
@@ -378,6 +380,9 @@ fetch("data.json")
   .then((r) => r.json())
   .then((json) => {
     DATA = json;
+    if (!DATA.arenas[currentArena]) {
+      currentArena = "overall";
+    }
     renderMeta();
     renderTabs();
     renderArena();
