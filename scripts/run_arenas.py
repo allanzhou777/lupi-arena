@@ -152,8 +152,8 @@ MODEL_METADATA: dict[str, dict[str, str]] = {
         "provider": "Google",
         "family": "neon",
         "effort": "High",
-        "strategy_tag": "Pure Single-Agent Exact Nash + Adaptive",
-        "blurb": "Pure single-agent GTO shooting solver (exact & Poisson Nash), min-monopoly blocking, and trend-aware adaptive bidding with no clone signaling.",
+        "strategy_tag": "Exact GTO + Synchronized Coalition Optimizer",
+        "blurb": "1,668-line integer engine pairing exact N=3/general GTO solvers, per-player enemy profile forecasting, covert handshake detection, and dense/sparse coalition slot optimization.",
     },
     "neon_low": {
         "display_name": "Gemini Neon (Low)",

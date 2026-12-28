@@ -14,5 +14,7 @@ for model in "$@"; do
   rm -rf "$target"
   mkdir -p "$target"
   git -C "$REPO_ROOT" archive main | tar -x -C "$target"
-  echo "Exported isolated sandbox: $target"
+  rm -f "${target}"/bots/*_bot.py
+  rm -rf "${target}/docs" "${target}/results" "${target}/transcripts"
+  echo "Exported clean isolated sandbox: $target"
 done
