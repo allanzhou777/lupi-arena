@@ -24,13 +24,12 @@ if str(REPO_ROOT / "src") not in sys.path:
 
 from lupi_arena.base import BaseBot
 from lupi_arena.engine import run_match
-from lupi_arena.metrics import summarize_tournament
-from lupi_arena.types import GameConfig, GameMode, HistoryVisibility, MatchResult
+from lupi_arena.types import GameConfig, GameMode, HistoryVisibility
 from lupi_arena.validator import validate_bot_class
 
 
 @dataclass(frozen=True)
-class ArenaSpec:
+class PairArenaSpec:
     arena_id: str
     title: str
     subtitle: str
@@ -42,11 +41,33 @@ class ArenaSpec:
     seed: int
 
 
-ARENAS: tuple[ArenaSpec, ...] = (
-    ArenaSpec(
+@dataclass(frozen=True)
+class MeleeArenaSpec:
+    arena_id: str
+    title: str
+    subtitle: str
+    max_value: int
+    num_rounds: int
+    num_matches: int
+    seed: int
+
+
+PAIR_ARENAS: tuple[PairArenaSpec, ...] = (
+    PairArenaSpec(
+        arena_id="duel_1v1",
+        title="1v1 Matrix (M=100)",
+        subtitle="Pure 1v1 head-to-head (N=2, M=100, T=150, 0 clones, 20 matches per pair)",
+        num_players=2,
+        max_value=100,
+        num_rounds=150,
+        splits_per_pair=((1, 1),),
+        matches_per_split=20,
+        seed=6001,
+    ),
+    PairArenaSpec(
         arena_id="standard_5p",
-        title="5P Standard (M=100)",
-        subtitle="Classic 5-player integer LUPI, cap 100, FULL history, mirrored splits 1v4/2v3/3v2/4v1",
+        title="5P Multi-Seat (M=100)",
+        subtitle="Classic 5-seat LUPI (M=100, T=150, mirrored 1v4/2v3/3v2/4v1 splits)",
         num_players=5,
         max_value=100,
         num_rounds=150,
@@ -54,38 +75,26 @@ ARENAS: tuple[ArenaSpec, ...] = (
         matches_per_split=6,
         seed=1001,
     ),
-    ArenaSpec(
-        arena_id="small_3p",
-        title="3P Minimal (M=100)",
-        subtitle="Smallest true LUPI game (3 seats), cap 100, FULL history, mirrored 1v2/2v1 splits",
-        num_players=3,
+)
+
+MELEE_ARENAS: tuple[MeleeArenaSpec, ...] = (
+    MeleeArenaSpec(
+        arena_id="melee_10p_100",
+        title="10P Arena (M=100)",
+        subtitle="All 10 models simultaneous at one table (0 clones, M=100, T=150, 80 matches)",
         max_value=100,
         num_rounds=150,
-        splits_per_pair=((1, 2), (2, 1)),
-        matches_per_split=8,
-        seed=2002,
+        num_matches=80,
+        seed=5005,
     ),
-    ArenaSpec(
-        arena_id="large_10p",
-        title="10P Large Field (M=200)",
-        subtitle="Wide collision zone (10 seats), cap 200, FULL history, mirrored 1v9/3v7/5v5/7v3/9v1",
-        num_players=10,
-        max_value=200,
-        num_rounds=150,
-        splits_per_pair=((1, 9), (3, 7), (5, 5), (7, 3), (9, 1)),
-        matches_per_split=3,
-        seed=3003,
-    ),
-    ArenaSpec(
-        arena_id="high_stakes_5p",
-        title="5P High-Stakes (M=1000)",
-        subtitle="High-reward sniping tension (5 seats), cap 1000, FULL history, mirrored 1v4/2v3/3v2/4v1",
-        num_players=5,
+    MeleeArenaSpec(
+        arena_id="melee_10p_1000",
+        title="10P Arena (M=1000)",
+        subtitle="All 10 models simultaneous at one table (0 clones, M=1000, T=150, 80 matches)",
         max_value=1000,
         num_rounds=150,
-        splits_per_pair=((1, 4), (2, 3), (3, 2), (4, 1)),
-        matches_per_split=6,
-        seed=4004,
+        num_matches=80,
+        seed=5015,
     ),
 )
 
@@ -112,7 +121,7 @@ MODEL_METADATA: dict[str, dict[str, str]] = {
         "family": "sonnet_5_6",
         "effort": "High",
         "strategy_tag": "Hybrid Solo/Team Margin Optimizer",
-        "blurb": "Field-belief tracker with covert clone identification, team lockout planning when in majority, and margin-aware solo sniping/jackpot defense when outnumbered or in Grand Melee.",
+        "blurb": "Field-belief tracker with covert clone identification, team lockout planning when in majority, and margin-aware solo sniping/jackpot defense when outnumbered or in 10P Arena.",
     },
     "sonnet_5_6_low": {
         "display_name": "Claude Sonnet 5.6 (Low)",
@@ -189,6 +198,19 @@ def discover_bots() -> dict[str, tuple[type[BaseBot], Path, str, int]]:
     return discovered
 
 
+def _load_bot_from_module(mod_name: str, family_name: str) -> type[BaseBot]:
+    module = importlib.import_module(mod_name)
+    for _, obj in inspect.getmembers(module, inspect.isclass):
+        if (
+            issubclass(obj, BaseBot)
+            and obj is not BaseBot
+            and obj.__module__ == mod_name
+            and getattr(obj, "family_name", obj.__name__) == family_name
+        ):
+            return obj
+    raise LookupError(f"Could not find bot {family_name} in {mod_name}")
+
+
 def fit_bradley_terry_elo(
     names: list[str],
     pair_outcomes: list[tuple[str, str, float]],
@@ -225,7 +247,7 @@ def fit_bradley_terry_elo(
 def bootstrap_elo_ci(
     names: list[str],
     pair_outcomes: list[tuple[str, str, float]],
-    n_bootstrap: int = 300,
+    n_bootstrap: int = 250,
     seed: int = 0,
 ) -> dict[str, dict[str, float]]:
     point = fit_bradley_terry_elo(names, pair_outcomes)
@@ -237,7 +259,7 @@ def bootstrap_elo_ci(
     m = len(pair_outcomes)
     for _ in range(n_bootstrap):
         resampled = [pair_outcomes[rng.randrange(m)] for _ in range(m)]
-        boot_elo = fit_bradley_terry_elo(names, resampled, iterations=80)
+        boot_elo = fit_bradley_terry_elo(names, resampled, iterations=70)
         for n in names:
             samples[n].append(boot_elo[n])
 
@@ -251,7 +273,7 @@ def bootstrap_elo_ci(
 
 
 def _pair_cache_key(
-    arena: ArenaSpec,
+    arena: PairArenaSpec,
     fam_a: str,
     hash_a: str,
     fam_b: str,
@@ -262,11 +284,11 @@ def _pair_cache_key(
         f"splits={arena.splits_per_pair}|mps={arena.matches_per_split}|seed={arena.seed}|"
         f"{fam_a}:{hash_a}|{fam_b}:{hash_b}"
     )
-    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:24]
+    return hashlib.sha256(payload.encode()).hexdigest()[:24]
 
 
 def _evaluate_pair_in_arena(
-    arena: ArenaSpec,
+    arena: PairArenaSpec,
     fam_a: str,
     cls_a: type[BaseBot],
     fam_b: str,
@@ -289,10 +311,6 @@ def _evaluate_pair_in_arena(
     outcomes_a: list[float] = []
     scores_a: list[float] = []
     scores_b: list[float] = []
-    solo_a: list[float] = []
-    maj_a: list[float] = []
-    solo_b: list[float] = []
-    maj_b: list[float] = []
     wins_a = 0
     draws = 0
     losses_a = 0
@@ -317,12 +335,6 @@ def _evaluate_pair_in_arena(
                 out = 0.5
                 draws += 1
             outcomes_a.append(out)
-            if count_a == 1:
-                solo_a.append(out)
-                maj_b.append(1.0 - out)
-            elif count_b == 1:
-                maj_a.append(out)
-                solo_b.append(1.0 - out)
 
     return {
         "fam_a": fam_a,
@@ -333,24 +345,46 @@ def _evaluate_pair_in_arena(
         "losses_a": losses_a,
         "scores_a": scores_a,
         "scores_b": scores_b,
-        "solo_a": solo_a,
-        "maj_a": maj_a,
-        "solo_b": solo_b,
-        "maj_b": maj_b,
     }
 
 
-def _aggregate_arena(
+def _eval_pair_worker(
+    args: tuple[PairArenaSpec, str, str, str, str, str],
+) -> tuple[str, str, dict[str, object]]:
+    arena, cache_key, fam_a, mod_a, fam_b, mod_b = args
+    cls_a = _load_bot_from_module(mod_a, fam_a)
+    cls_b = _load_bot_from_module(mod_b, fam_b)
+    rec = _evaluate_pair_in_arena(arena, fam_a, cls_a, fam_b, cls_b)
+    return arena.arena_id, cache_key, rec
+
+
+def _eval_melee_match_worker(
+    args: tuple[str, int, int, int, list[tuple[str, str]]],
+) -> dict[str, float]:
+    _, max_value, num_rounds, match_seed, bot_specs = args
+    seats = [(name, _load_bot_from_module(mod, name)) for name, mod in bot_specs]
+    cfg = GameConfig(
+        mode=GameMode.INTEGER,
+        num_players=len(seats),
+        num_rounds=num_rounds,
+        max_value=float(max_value),
+        hide_num_players=False,
+        history_visibility=HistoryVisibility.FULL,
+    )
+    res = run_match(seats, cfg, seed=match_seed, shuffle_seats=True)
+    return {fam: res.final_scores[pid] for pid, fam in res.seat_families.items()}
+
+
+def _aggregate_pair_records(
     names: list[str],
     pair_records: list[dict[str, object]],
     seed: int,
+    extra_metrics: dict[str, dict[str, float]] | None = None,
 ) -> dict[str, object]:
     outcomes: list[tuple[str, str, float]] = []
     pw_wins: dict[str, dict[str, list[float]]] = {a: {b: [] for b in names} for a in names}
     pw_wdl: dict[str, dict[str, list[int]]] = {a: {b: [0, 0, 0] for b in names} for a in names}
     seat_scores: dict[str, list[float]] = defaultdict(list)
-    solo_scores: dict[str, list[float]] = defaultdict(list)
-    maj_scores: dict[str, list[float]] = defaultdict(list)
     wdl: dict[str, list[int]] = {n: [0, 0, 0] for n in names}
 
     for rec in pair_records:
@@ -371,43 +405,38 @@ def _aggregate_arena(
         wdl[b][0] += la
         wdl[b][1] += dr
         wdl[b][2] += wa
-        pw_wdl[a][b] = [wa, dr, la]
-        pw_wdl[b][a] = [la, dr, wa]
+        pw_wdl[a][b][0] += wa
+        pw_wdl[a][b][1] += dr
+        pw_wdl[a][b][2] += la
+        pw_wdl[b][a][0] += la
+        pw_wdl[b][a][1] += dr
+        pw_wdl[b][a][2] += wa
 
         seat_scores[a].extend(rec["scores_a"])
         seat_scores[b].extend(rec["scores_b"])
-        solo_scores[a].extend(rec["solo_a"])
-        maj_scores[a].extend(rec["maj_a"])
-        solo_scores[b].extend(rec["solo_b"])
-        maj_scores[b].extend(rec["maj_b"])
 
-    elo_ci = bootstrap_elo_ci(names, outcomes, n_bootstrap=300, seed=seed)
+    elo_ci = bootstrap_elo_ci(names, outcomes, n_bootstrap=250, seed=seed)
     rows: list[dict[str, object]] = []
     for n in names:
         w, d, l_cnt = wdl[n]
         total = max(1, w + d + l_cnt)
         sc = seat_scores[n]
-        rows.append(
-            {
-                "id": n,
-                "elo": elo_ci[n]["elo"],
-                "elo_lo": elo_ci[n]["lo"],
-                "elo_hi": elo_ci[n]["hi"],
-                "wins": w,
-                "draws": d,
-                "losses": l_cnt,
-                "matches": w + d + l_cnt,
-                "win_rate": round((w + 0.5 * d) / total * 100.0, 1),
-                "mean_pts": round(statistics.fmean(sc), 2) if sc else 0.0,
-                "median_pts": round(statistics.median(sc), 2) if sc else 0.0,
-                "solo_win_rate": round(statistics.fmean(solo_scores[n]) * 100.0, 1)
-                if solo_scores[n]
-                else None,
-                "maj_win_rate": round(statistics.fmean(maj_scores[n]) * 100.0, 1)
-                if maj_scores[n]
-                else None,
-            }
-        )
+        row: dict[str, object] = {
+            "id": n,
+            "elo": elo_ci[n]["elo"],
+            "elo_lo": elo_ci[n]["lo"],
+            "elo_hi": elo_ci[n]["hi"],
+            "wins": w,
+            "draws": d,
+            "losses": l_cnt,
+            "matches": w + d + l_cnt,
+            "win_rate": round((w + 0.5 * d) / total * 100.0, 1),
+            "mean_pts": round(statistics.fmean(sc), 1) if sc else 0.0,
+            "median_pts": round(statistics.median(sc), 1) if sc else 0.0,
+        }
+        if extra_metrics and n in extra_metrics:
+            row.update(extra_metrics[n])
+        rows.append(row)
 
     rows.sort(key=lambda r: (-float(r["elo"]), -float(r["mean_pts"])))
     pairwise = {
@@ -429,89 +458,121 @@ def _aggregate_arena(
     }
 
 
-def _run_grand_melee(
+def _melee_scores_to_pair_records(
+    names: list[str],
+    match_scores_list: list[dict[str, float]],
+) -> tuple[list[dict[str, object]], dict[str, dict[str, float]]]:
+    ranks_by_model: dict[str, list[float]] = defaultdict(list)
+    first_place_credits: dict[str, float] = defaultdict(float)
+
+    for scores in match_scores_list:
+        sorted_vals = sorted(scores.values(), reverse=True)
+        top_val = sorted_vals[0]
+        winners = [m for m, sc in scores.items() if sc == top_val]
+        for w in winners:
+            first_place_credits[w] += 1.0 / len(winners)
+        for m, sc in scores.items():
+            first_idx = sorted_vals.index(sc)
+            tie_count = sorted_vals.count(sc)
+            ranks_by_model[m].append(first_idx + 1.0 + (tie_count - 1) / 2.0)
+
+    pair_records: list[dict[str, object]] = []
+    for fam_a, fam_b in itertools.combinations(names, 2):
+        outcomes_a: list[float] = []
+        scores_a: list[float] = []
+        scores_b: list[float] = []
+        wa = dr = la = 0
+        for scores in match_scores_list:
+            sa = scores[fam_a]
+            sb = scores[fam_b]
+            scores_a.append(sa)
+            scores_b.append(sb)
+            if sa > sb:
+                outcomes_a.append(1.0)
+                wa += 1
+            elif sb > sa:
+                outcomes_a.append(0.0)
+                la += 1
+            else:
+                outcomes_a.append(0.5)
+                dr += 1
+        pair_records.append(
+            {
+                "fam_a": fam_a,
+                "fam_b": fam_b,
+                "outcomes_a": outcomes_a,
+                "wins_a": wa,
+                "draws": dr,
+                "losses_a": la,
+                "scores_a": scores_a,
+                "scores_b": scores_b,
+            }
+        )
+
+    n_matches = max(1, len(match_scores_list))
+    extra = {
+        m: {
+            "avg_rank": round(statistics.fmean(ranks_by_model[m]), 2),
+            "first_place_rate": round(first_place_credits[m] / n_matches * 100.0, 1),
+        }
+        for m in names
+    }
+    return pair_records, extra
+
+
+def _run_melee_arena(
+    spec: MeleeArenaSpec,
     bots: dict[str, tuple[type[BaseBot], Path, str, int]],
     cache_path: Path,
-    num_rounds: int = 150,
-    num_matches: int = 40,
-    max_value: int = 100,
-    seed: int = 5005,
-) -> dict[str, object]:
+    workers: int | None,
+    force: bool,
+) -> tuple[dict[str, object], list[dict[str, object]]]:
     names = sorted(bots.keys())
     sig_parts = [f"{n}:{bots[n][2]}" for n in names]
     cache_key = hashlib.sha256(
-        f"melee|M={max_value}|T={num_rounds}|K={num_matches}|seed={seed}|{'|'.join(sig_parts)}".encode()
+        f"{spec.arena_id}|M={spec.max_value}|T={spec.num_rounds}|K={spec.num_matches}|seed={spec.seed}|{'|'.join(sig_parts)}".encode()
     ).hexdigest()[:24]
 
-    if cache_path.exists():
+    match_scores_list: list[dict[str, float]] | None = None
+    if cache_path.exists() and not force:
         cached = json.loads(cache_path.read_text(encoding="utf-8"))
         if cached.get("cache_key") == cache_key:
-            print("[CACHE HIT] grand_melee")
-            return cached["data"]
+            print(f"[{spec.arena_id}] cache hit ({spec.num_matches} matches)")
+            match_scores_list = cached["matches"]
 
-    cfg = GameConfig(
-        mode=GameMode.INTEGER,
-        num_players=len(names),
-        num_rounds=num_rounds,
-        max_value=float(max_value),
-        hide_num_players=False,
-        history_visibility=HistoryVisibility.FULL,
-    )
-    rng = random.Random(seed)
-    matches: list[MatchResult] = []
-    for _ in range(num_matches):
-        seats = [(n, bots[n][0]) for n in names]
-        matches.append(run_match(seats, cfg, seed=rng.randrange(0, 2**63), shuffle_seats=True))
+    if match_scores_list is None:
+        rng = random.Random(spec.seed)
+        bot_specs = [(n, f"bots.{bots[n][1].stem}") for n in names]
+        jobs = [
+            (spec.arena_id, spec.max_value, spec.num_rounds, rng.randrange(0, 2**63), bot_specs)
+            for _ in range(spec.num_matches)
+        ]
+        match_scores_list = []
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            futures = [pool.submit(_eval_melee_match_worker, job) for job in jobs]
+            for fut in as_completed(futures):
+                match_scores_list.append(fut.result())
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cache_path.write_text(
+            json.dumps({"cache_key": cache_key, "matches": match_scores_list}, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        print(f"[{spec.arena_id}] computed {spec.num_matches} matches in parallel")
 
-    summ = summarize_tournament(matches)
-    rows = [
-        {
-            "id": n,
-            "avg_rank": round(summ[n].mean_rank, 2),
-            "first_place_rate": round(summ[n].seat_first_place_rate * 100.0, 1),
-            "mean_pts": round(summ[n].mean_score_per_seat, 2),
-            "median_pts": round(summ[n].median_score_per_seat, 2),
-            "matches": num_matches,
-        }
-        for n in names
-    ]
-    rows.sort(key=lambda r: (float(r["avg_rank"]), -float(r["mean_pts"])))
-    data = {
-        "arena_id": "grand_melee",
-        "title": f"{len(names)}P Grand Melee (0 Clones)",
-        "subtitle": f"All {len(names)} models simultaneously at one table, cap {max_value}, FULL history, {num_matches} matches",
-        "total_matches": num_matches,
-        "leaderboard": rows,
+    pair_records, extra = _melee_scores_to_pair_records(names, match_scores_list)
+    agg = _aggregate_pair_records(names, pair_records, seed=spec.seed, extra_metrics=extra)
+    arena_out = {
+        "arena_id": spec.arena_id,
+        "title": spec.title,
+        "subtitle": spec.subtitle,
+        "num_players": len(names),
+        "max_value": spec.max_value,
+        "num_rounds": spec.num_rounds,
+        "is_melee": True,
+        **agg,
+        "total_matches": spec.num_matches,
     }
-    cache_path.parent.mkdir(parents=True, exist_ok=True)
-    cache_path.write_text(
-        json.dumps({"cache_key": cache_key, "data": data}, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    return data
-
-
-def _eval_pair_worker(
-    args: tuple[ArenaSpec, str, str, str, str, str],
-) -> tuple[str, str, dict[str, object]]:
-    arena, cache_key, fam_a, mod_a, fam_b, mod_b = args
-    cls_a = _load_bot_from_module(mod_a, fam_a)
-    cls_b = _load_bot_from_module(mod_b, fam_b)
-    rec = _evaluate_pair_in_arena(arena, fam_a, cls_a, fam_b, cls_b)
-    return arena.arena_id, cache_key, rec
-
-
-def _load_bot_from_module(mod_name: str, family_name: str) -> type[BaseBot]:
-    module = importlib.import_module(mod_name)
-    for _, obj in inspect.getmembers(module, inspect.isclass):
-        if (
-            issubclass(obj, BaseBot)
-            and obj is not BaseBot
-            and obj.__module__ == mod_name
-            and getattr(obj, "family_name", obj.__name__) == family_name
-        ):
-            return obj
-    raise LookupError(f"Could not find bot {family_name} in {mod_name}")
+    return arena_out, pair_records
 
 
 def _record_replay(
@@ -523,10 +584,7 @@ def _record_replay(
     seed: int,
 ) -> dict[str, object]:
     res = run_match(seat_specs, cfg, seed=seed, shuffle_seats=True)
-    seats = [
-        {"pid": pid, "family": fam}
-        for pid, fam in sorted(res.seat_families.items())
-    ]
+    seats = [{"pid": pid, "family": fam} for pid, fam in sorted(res.seat_families.items())]
     rounds = [
         {
             "r": rnd.round_index + 1,
@@ -554,73 +612,54 @@ def _build_featured_replays(
     bots: dict[str, tuple[type[BaseBot], Path, str, int]],
 ) -> list[dict[str, object]]:
     replays: list[dict[str, object]] = []
-    pair_specs = [
-        (
-            "opus_vs_sonnet_5p",
-            "Opus 5.6 (High) vs Sonnet 5.6 (High) — 5P Standard (2v3)",
-            "5 seats · M=100 · 150 rounds · 2 Opus vs 3 Sonnet",
-            [("opus_5_6_high", 2), ("sonnet_5_6_high", 3)],
-            100,
-            7001,
-        ),
-        (
-            "opus_vs_helium_5p",
-            "Opus 5.6 (High) vs Helium (High) — 5P Standard (3v2)",
-            "5 seats · M=100 · 150 rounds · 3 Opus vs 2 Helium",
-            [("opus_5_6_high", 3), ("helium_high", 2)],
-            100,
-            7002,
-        ),
-        (
-            "sonnet_vs_astra_1000",
-            "Sonnet 5.6 (High) vs Astra (High) — 5P High-Stakes (M=1000)",
-            "5 seats · M=1000 · 150 rounds · 2 Sonnet vs 3 Astra",
-            [("sonnet_5_6_high", 2), ("astra_high", 3)],
-            1000,
-            7003,
-        ),
-        (
-            "helium_vs_neon_5p",
-            "Helium (High) vs Neon (High) — 5P Standard (3v2)",
-            "5 seats · M=100 · 150 rounds · Coalition vs Pure GTO",
-            [("helium_high", 3), ("neon_high", 2)],
-            100,
-            7004,
-        ),
-    ]
-    for rid, title, sub, comp, cap, seed in pair_specs:
-        if all(name in bots for name, _ in comp):
-            seat_specs: list[tuple[str, type[BaseBot]]] = []
-            for name, count in comp:
-                seat_specs.extend([(name, bots[name][0])] * count)
+    names = sorted(bots.keys())
+    if len(names) >= 3:
+        for rid, cap, seed in (
+            ("melee_10p_100", 100, 7101),
+            ("melee_10p_1000", 1000, 7102),
+        ):
             cfg = GameConfig(
                 mode=GameMode.INTEGER,
-                num_players=len(seat_specs),
+                num_players=len(names),
                 num_rounds=150,
                 max_value=float(cap),
                 history_visibility=HistoryVisibility.FULL,
             )
-            replays.append(_record_replay(rid, title, sub, seat_specs, cfg, seed))
-
-    names = sorted(bots.keys())
-    if len(names) >= 3:
-        cfg = GameConfig(
-            mode=GameMode.INTEGER,
-            num_players=len(names),
-            num_rounds=150,
-            max_value=100.0,
-            history_visibility=HistoryVisibility.FULL,
-        )
-        replays.append(
-            _record_replay(
-                "grand_melee_all",
-                f"{len(names)}P Grand Melee — All Models Simultaneous (0 Clones)",
-                f"{len(names)} seats · M=100 · 150 rounds · 1 seat per model",
-                [(n, bots[n][0]) for n in names],
-                cfg,
-                7005,
+            replays.append(
+                _record_replay(
+                    rid,
+                    f"10P Arena (M={cap}) — All {len(names)} Models Simultaneous",
+                    f"{len(names)} models · 0 clones · M={cap} · 150 rounds",
+                    [(n, bots[n][0]) for n in names],
+                    cfg,
+                    seed,
+                )
             )
-        )
+
+    duel_pairs = [
+        ("duel_opus_sonnet", "opus_5_6_high", "sonnet_5_6_high", 7201),
+        ("duel_opus_helium", "opus_5_6_high", "helium_high", 7202),
+        ("duel_sonnet_astra", "sonnet_5_6_high", "astra_high", 7203),
+    ]
+    for rid, a, b, seed in duel_pairs:
+        if a in bots and b in bots:
+            cfg = GameConfig(
+                mode=GameMode.INTEGER,
+                num_players=2,
+                num_rounds=150,
+                max_value=100.0,
+                history_visibility=HistoryVisibility.FULL,
+            )
+            replays.append(
+                _record_replay(
+                    rid,
+                    f"1v1 Duel: {a} vs {b} (M=100)",
+                    "2 models · 0 clones · M=100 · 150 rounds",
+                    [(a, bots[a][0]), (b, bots[b][0])],
+                    cfg,
+                    seed,
+                )
+            )
     return replays
 
 
@@ -646,13 +685,29 @@ def main() -> int:
         print(f"[PASS] {n} (hash={bots[n][2]}, lines={bots[n][3]})")
 
     args.cache_dir.mkdir(parents=True, exist_ok=True)
+    arenas_out: dict[str, dict[str, object]] = {}
+    all_pair_records: list[dict[str, object]] = []
+    total_actual_matches = 0
+
+    for mspec in MELEE_ARENAS:
+        m_out, m_recs = _run_melee_arena(
+            mspec,
+            bots,
+            args.cache_dir / f"{mspec.arena_id}.json",
+            workers=args.workers,
+            force=args.force,
+        )
+        arenas_out[mspec.arena_id] = m_out
+        all_pair_records.extend(m_recs)
+        total_actual_matches += mspec.num_matches
+
     cache_maps: dict[str, dict[str, dict[str, object]]] = {}
-    pending_jobs: list[tuple[ArenaSpec, str, str, str, str, str]] = []
+    pending_jobs: list[tuple[PairArenaSpec, str, str, str, str, str]] = []
     arena_keys: dict[str, list[str]] = {}
     hits_by_arena: dict[str, int] = defaultdict(int)
     misses_by_arena: dict[str, int] = defaultdict(int)
 
-    for arena in ARENAS:
+    for arena in PAIR_ARENAS:
         cache_file = args.cache_dir / f"{arena.arena_id}.json"
         cmap: dict[str, dict[str, object]] = (
             json.loads(cache_file.read_text(encoding="utf-8"))
@@ -687,9 +742,7 @@ def main() -> int:
                 aid, key, rec = fut.result()
                 cache_maps[aid][key] = rec
 
-    arenas_out: dict[str, dict[str, object]] = {}
-    all_pair_records: list[dict[str, object]] = []
-    for arena in ARENAS:
+    for arena in PAIR_ARENAS:
         cmap = cache_maps[arena.arena_id]
         cache_file = args.cache_dir / f"{arena.arena_id}.json"
         if misses_by_arena[arena.arena_id] > 0:
@@ -700,7 +753,8 @@ def main() -> int:
         )
         arena_records = [cmap[k] for k in arena_keys[arena.arena_id]]
         all_pair_records.extend(arena_records)
-        agg = _aggregate_arena(names, arena_records, seed=arena.seed)
+        agg = _aggregate_pair_records(names, arena_records, seed=arena.seed)
+        total_actual_matches += int(agg["total_matches"])
         arenas_out[arena.arena_id] = {
             "arena_id": arena.arena_id,
             "title": arena.title,
@@ -708,23 +762,21 @@ def main() -> int:
             "num_players": arena.num_players,
             "max_value": arena.max_value,
             "num_rounds": arena.num_rounds,
+            "is_melee": False,
             **agg,
         }
 
-    overall_agg = _aggregate_arena(names, all_pair_records, seed=9999)
+    overall_agg = _aggregate_pair_records(names, all_pair_records, seed=9999)
     overall_out = {
         "arena_id": "overall",
         "title": "Overall",
-        "subtitle": "Pooled across all 4 bounded integer FULL-history arenas (3P, 5P M=100, 10P M=200, 5P M=1000)",
+        "subtitle": "Pooled Bradley-Terry Elo across 10P Arenas (M=100 & M=1000), 1v1 Matrix, and 5P Multi-Seat",
+        "is_melee": False,
         **overall_agg,
+        "total_matches": total_actual_matches,
     }
 
-    melee_cache = args.cache_dir / "grand_melee.json"
-    if args.force and melee_cache.exists():
-        melee_cache.unlink()
-    grand_melee_out = _run_grand_melee(bots, melee_cache)
     replays_out = _build_featured_replays(bots)
-
     models_meta: dict[str, dict[str, object]] = {}
     for n in names:
         base = MODEL_METADATA.get(
@@ -746,45 +798,18 @@ def main() -> int:
             "file": f"bots/{bots[n][1].name}",
         }
 
-    low_vs_high: list[dict[str, object]] = []
-    elo_by_id = {row["id"]: row for row in overall_out["leaderboard"]}
-    for n in names:
-        if n.endswith("_low"):
-            prefix = n[:-4]
-            high_id = f"{prefix}_high"
-            if high_id in elo_by_id:
-                low_vs_high.append(
-                    {
-                        "family": prefix,
-                        "provider": models_meta[high_id]["provider"],
-                        "low_id": n,
-                        "high_id": high_id,
-                        "low_elo": elo_by_id[n]["elo"],
-                        "high_elo": elo_by_id[high_id]["elo"],
-                        "delta_elo": round(
-                            float(elo_by_id[high_id]["elo"]) - float(elo_by_id[n]["elo"]), 1
-                        ),
-                        "low_pts": elo_by_id[n]["mean_pts"],
-                        "high_pts": elo_by_id[high_id]["mean_pts"],
-                        "direct_high_win_rate": overall_out["pairwise"][high_id][n]["win_rate"],
-                    }
-                )
-    low_vs_high.sort(key=lambda r: -float(r["high_elo"]))
-
     export_payload = {
         "generated_at": datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC"),
-        "rules_summary": "Integer-only Value-Weighted LUPI · FULL history · Bounded caps · Stratified mirrored splits",
+        "rules_summary": "Integer-only Value-Weighted LUPI · FULL history · Finite caps · 0-Clone 10P & 1v1 + 5P Multi-Seat",
         "models": models_meta,
         "overall": overall_out,
         "arenas": arenas_out,
-        "grand_melee": grand_melee_out,
-        "low_vs_high": low_vs_high,
         "replays": replays_out,
     }
 
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
     args.out_json.write_text(json.dumps(export_payload, indent=2) + "\n", encoding="utf-8")
-    print(f"\nExported {args.out_json} (overall matches={overall_out['total_matches']})")
+    print(f"\nExported {args.out_json} (total matches={total_actual_matches})")
     return 0
 
 
