@@ -1,15 +1,22 @@
 let DATA = null;
 let currentArena = "overall";
 let currentSort = "elo";
+let currentReplay = null;
+let currentRound = 1;
+let playTimer = null;
 
-function winRateColor(wr) {
-  const clamped = Math.max(15, Math.min(85, wr));
-  const t = (clamped - 15) / 70;
-  const r = Math.round(239 * (1 - t) + 16 * t);
-  const g = Math.round(68 * (1 - t) + 185 * t);
-  const b = Math.round(68 * (1 - t) + 129 * t);
-  return `rgb(${r}, ${g}, ${b})`;
-}
+const PALETTE = [
+  "#111827",
+  "#2563eb",
+  "#d97706",
+  "#059669",
+  "#dc2626",
+  "#7c3aed",
+  "#0891b2",
+  "#be185d",
+  "#4b5563",
+  "#65a30d",
+];
 
 function getArenaObj(key) {
   if (key === "overall") return DATA.overall;
@@ -17,17 +24,13 @@ function getArenaObj(key) {
   return DATA.arenas[key];
 }
 
-function renderKPIs() {
-  const modelCount = Object.keys(DATA.models).length;
-  const totalMatches = DATA.overall.total_matches + DATA.grand_melee.total_matches;
-  const arenaCount = Object.keys(DATA.arenas).length + 1;
-  document.getElementById("kpi-grid").innerHTML = `
-    <div class="kpi-box"><div class="kpi-val">${modelCount}</div><div class="kpi-label">Validated Models</div></div>
-    <div class="kpi-box"><div class="kpi-val">${totalMatches.toLocaleString()}</div><div class="kpi-label">Matches Simulated</div></div>
-    <div class="kpi-box"><div class="kpi-val">${arenaCount}</div><div class="kpi-label">Integer Arenas</div></div>
-  `;
+function renderMeta() {
+  const nModels = Object.keys(DATA.models).length;
+  const nMatches = DATA.overall.total_matches + DATA.grand_melee.total_matches;
+  document.getElementById("meta-line").textContent =
+    `${nModels} models · ${nMatches.toLocaleString()} matches · 5 integer arenas · updated ${DATA.generated_at}`;
   document.getElementById("footer-meta").textContent =
-    `${DATA.rules_summary} · Updated ${DATA.generated_at}`;
+    `${DATA.rules_summary} · ${DATA.generated_at}`;
 }
 
 function renderTabs() {
@@ -54,9 +57,8 @@ function renderTabs() {
 
 function renderArena() {
   const arena = getArenaObj(currentArena);
-  document.getElementById("arena-title").textContent = arena.title;
-  document.getElementById("arena-subtitle").textContent = arena.subtitle;
-  document.getElementById("arena-matches").textContent = `${arena.total_matches.toLocaleString()} matches`;
+  document.getElementById("arena-subtitle").textContent =
+    `${arena.subtitle} (${arena.total_matches.toLocaleString()} matches)`;
 
   const sortToggle = document.getElementById("sort-toggle");
   const heatmapSection = document.getElementById("heatmap-section");
@@ -70,118 +72,94 @@ function renderArena() {
       <tr>
         <th>#</th>
         <th>Model</th>
-        <th>Avg Rank</th>
-        <th>1st Place %</th>
-        <th>Avg Score</th>
-        <th>Median Score</th>
-        <th>LOC</th>
+        <th class="num">Avg Rank</th>
+        <th class="num">1st Place %</th>
+        <th class="num">Avg Score</th>
+        <th class="num">Median</th>
       </tr>
     `;
     body.innerHTML = arena.leaderboard
       .map((row, idx) => {
         const meta = DATA.models[row.id];
         return `
-          <tr data-model="${row.id}">
-            <td class="rank-cell rank-${idx + 1}">${idx + 1}</td>
+          <tr>
+            <td class="mono">${idx + 1}</td>
             <td>
-              <div class="model-cell">
-                <div class="model-name-row">
-                  <span class="model-title">${meta.display_name}</span>
-                  <span class="provider-badge provider-${meta.provider}">${meta.provider}</span>
-                </div>
-                <span class="strategy-mini">${meta.strategy_tag}</span>
-              </div>
+              <div class="model-name">${meta.display_name}</div>
+              <div class="model-sub">${meta.provider} · ${meta.strategy_tag}</div>
             </td>
-            <td class="elo-main">${row.avg_rank.toFixed(2)}</td>
-            <td class="mono">${row.first_place_rate.toFixed(1)}%</td>
-            <td class="mono">${row.mean_pts.toFixed(1)}</td>
-            <td class="mono">${row.median_pts.toFixed(1)}</td>
-            <td class="mono">${meta.lines}</td>
+            <td class="num"><strong>${row.avg_rank.toFixed(2)}</strong></td>
+            <td class="num">${row.first_place_rate.toFixed(1)}%</td>
+            <td class="num">${row.mean_pts.toFixed(1)}</td>
+            <td class="num">${row.median_pts.toFixed(1)}</td>
           </tr>
         `;
       })
       .join("");
-  } else {
-    sortToggle.style.display = "flex";
-    heatmapSection.style.display = "block";
-    const rows = [...arena.leaderboard];
-    if (currentSort === "mean_pts") {
-      rows.sort((a, b) => b.mean_pts - a.mean_pts);
-    } else {
-      rows.sort((a, b) => b.elo - a.elo);
-    }
-
-    head.innerHTML = `
-      <tr>
-        <th>#</th>
-        <th>Model</th>
-        <th>Elo (95% CI)</th>
-        <th>Win %</th>
-        <th>W–D–L</th>
-        <th>Solo (1vN-1)</th>
-        <th>Maj (N-1v1)</th>
-        <th>Avg Score</th>
-        <th>Med Score</th>
-      </tr>
-    `;
-    body.innerHTML = rows
-      .map((row, idx) => {
-        const meta = DATA.models[row.id];
-        const ciSpan = ((row.elo_hi - row.elo_lo) / 2).toFixed(0);
-        const soloTxt = row.solo_win_rate !== null ? `${row.solo_win_rate.toFixed(1)}%` : "—";
-        const majTxt = row.maj_win_rate !== null ? `${row.maj_win_rate.toFixed(1)}%` : "—";
-        return `
-          <tr data-model="${row.id}">
-            <td class="rank-cell rank-${idx + 1}">${idx + 1}</td>
-            <td>
-              <div class="model-cell">
-                <div class="model-name-row">
-                  <span class="model-title">${meta.display_name}</span>
-                  <span class="provider-badge provider-${meta.provider}">${meta.provider}</span>
-                </div>
-                <span class="strategy-mini">${meta.strategy_tag}</span>
-              </div>
-            </td>
-            <td>
-              <div class="elo-main">${row.elo.toFixed(1)}</div>
-              <div class="elo-ci">±${ciSpan} (${row.elo_lo.toFixed(0)}–${row.elo_hi.toFixed(0)})</div>
-            </td>
-            <td>
-              <div class="wr-bar-wrap">
-                <div class="wr-bar"><div class="wr-fill" style="width:${row.win_rate}%"></div></div>
-                <span class="mono">${row.win_rate.toFixed(1)}%</span>
-              </div>
-            </td>
-            <td class="mono">${row.wins}–${row.draws}–${row.losses}</td>
-            <td class="mono">${soloTxt}</td>
-            <td class="mono">${majTxt}</td>
-            <td class="mono">${row.mean_pts.toFixed(1)}</td>
-            <td class="mono">${row.median_pts.toFixed(1)}</td>
-          </tr>
-        `;
-      })
-      .join("");
-
-    renderHeatmap(arena, rows.map((r) => r.id));
+    return;
   }
 
-  body.querySelectorAll("tr").forEach((tr) => {
-    tr.addEventListener("click", () => openModelModal(tr.dataset.model));
-  });
+  sortToggle.style.display = "flex";
+  heatmapSection.style.display = "block";
+  const rows = [...arena.leaderboard];
+  if (currentSort === "mean_pts") {
+    rows.sort((a, b) => b.mean_pts - a.mean_pts);
+  } else {
+    rows.sort((a, b) => b.elo - a.elo);
+  }
+
+  head.innerHTML = `
+    <tr>
+      <th>#</th>
+      <th>Model</th>
+      <th class="num">Elo (95% CI)</th>
+      <th class="num">Win %</th>
+      <th class="num">W–D–L</th>
+      <th class="num">Avg Score</th>
+      <th class="num">Median</th>
+    </tr>
+  `;
+  body.innerHTML = rows
+    .map((row, idx) => {
+      const meta = DATA.models[row.id];
+      const ciHalf = ((row.elo_hi - row.elo_lo) / 2).toFixed(0);
+      return `
+        <tr>
+          <td class="mono">${idx + 1}</td>
+          <td>
+            <div class="model-name">${meta.display_name}</div>
+            <div class="model-sub">${meta.provider} · ${meta.strategy_tag}</div>
+          </td>
+          <td class="num">
+            <strong>${row.elo.toFixed(1)}</strong>
+            <span class="ci">±${ciHalf}</span>
+          </td>
+          <td class="num">${row.win_rate.toFixed(1)}%</td>
+          <td class="num">${row.wins}–${row.draws}–${row.losses}</td>
+          <td class="num">${row.mean_pts.toFixed(1)}</td>
+          <td class="num">${row.median_pts.toFixed(1)}</td>
+        </tr>
+      `;
+    })
+    .join("");
+
+  renderHeatmap(arena, rows.map((r) => r.id));
 }
 
 function renderHeatmap(arena, order) {
   const pw = arena.pairwise;
-  const headerCells = order.map((id) => `<th>${id.replace(/_/g, " ")}</th>`).join("");
+  const headerCells = order.map((id) => `<th>${id}</th>`).join("");
   const rowsHtml = order
     .map((a) => {
       const cells = order
         .map((b) => {
-          if (a === b) return `<td class="heatmap-cell heatmap-diag">—</td>`;
+          if (a === b) return `<td style="color:#9ca3af">—</td>`;
           const cell = pw[a][b];
           const wr = cell.win_rate;
           const [w, d, l] = cell.wdl;
-          return `<td class="heatmap-cell" style="background:${winRateColor(wr)}" title="${a} vs ${b}: ${wr}% (${w}W-${d}D-${l}L)">${wr.toFixed(0)}%</td>`;
+          const alpha = Math.min(0.28, Math.abs(wr - 50) / 140);
+          const bg = wr >= 50 ? `rgba(16, 185, 129, ${alpha})` : `rgba(239, 68, 68, ${alpha})`;
+          return `<td style="background:${bg}" title="${a} vs ${b}: ${wr}% (${w}W-${d}D-${l}L)">${wr.toFixed(0)}%</td>`;
         })
         .join("");
       return `<tr><th class="row-head">${a}</th>${cells}</tr>`;
@@ -195,111 +173,202 @@ function renderHeatmap(arena, order) {
   `;
 }
 
-function renderScaling() {
-  const el = document.getElementById("scaling-grid");
-  el.innerHTML = DATA.low_vs_high
-    .map((item) => {
-      const cls = item.delta_elo >= 0 ? "delta-pos" : "delta-neg";
-      const sign = item.delta_elo >= 0 ? "+" : "";
-      return `
-        <div class="scaling-card">
-          <div class="scaling-top">
-            <span class="model-title">${item.family}</span>
-            <span class="${cls}">${sign}${item.delta_elo.toFixed(1)} Elo</span>
-          </div>
-          <div class="scaling-bars">
-            <div>Low:  ${item.low_elo.toFixed(1)} Elo · ${item.low_pts.toFixed(1)} pts</div>
-            <div>High: ${item.high_elo.toFixed(1)} Elo · ${item.high_pts.toFixed(1)} pts</div>
-            <div class="muted">Direct High Win%: ${item.direct_high_win_rate.toFixed(1)}%</div>
-          </div>
-        </div>
-      `;
-    })
-    .join("");
-}
-
-function renderStrategies() {
+function renderModelsTable() {
   const order = DATA.overall.leaderboard.map((r) => r.id);
-  const el = document.getElementById("strategy-grid");
-  el.innerHTML = order
+  document.getElementById("models-body").innerHTML = order
     .map((id) => {
       const meta = DATA.models[id];
       const overall = DATA.overall.leaderboard.find((r) => r.id === id);
       return `
-        <div class="strategy-card" data-model="${id}">
-          <div class="model-name-row" style="margin-bottom:4px">
-            <h3>${meta.display_name}</h3>
-            <span class="provider-badge provider-${meta.provider}">${meta.provider}</span>
-          </div>
-          <div class="tag">${meta.strategy_tag} · ${meta.lines} LOC · ${overall.elo.toFixed(1)} Elo</div>
-          <p>${meta.blurb}</p>
-        </div>
+        <tr>
+          <td class="model-name">${meta.display_name}</td>
+          <td>${meta.provider}</td>
+          <td class="num">${meta.lines}</td>
+          <td class="num">${overall.elo.toFixed(1)}</td>
+          <td>${meta.blurb}</td>
+        </tr>
       `;
     })
     .join("");
-  el.querySelectorAll(".strategy-card").forEach((card) => {
-    card.addEventListener("click", () => openModelModal(card.dataset.model));
+}
+
+function initReplays() {
+  const sel = document.getElementById("replay-select");
+  sel.innerHTML = DATA.replays
+    .map((r, i) => `<option value="${i}">${r.title}</option>`)
+    .join("");
+  sel.addEventListener("change", () => {
+    stopPlay();
+    loadReplay(Number(sel.value));
   });
+  document.getElementById("round-slider").addEventListener("input", (e) => {
+    stopPlay();
+    currentRound = Number(e.target.value);
+    renderReplayFrame();
+  });
+  document.getElementById("btn-play").addEventListener("click", () => {
+    if (playTimer) {
+      stopPlay();
+    } else {
+      startPlay();
+    }
+  });
+  document.getElementById("btn-step").addEventListener("click", () => {
+    stopPlay();
+    if (currentRound < currentReplay.num_rounds) {
+      currentRound += 1;
+      renderReplayFrame();
+    }
+  });
+  document.getElementById("btn-reset").addEventListener("click", () => {
+    stopPlay();
+    currentRound = 1;
+    renderReplayFrame();
+  });
+
+  if (DATA.replays.length > 0) {
+    loadReplay(0);
+  }
 }
 
-function openModelModal(id) {
-  const meta = DATA.models[id];
-  const overall = DATA.overall.leaderboard.find((r) => r.id === id);
-  const melee = DATA.grand_melee.leaderboard.find((r) => r.id === id);
-  const arenaCards = Object.values(DATA.arenas)
-    .map((a) => {
-      const r = a.leaderboard.find((x) => x.id === id);
-      return `
-        <div class="modal-stat">
-          <div class="k">${a.title}</div>
-          <div class="v">${r.elo.toFixed(1)} Elo</div>
-          <div class="elo-ci">${r.win_rate.toFixed(1)}% · ${r.mean_pts.toFixed(1)} pts</div>
-        </div>
-      `;
+function loadReplay(index) {
+  currentReplay = DATA.replays[index];
+  currentRound = currentReplay.num_rounds;
+  const slider = document.getElementById("round-slider");
+  slider.min = "1";
+  slider.max = String(currentReplay.num_rounds);
+  slider.value = String(currentRound);
+  document.getElementById("replay-subtitle").textContent = currentReplay.subtitle;
+  renderReplayFrame();
+}
+
+function startPlay() {
+  if (currentRound >= currentReplay.num_rounds) {
+    currentRound = 1;
+  }
+  document.getElementById("btn-play").textContent = "Pause";
+  playTimer = setInterval(() => {
+    if (currentRound >= currentReplay.num_rounds) {
+      stopPlay();
+      return;
+    }
+    currentRound += 1;
+    renderReplayFrame();
+  }, 120);
+}
+
+function stopPlay() {
+  if (playTimer) {
+    clearInterval(playTimer);
+    playTimer = null;
+  }
+  document.getElementById("btn-play").textContent = "Play";
+}
+
+function renderReplayFrame() {
+  const rep = currentReplay;
+  const rnd = rep.rounds[currentRound - 1];
+  document.getElementById("round-slider").value = String(currentRound);
+  document.getElementById("round-label").textContent = `Round ${currentRound} / ${rep.num_rounds}`;
+
+  const W = 840;
+  const H = 280;
+  const padL = 56;
+  const padR = 16;
+  const padT = 16;
+  const padB = 30;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  const lastRound = rep.rounds[rep.num_rounds - 1];
+  const maxScore = Math.max(
+    1,
+    ...rep.seats.map((s) => Number(lastRound.scores[String(s.pid)] || 0))
+  );
+
+  const xOf = (r) => padL + ((r - 1) / Math.max(1, rep.num_rounds - 1)) * plotW;
+  const yOf = (sc) => padT + plotH - (sc / maxScore) * plotH;
+
+  const yTicks = [0, 0.25, 0.5, 0.75, 1.0];
+  let svg = "";
+  for (const t of yTicks) {
+    const val = Math.round(maxScore * t);
+    const y = yOf(val);
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e5e7eb" stroke-width="1" />`;
+    svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#6b7280" font-family="monospace">${val}</text>`;
+  }
+
+  const curX = xOf(currentRound);
+  svg += `<line x1="${curX}" y1="${padT}" x2="${curX}" y2="${padT + plotH}" stroke="#9ca3af" stroke-dasharray="3,3" stroke-width="1" />`;
+
+  rep.seats.forEach((seat, idx) => {
+    const color = PALETTE[idx % PALETTE.length];
+    const pidKey = String(seat.pid);
+    const pts = [];
+    for (let i = 0; i < currentRound; i++) {
+      const rObj = rep.rounds[i];
+      pts.push(`${xOf(rObj.r).toFixed(1)},${yOf(rObj.scores[pidKey]).toFixed(1)}`);
+    }
+    svg += `<polyline fill="none" stroke="${color}" stroke-width="1.8" points="${pts.join(" ")}" />`;
+    const curY = yOf(rnd.scores[pidKey]);
+    svg += `<circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="3.2" fill="${color}" />`;
+  });
+
+  svg += `<text x="${padL}" y="${H - 8}" font-size="11" fill="#6b7280" font-family="monospace">R1</text>`;
+  svg += `<text x="${W - padR}" y="${H - 8}" text-anchor="end" font-size="11" fill="#6b7280" font-family="monospace">R${rep.num_rounds}</text>`;
+  document.getElementById("score-chart").innerHTML = svg;
+
+  document.getElementById("replay-legend").innerHTML = rep.seats
+    .map((seat, idx) => {
+      const color = PALETTE[idx % PALETTE.length];
+      return `<span class="legend-item"><span class="swatch" style="background:${color}"></span>Seat ${seat.pid}: ${seat.family}</span>`;
     })
     .join("");
 
-  const pw = DATA.overall.pairwise[id];
-  const opps = Object.keys(pw)
-    .filter((k) => k !== id)
-    .map((k) => ({ opp: k, wr: pw[k].win_rate }))
-    .sort((a, b) => b.wr - a.wr);
+  if (rnd.winner !== null) {
+    const winSeat = rep.seats.find((s) => s.pid === rnd.winner);
+    document.getElementById("round-summary").innerHTML =
+      `<strong>Round ${rnd.r}:</strong> Seat ${rnd.winner} (${winSeat.family}) won <strong>+${rnd.points}</strong> with lowest unique bid <code>${rnd.winning_bid}</code>.`;
+  } else {
+    document.getElementById("round-summary").innerHTML =
+      `<strong>Round ${rnd.r}:</strong> All bids collided — no winner (0 points awarded).`;
+  }
 
-  document.getElementById("modal-content").innerHTML = `
-    <div class="model-name-row" style="margin-bottom:6px">
-      <h2 style="margin:0">${meta.display_name}</h2>
-      <span class="provider-badge provider-${meta.provider}">${meta.provider}</span>
-      <span class="pill">${meta.effort}</span>
-    </div>
-    <p class="muted" style="margin-bottom:10px">${meta.strategy_tag} · <code>${meta.file}</code> (${meta.lines} lines, hash <code>${meta.code_hash}</code>)</p>
-    <p style="margin:0 0 14px">${meta.blurb}</p>
-    <div class="modal-grid">
-      <div class="modal-stat"><div class="k">Overall Elo</div><div class="v">${overall.elo.toFixed(1)}</div><div class="elo-ci">${overall.elo_lo}–${overall.elo_hi}</div></div>
-      <div class="modal-stat"><div class="k">Overall Win %</div><div class="v">${overall.win_rate.toFixed(1)}%</div><div class="elo-ci">${overall.wins}W–${overall.draws}D–${overall.losses}L</div></div>
-      <div class="modal-stat"><div class="k">Grand Melee</div><div class="v">#${melee.avg_rank.toFixed(2)}</div><div class="elo-ci">${melee.first_place_rate}% 1st place</div></div>
-      ${arenaCards}
-    </div>
-    <p class="muted">
-      <strong>Best matchup:</strong> ${opps[0].opp} (${opps[0].wr.toFixed(1)}%) &nbsp;|&nbsp;
-      <strong>Toughest matchup:</strong> ${opps[opps.length - 1].opp} (${opps[opps.length - 1].wr.toFixed(1)}%)
-    </p>
-  `;
-  document.getElementById("model-modal").classList.remove("hidden");
+  const bidCounts = {};
+  for (const seat of rep.seats) {
+    const b = rnd.bids[String(seat.pid)];
+    bidCounts[b] = (bidCounts[b] || 0) + 1;
+  }
+
+  const sortedSeats = [...rep.seats].sort(
+    (a, b) => rnd.scores[String(b.pid)] - rnd.scores[String(a.pid)]
+  );
+  document.getElementById("replay-round-body").innerHTML = sortedSeats
+    .map((seat) => {
+      const pidKey = String(seat.pid);
+      const b = rnd.bids[pidKey];
+      const sc = rnd.scores[pidKey];
+      const isWin = rnd.winner === seat.pid;
+      let outcome = "—";
+      if (isWin) outcome = `+${rnd.points}`;
+      else if (bidCounts[b] > 1) outcome = "collided";
+      return `
+        <tr class="${isWin ? "win-row" : ""}">
+          <td class="mono">${seat.pid}</td>
+          <td>${seat.family}</td>
+          <td class="num">${b}</td>
+          <td class="num">${outcome}</td>
+          <td class="num"><strong>${sc.toFixed(0)}</strong></td>
+        </tr>
+      `;
+    })
+    .join("");
 }
 
-document.getElementById("modal-close").addEventListener("click", () => {
-  document.getElementById("model-modal").classList.add("hidden");
-});
-document.getElementById("model-modal").addEventListener("click", (e) => {
-  if (e.target.id === "model-modal") {
-    document.getElementById("model-modal").classList.add("hidden");
-  }
-});
-
-document.querySelectorAll(".toggle-btn").forEach((btn) => {
+document.querySelectorAll(".link-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     currentSort = btn.dataset.sort;
-    document.querySelectorAll(".toggle-btn").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll(".link-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     renderArena();
   });
@@ -309,13 +378,13 @@ fetch("data.json")
   .then((r) => r.json())
   .then((json) => {
     DATA = json;
-    renderKPIs();
+    renderMeta();
     renderTabs();
     renderArena();
-    renderScaling();
-    renderStrategies();
+    renderModelsTable();
+    initReplays();
   })
   .catch((err) => {
     document.getElementById("arena-subtitle").textContent =
-      `Failed to load data.json (${err}). Serve docs/ over HTTP (e.g. python3 -m http.server -d docs) or GitHub Pages.`;
+      `Failed to load data.json (${err}). Serve docs/ via HTTP (python3 -m http.server -d docs 8000) or GitHub Pages.`;
   });

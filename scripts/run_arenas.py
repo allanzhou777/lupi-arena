@@ -11,6 +11,7 @@ import random
 import statistics
 import sys
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -490,10 +491,146 @@ def _run_grand_melee(
     return data
 
 
+def _eval_pair_worker(
+    args: tuple[ArenaSpec, str, str, str, str, str],
+) -> tuple[str, str, dict[str, object]]:
+    arena, cache_key, fam_a, mod_a, fam_b, mod_b = args
+    cls_a = _load_bot_from_module(mod_a, fam_a)
+    cls_b = _load_bot_from_module(mod_b, fam_b)
+    rec = _evaluate_pair_in_arena(arena, fam_a, cls_a, fam_b, cls_b)
+    return arena.arena_id, cache_key, rec
+
+
+def _load_bot_from_module(mod_name: str, family_name: str) -> type[BaseBot]:
+    module = importlib.import_module(mod_name)
+    for _, obj in inspect.getmembers(module, inspect.isclass):
+        if (
+            issubclass(obj, BaseBot)
+            and obj is not BaseBot
+            and obj.__module__ == mod_name
+            and getattr(obj, "family_name", obj.__name__) == family_name
+        ):
+            return obj
+    raise LookupError(f"Could not find bot {family_name} in {mod_name}")
+
+
+def _record_replay(
+    replay_id: str,
+    title: str,
+    subtitle: str,
+    seat_specs: list[tuple[str, type[BaseBot]]],
+    cfg: GameConfig,
+    seed: int,
+) -> dict[str, object]:
+    res = run_match(seat_specs, cfg, seed=seed, shuffle_seats=True)
+    seats = [
+        {"pid": pid, "family": fam}
+        for pid, fam in sorted(res.seat_families.items())
+    ]
+    rounds = [
+        {
+            "r": rnd.round_index + 1,
+            "bids": {str(pid): rnd.bids[pid] for pid in res.seat_families},
+            "winner": rnd.winner_id,
+            "winning_bid": rnd.winning_bid,
+            "points": rnd.points_awarded,
+            "scores": {str(pid): rnd.cumulative_scores[pid] for pid in res.seat_families},
+        }
+        for rnd in res.rounds
+    ]
+    return {
+        "id": replay_id,
+        "title": title,
+        "subtitle": subtitle,
+        "num_players": cfg.num_players,
+        "max_value": int(cfg.max_value) if cfg.max_value is not None else None,
+        "num_rounds": cfg.num_rounds,
+        "seats": seats,
+        "rounds": rounds,
+    }
+
+
+def _build_featured_replays(
+    bots: dict[str, tuple[type[BaseBot], Path, str, int]],
+) -> list[dict[str, object]]:
+    replays: list[dict[str, object]] = []
+    pair_specs = [
+        (
+            "opus_vs_sonnet_5p",
+            "Opus 5.6 (High) vs Sonnet 5.6 (High) — 5P Standard (2v3)",
+            "5 seats · M=100 · 150 rounds · 2 Opus vs 3 Sonnet",
+            [("opus_5_6_high", 2), ("sonnet_5_6_high", 3)],
+            100,
+            7001,
+        ),
+        (
+            "opus_vs_helium_5p",
+            "Opus 5.6 (High) vs Helium (High) — 5P Standard (3v2)",
+            "5 seats · M=100 · 150 rounds · 3 Opus vs 2 Helium",
+            [("opus_5_6_high", 3), ("helium_high", 2)],
+            100,
+            7002,
+        ),
+        (
+            "sonnet_vs_astra_1000",
+            "Sonnet 5.6 (High) vs Astra (High) — 5P High-Stakes (M=1000)",
+            "5 seats · M=1000 · 150 rounds · 2 Sonnet vs 3 Astra",
+            [("sonnet_5_6_high", 2), ("astra_high", 3)],
+            1000,
+            7003,
+        ),
+        (
+            "helium_vs_neon_5p",
+            "Helium (High) vs Neon (High) — 5P Standard (3v2)",
+            "5 seats · M=100 · 150 rounds · Coalition vs Pure GTO",
+            [("helium_high", 3), ("neon_high", 2)],
+            100,
+            7004,
+        ),
+    ]
+    for rid, title, sub, comp, cap, seed in pair_specs:
+        if all(name in bots for name, _ in comp):
+            seat_specs: list[tuple[str, type[BaseBot]]] = []
+            for name, count in comp:
+                seat_specs.extend([(name, bots[name][0])] * count)
+            cfg = GameConfig(
+                mode=GameMode.INTEGER,
+                num_players=len(seat_specs),
+                num_rounds=150,
+                max_value=float(cap),
+                history_visibility=HistoryVisibility.FULL,
+            )
+            replays.append(_record_replay(rid, title, sub, seat_specs, cfg, seed))
+
+    names = sorted(bots.keys())
+    if len(names) >= 3:
+        cfg = GameConfig(
+            mode=GameMode.INTEGER,
+            num_players=len(names),
+            num_rounds=150,
+            max_value=100.0,
+            history_visibility=HistoryVisibility.FULL,
+        )
+        replays.append(
+            _record_replay(
+                "grand_melee_all",
+                f"{len(names)}P Grand Melee — All Models Simultaneous (0 Clones)",
+                f"{len(names)} seats · M=100 · 150 rounds · 1 seat per model",
+                [(n, bots[n][0]) for n in names],
+                cfg,
+                7005,
+            )
+        )
+    return replays
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run cached integer-only LUPI arenas and export docs/data.json.")
+    parser = argparse.ArgumentParser(
+        description="Run parallel cached integer-only LUPI arenas and export docs/data.json."
+    )
     parser.add_argument("--cache-dir", type=Path, default=REPO_ROOT / "results" / "cache")
     parser.add_argument("--out-json", type=Path, default=REPO_ROOT / "docs" / "data.json")
+    parser.add_argument("--workers", type=int, default=None)
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
 
@@ -509,35 +646,60 @@ def main() -> int:
         print(f"[PASS] {n} (hash={bots[n][2]}, lines={bots[n][3]})")
 
     args.cache_dir.mkdir(parents=True, exist_ok=True)
-    arenas_out: dict[str, dict[str, object]] = {}
-    all_pair_records: list[dict[str, object]] = []
+    cache_maps: dict[str, dict[str, dict[str, object]]] = {}
+    pending_jobs: list[tuple[ArenaSpec, str, str, str, str, str]] = []
+    arena_keys: dict[str, list[str]] = {}
+    hits_by_arena: dict[str, int] = defaultdict(int)
+    misses_by_arena: dict[str, int] = defaultdict(int)
 
     for arena in ARENAS:
         cache_file = args.cache_dir / f"{arena.arena_id}.json"
-        cache_map: dict[str, dict[str, object]] = (
+        cmap: dict[str, dict[str, object]] = (
             json.loads(cache_file.read_text(encoding="utf-8"))
             if cache_file.exists() and not args.force
             else {}
         )
-        arena_records: list[dict[str, object]] = []
-        hits = 0
-        misses = 0
-
+        cache_maps[arena.arena_id] = cmap
+        keys: list[str] = []
         for fam_a, fam_b in itertools.combinations(names, 2):
             key = _pair_cache_key(arena, fam_a, bots[fam_a][2], fam_b, bots[fam_b][2])
-            if key in cache_map:
-                rec = cache_map[key]
-                hits += 1
+            keys.append(key)
+            if key in cmap:
+                hits_by_arena[arena.arena_id] += 1
             else:
-                rec = _evaluate_pair_in_arena(arena, fam_a, bots[fam_a][0], fam_b, bots[fam_b][0])
-                cache_map[key] = rec
-                misses += 1
-            arena_records.append(rec)
-            all_pair_records.append(rec)
+                misses_by_arena[arena.arena_id] += 1
+                pending_jobs.append(
+                    (
+                        arena,
+                        key,
+                        fam_a,
+                        f"bots.{bots[fam_a][1].stem}",
+                        fam_b,
+                        f"bots.{bots[fam_b][1].stem}",
+                    )
+                )
+        arena_keys[arena.arena_id] = keys
 
-        cache_file.write_text(json.dumps(cache_map, indent=2) + "\n", encoding="utf-8")
-        print(f"[{arena.arena_id}] cache hits={hits}, computed={misses}")
+    if pending_jobs:
+        with ProcessPoolExecutor(max_workers=args.workers) as pool:
+            futures = [pool.submit(_eval_pair_worker, job) for job in pending_jobs]
+            for fut in as_completed(futures):
+                aid, key, rec = fut.result()
+                cache_maps[aid][key] = rec
 
+    arenas_out: dict[str, dict[str, object]] = {}
+    all_pair_records: list[dict[str, object]] = []
+    for arena in ARENAS:
+        cmap = cache_maps[arena.arena_id]
+        cache_file = args.cache_dir / f"{arena.arena_id}.json"
+        if misses_by_arena[arena.arena_id] > 0:
+            cache_file.write_text(json.dumps(cmap, indent=2) + "\n", encoding="utf-8")
+        print(
+            f"[{arena.arena_id}] cache hits={hits_by_arena[arena.arena_id]}, "
+            f"computed={misses_by_arena[arena.arena_id]}"
+        )
+        arena_records = [cmap[k] for k in arena_keys[arena.arena_id]]
+        all_pair_records.extend(arena_records)
         agg = _aggregate_arena(names, arena_records, seed=arena.seed)
         arenas_out[arena.arena_id] = {
             "arena_id": arena.arena_id,
@@ -552,7 +714,7 @@ def main() -> int:
     overall_agg = _aggregate_arena(names, all_pair_records, seed=9999)
     overall_out = {
         "arena_id": "overall",
-        "title": "Overall Leaderboard",
+        "title": "Overall",
         "subtitle": "Pooled across all 4 bounded integer FULL-history arenas (3P, 5P M=100, 10P M=200, 5P M=1000)",
         **overall_agg,
     }
@@ -561,6 +723,7 @@ def main() -> int:
     if args.force and melee_cache.exists():
         melee_cache.unlink()
     grand_melee_out = _run_grand_melee(bots, melee_cache)
+    replays_out = _build_featured_replays(bots)
 
     models_meta: dict[str, dict[str, object]] = {}
     for n in names:
@@ -610,12 +773,13 @@ def main() -> int:
 
     export_payload = {
         "generated_at": datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC"),
-        "rules_summary": "Integer-only Value-Weighted LUPI | FULL history | Bounded finite caps | Stratified mirrored splits",
+        "rules_summary": "Integer-only Value-Weighted LUPI · FULL history · Bounded caps · Stratified mirrored splits",
         "models": models_meta,
         "overall": overall_out,
         "arenas": arenas_out,
         "grand_melee": grand_melee_out,
         "low_vs_high": low_vs_high,
+        "replays": replays_out,
     }
 
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
