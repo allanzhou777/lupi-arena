@@ -5,18 +5,23 @@ let currentReplay = null;
 let currentRound = 1;
 let playTimer = null;
 
-const PALETTE = [
-  "#111827",
-  "#2563eb",
-  "#d97706",
-  "#059669",
-  "#dc2626",
-  "#7c3aed",
-  "#0891b2",
-  "#be185d",
-  "#4b5563",
-  "#65a30d",
-];
+const MODEL_COLORS = {
+  opus_5_6_high: { color: "#c85a32", dash: "" },
+  opus_5_6_low: { color: "#e89b7c", dash: "5,3" },
+  sonnet_5_6_high: { color: "#d97757", dash: "" },
+  sonnet_5_6_low: { color: "#f0b49c", dash: "5,3" },
+  astra_high: { color: "#10a37f", dash: "" },
+  astra_low: { color: "#5ec9ad", dash: "5,3" },
+  neon_high: { color: "#2563eb", dash: "" },
+  neon_low: { color: "#7aa7f9", dash: "5,3" },
+  helium_high: { color: "#4f46e5", dash: "" },
+  helium_low: { color: "#9390f5", dash: "5,3" },
+};
+
+function getModelColor(id) {
+  if (MODEL_COLORS[id]) return MODEL_COLORS[id];
+  return { color: "#4b5563", dash: "" };
+}
 
 function getArenaObj(key) {
   if (key === "overall") return DATA.overall;
@@ -111,12 +116,14 @@ function renderArena() {
     .map((row, idx) => {
       const meta = DATA.models[row.id];
       const ciHalf = ((row.elo_hi - row.elo_lo) / 2).toFixed(0);
+      const mc = getModelColor(row.id).color;
+      const dot = `<span class="brand-dot" style="background:${mc}"></span>`;
       if (isMelee) {
         return `
-          <tr>
+          <tr class="row-${meta.provider}">
             <td class="center">${idx + 1}</td>
             <td>
-              <div class="model-name">${meta.display_name}</div>
+              <div class="model-name">${dot}${meta.display_name}</div>
               <div class="model-sub">${meta.provider} · ${meta.strategy_tag}</div>
             </td>
             <td class="num">
@@ -132,10 +139,10 @@ function renderArena() {
         `;
       }
       return `
-        <tr>
+        <tr class="row-${meta.provider}">
           <td class="center">${idx + 1}</td>
           <td>
-            <div class="model-name">${meta.display_name}</div>
+            <div class="model-name">${dot}${meta.display_name}</div>
             <div class="model-sub">${meta.provider} · ${meta.strategy_tag}</div>
           </td>
           <td class="num">
@@ -185,13 +192,17 @@ function renderModelsTable() {
     .map((id) => {
       const meta = DATA.models[id];
       const overall = DATA.overall.leaderboard.find((r) => r.id === id);
+      const mc = getModelColor(id).color;
       return `
-        <tr>
-          <td class="model-name">${meta.display_name}</td>
+        <tr class="row-${meta.provider} strat-row-${meta.provider}">
+          <td><span class="model-name"><span class="brand-dot" style="background:${mc}"></span>${meta.display_name}</span></td>
           <td>${meta.provider}</td>
           <td class="num">${meta.lines}</td>
-          <td class="num">${overall.elo.toFixed(1)}</td>
-          <td>${meta.blurb}</td>
+          <td class="num"><strong>${overall.elo.toFixed(1)}</strong></td>
+          <td>
+            <div class="strat-tag strat-tag-${meta.provider}">${meta.strategy_tag}</div>
+            <div>${meta.blurb}</div>
+          </td>
         </tr>
       `;
     })
@@ -303,17 +314,18 @@ function renderReplayFrame() {
   const curX = xOf(currentRound);
   svg += `<line x1="${curX}" y1="${padT}" x2="${curX}" y2="${padT + plotH}" stroke="#9ca3af" stroke-dasharray="3,3" stroke-width="1" />`;
 
-  rep.seats.forEach((seat, idx) => {
-    const color = PALETTE[idx % PALETTE.length];
+  rep.seats.forEach((seat) => {
+    const style = getModelColor(seat.family);
     const pidKey = String(seat.pid);
     const pts = [];
     for (let i = 0; i < currentRound; i++) {
       const rObj = rep.rounds[i];
       pts.push(`${xOf(rObj.r).toFixed(1)},${yOf(rObj.scores[pidKey]).toFixed(1)}`);
     }
-    svg += `<polyline fill="none" stroke="${color}" stroke-width="2" points="${pts.join(" ")}" />`;
+    const dashAttr = style.dash ? ` stroke-dasharray="${style.dash}"` : "";
+    svg += `<polyline fill="none" stroke="${style.color}" stroke-width="2.1"${dashAttr} points="${pts.join(" ")}" />`;
     const curY = yOf(rnd.scores[pidKey]);
-    svg += `<circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="3.4" fill="${color}" />`;
+    svg += `<circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="3.4" fill="${style.color}" />`;
   });
 
   svg += `<text x="${padL}" y="${H - 8}" font-size="11" fill="#6b7280" font-family="monospace">Round 1</text>`;
@@ -321,9 +333,9 @@ function renderReplayFrame() {
   document.getElementById("score-chart").innerHTML = svg;
 
   document.getElementById("replay-legend").innerHTML = rep.seats
-    .map((seat, idx) => {
-      const color = PALETTE[idx % PALETTE.length];
-      return `<span class="legend-item"><span class="swatch" style="background:${color}"></span>${seat.family}</span>`;
+    .map((seat) => {
+      const style = getModelColor(seat.family);
+      return `<span class="legend-item"><span class="swatch" style="background:${style.color}"></span>${seat.family}</span>`;
     })
     .join("");
 
@@ -354,10 +366,12 @@ function renderReplayFrame() {
       let outcome = "—";
       if (isWin) outcome = `+${rnd.points}`;
       else if (bidCounts[b] > 1) outcome = "collided";
+      const meta = DATA.models[seat.family];
+      const mc = getModelColor(seat.family).color;
       return `
-        <tr class="${isWin ? "win-row" : ""}">
+        <tr class="row-${meta.provider} ${isWin ? "win-row" : ""}">
           <td class="center">${idx + 1}</td>
-          <td class="model-name">${seat.family}</td>
+          <td><span class="model-name"><span class="brand-dot" style="background:${mc}"></span>${seat.family}</span></td>
           <td class="center">${b}</td>
           <td class="center">${outcome}</td>
           <td class="center"><strong>${sc.toFixed(0)}</strong></td>

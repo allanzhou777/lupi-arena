@@ -243,6 +243,77 @@ body {
 .model-name {
   font-weight: 600;
   color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.row-Anthropic td:first-child {
+  box-shadow: inset 3px 0 0 #d97757;
+}
+
+.row-OpenAI td:first-child {
+  box-shadow: inset 3px 0 0 #10a37f;
+}
+
+.row-Google td:first-child {
+  box-shadow: inset 3px 0 0 #4285f4;
+}
+
+.strat-row-Anthropic {
+  background: #fffaf7;
+}
+
+.strat-row-OpenAI {
+  background: #f5fcf9;
+}
+
+.strat-row-Google {
+  background: #f6f9ff;
+}
+
+.strat-row-Anthropic:hover {
+  background: #fff2eb !important;
+}
+
+.strat-row-OpenAI:hover {
+  background: #e9faf3 !important;
+}
+
+.strat-row-Google:hover {
+  background: #ebf2ff !important;
+}
+
+.strat-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 3px;
+  margin-bottom: 3px;
+}
+
+.strat-tag-Anthropic {
+  background: rgba(217, 119, 87, 0.14);
+  color: #9a3412;
+}
+
+.strat-tag-OpenAI {
+  background: rgba(16, 163, 127, 0.14);
+  color: #065f46;
+}
+
+.strat-tag-Google {
+  background: rgba(66, 133, 244, 0.14);
+  color: #1e40af;
 }
 
 .model-sub {

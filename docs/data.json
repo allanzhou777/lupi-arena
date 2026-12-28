@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28 22:04 UTC",
+  "generated_at": "2026-12-28 22:25 UTC",
   "rules_summary": "Integer-only Value-Weighted LUPI \u00b7 FULL history \u00b7 Finite caps \u00b7 0-Clone 10P & 1v1 + 5P Multi-Seat",
   "models": {
     "astra_high": {
@@ -126,137 +126,137 @@
   "overall": {
     "arena_id": "overall",
     "title": "Overall",
-    "subtitle": "Pooled Bradley-Terry Elo across 10P Arenas (M=100 & M=1000), 1v1 Matrix, and 5P Multi-Seat",
+    "subtitle": "Equal-weighted across all 4 arenas (25% each: 10P M=100, 10P M=1000, 1v1 Matrix, 5P Multi-Seat)",
     "is_melee": false,
     "total_matches": 2140,
     "leaderboard": [
       {
         "id": "sonnet_5_6_high",
-        "elo": 1842.7,
-        "elo_lo": 1822.1,
-        "elo_hi": 1866.2,
+        "elo": 1827.9,
+        "elo_lo": 1790.7,
+        "elo_hi": 1873.7,
         "wins": 1588,
         "draws": 105,
         "losses": 143,
         "matches": 1836,
-        "win_rate": 89.4,
+        "win_rate": 82.3,
         "mean_pts": 208.6,
         "median_pts": 122.0
       },
       {
         "id": "opus_5_6_high",
-        "elo": 1578.8,
-        "elo_lo": 1563.5,
-        "elo_hi": 1591.0,
+        "elo": 1657.5,
+        "elo_lo": 1628.0,
+        "elo_hi": 1698.4,
         "wins": 1072,
         "draws": 132,
         "losses": 632,
         "matches": 1836,
-        "win_rate": 62.0,
+        "win_rate": 67.7,
         "mean_pts": 302.3,
         "median_pts": 28.0
       },
       {
-        "id": "astra_low",
-        "elo": 1507.7,
-        "elo_lo": 1494.4,
-        "elo_hi": 1521.8,
-        "wins": 933,
-        "draws": 45,
-        "losses": 858,
-        "matches": 1836,
-        "win_rate": 52.0,
-        "mean_pts": 107.4,
-        "median_pts": 25.0
-      },
-      {
-        "id": "opus_5_6_low",
-        "elo": 1488.4,
-        "elo_lo": 1474.2,
-        "elo_hi": 1503.3,
-        "wins": 833,
-        "draws": 143,
-        "losses": 860,
-        "matches": 1836,
-        "win_rate": 49.3,
-        "mean_pts": 214.9,
-        "median_pts": 21.0
-      },
-      {
-        "id": "neon_high",
-        "elo": 1487.9,
-        "elo_lo": 1473.1,
-        "elo_hi": 1503.4,
-        "wins": 874,
-        "draws": 58,
-        "losses": 904,
-        "matches": 1836,
-        "win_rate": 49.2,
-        "mean_pts": 313.5,
-        "median_pts": 29.0
-      },
-      {
         "id": "sonnet_5_6_low",
-        "elo": 1483.1,
-        "elo_lo": 1469.0,
-        "elo_hi": 1498.7,
+        "elo": 1522.5,
+        "elo_lo": 1492.3,
+        "elo_hi": 1552.0,
         "wins": 816,
         "draws": 149,
         "losses": 871,
         "matches": 1836,
-        "win_rate": 48.5,
+        "win_rate": 51.6,
         "mean_pts": 119.4,
         "median_pts": 18.0
       },
       {
-        "id": "neon_low",
-        "elo": 1458.9,
-        "elo_lo": 1443.7,
-        "elo_hi": 1474.1,
-        "wins": 802,
-        "draws": 49,
-        "losses": 985,
+        "id": "opus_5_6_low",
+        "elo": 1516.2,
+        "elo_lo": 1487.1,
+        "elo_hi": 1550.0,
+        "wins": 833,
+        "draws": 143,
+        "losses": 860,
         "matches": 1836,
-        "win_rate": 45.0,
-        "mean_pts": 115.2,
-        "median_pts": 22.0
+        "win_rate": 50.9,
+        "mean_pts": 214.9,
+        "median_pts": 21.0
+      },
+      {
+        "id": "astra_low",
+        "elo": 1487.6,
+        "elo_lo": 1452.0,
+        "elo_hi": 1524.7,
+        "wins": 933,
+        "draws": 45,
+        "losses": 858,
+        "matches": 1836,
+        "win_rate": 47.5,
+        "mean_pts": 107.4,
+        "median_pts": 25.0
       },
       {
         "id": "astra_high",
-        "elo": 1453.8,
-        "elo_lo": 1439.6,
-        "elo_hi": 1467.5,
+        "elo": 1486.2,
+        "elo_lo": 1452.1,
+        "elo_hi": 1518.8,
         "wins": 728,
         "draws": 170,
         "losses": 938,
         "matches": 1836,
-        "win_rate": 44.3,
+        "win_rate": 46.9,
         "mean_pts": 264.3,
         "median_pts": 18.0
       },
       {
+        "id": "neon_high",
+        "elo": 1485.4,
+        "elo_lo": 1441.3,
+        "elo_hi": 1527.8,
+        "wins": 874,
+        "draws": 58,
+        "losses": 904,
+        "matches": 1836,
+        "win_rate": 47.8,
+        "mean_pts": 313.5,
+        "median_pts": 29.0
+      },
+      {
         "id": "helium_high",
-        "elo": 1400.9,
-        "elo_lo": 1386.4,
-        "elo_hi": 1415.3,
+        "elo": 1480.2,
+        "elo_lo": 1444.2,
+        "elo_hi": 1517.3,
         "wins": 584,
         "draws": 183,
         "losses": 1069,
         "matches": 1836,
-        "win_rate": 36.8,
+        "win_rate": 46.1,
         "mean_pts": 121.7,
         "median_pts": 10.0
       },
       {
+        "id": "neon_low",
+        "elo": 1426.2,
+        "elo_lo": 1384.1,
+        "elo_hi": 1458.9,
+        "wins": 802,
+        "draws": 49,
+        "losses": 985,
+        "matches": 1836,
+        "win_rate": 39.9,
+        "mean_pts": 115.2,
+        "median_pts": 22.0
+      },
+      {
         "id": "helium_low",
-        "elo": 1297.8,
-        "elo_lo": 1280.1,
-        "elo_hi": 1312.4,
+        "elo": 1110.4,
+        "elo_lo": 1070.3,
+        "elo_hi": 1145.5,
         "wins": 394,
         "draws": 78,
         "losses": 1364,
         "matches": 1836,
-        "win_rate": 23.6,
+        "win_rate": 19.3,
         "mean_pts": 138.0,
         "median_pts": 13.0
       }
@@ -272,7 +272,7 @@
           ]
         },
         "astra_low": {
-          "win_rate": 48.0,
+          "win_rate": 58.6,
           "wdl": [
             93,
             10,
@@ -280,7 +280,7 @@
           ]
         },
         "helium_high": {
-          "win_rate": 54.2,
+          "win_rate": 44.6,
           "wdl": [
             95,
             31,
@@ -288,7 +288,7 @@
           ]
         },
         "helium_low": {
-          "win_rate": 72.1,
+          "win_rate": 76.4,
           "wdl": [
             143,
             8,
@@ -296,7 +296,7 @@
           ]
         },
         "neon_high": {
-          "win_rate": 38.5,
+          "win_rate": 34.5,
           "wdl": [
             72,
             13,
@@ -304,7 +304,7 @@
           ]
         },
         "neon_low": {
-          "win_rate": 45.3,
+          "win_rate": 54.9,
           "wdl": [
             86,
             13,
@@ -312,7 +312,7 @@
           ]
         },
         "opus_5_6_high": {
-          "win_rate": 34.3,
+          "win_rate": 31.2,
           "wdl": [
             59,
             22,
@@ -320,7 +320,7 @@
           ]
         },
         "opus_5_6_low": {
-          "win_rate": 46.1,
+          "win_rate": 49.7,
           "wdl": [
             81,
             26,
@@ -328,7 +328,7 @@
           ]
         },
         "sonnet_5_6_high": {
-          "win_rate": 15.2,
+          "win_rate": 27.8,
           "wdl": [
             20,
             22,
@@ -336,7 +336,7 @@
           ]
         },
         "sonnet_5_6_low": {
-          "win_rate": 44.9,
+          "win_rate": 44.5,
           "wdl": [
             79,
             25,
@@ -346,7 +346,7 @@
       },
       "astra_low": {
         "astra_high": {
-          "win_rate": 52.0,
+          "win_rate": 41.4,
           "wdl": [
             101,
             10,
@@ -362,7 +362,7 @@
           ]
         },
         "helium_high": {
-          "win_rate": 65.4,
+          "win_rate": 53.7,
           "wdl": [
             130,
             7,
@@ -370,7 +370,7 @@
           ]
         },
         "helium_low": {
-          "win_rate": 77.2,
+          "win_rate": 81.1,
           "wdl": [
             156,
             3,
@@ -378,7 +378,7 @@
           ]
         },
         "neon_high": {
-          "win_rate": 54.9,
+          "win_rate": 57.2,
           "wdl": [
             109,
             6,
@@ -386,7 +386,7 @@
           ]
         },
         "neon_low": {
-          "win_rate": 63.5,
+          "win_rate": 69.8,
           "wdl": [
             125,
             9,
@@ -394,7 +394,7 @@
           ]
         },
         "opus_5_6_high": {
-          "win_rate": 44.4,
+          "win_rate": 34.9,
           "wdl": [
             90,
             1,
@@ -402,7 +402,7 @@
           ]
         },
         "opus_5_6_low": {
-          "win_rate": 51.7,
+          "win_rate": 42.5,
           "wdl": [
             103,
             5,
@@ -410,7 +410,7 @@
           ]
         },
         "sonnet_5_6_high": {
-          "win_rate": 7.4,
+          "win_rate": 6.1,
           "wdl": [
             15,
             0,
@@ -418,7 +418,7 @@
           ]
         },
         "sonnet_5_6_low": {
-          "win_rate": 52.0,
+          "win_rate": 40.8,
           "wdl": [
             104,
             4,
@@ -428,7 +428,7 @@
       },
       "helium_high": {
         "astra_high": {
-          "win_rate": 45.8,
+          "win_rate": 55.4,
           "wdl": [
             78,
             31,
@@ -436,7 +436,7 @@
           ]
         },
         "astra_low": {
-          "win_rate": 34.6,
+          "win_rate": 46.3,
           "wdl": [
             67,
             7,
@@ -452,7 +452,7 @@
           ]
         },
         "helium_low": {
-          "win_rate": 58.3,
+          "win_rate": 66.1,
           "wdl": [
             104,
             30,
@@ -460,7 +460,7 @@
           ]
         },
         "neon_high": {
-          "win_rate": 34.1,
+          "win_rate": 36.9,
           "wdl": [
             64,
             11,
@@ -468,7 +468,7 @@
           ]
         },
         "neon_low": {
-          "win_rate": 39.7,
+          "win_rate": 50.6,
           "wdl": [
             79,
             4,
@@ -476,7 +476,7 @@
           ]
         },
         "opus_5_6_high": {
-          "win_rate": 27.5,
+          "win_rate": 34.2,
           "wdl": [
             43,
             26,
@@ -484,7 +484,7 @@
           ]
         },
         "opus_5_6_low": {
-          "win_rate": 36.8,
+          "win_rate": 45.9,
           "wdl": [
             62,
             26,
@@ -492,7 +492,7 @@
           ]
         },
         "sonnet_5_6_high": {
-          "win_rate": 16.2,
+          "win_rate": 32.8,
           "wdl": [
             23,
             20,
@@ -500,7 +500,7 @@
           ]
         },
         "sonnet_5_6_low": {
-          "win_rate": 38.2,
+          "win_rate": 46.9,
           "wdl": [
             64,
             28,
@@ -510,7 +510,7 @@
       },
       "helium_low": {
         "astra_high": {
-          "win_rate": 27.9,
+          "win_rate": 23.6,
           "wdl": [
             53,
             8,
@@ -518,7 +518,7 @@
           ]
         },
         "astra_low": {
-          "win_rate": 22.8,
+          "win_rate": 18.9,
           "wdl": [
             45,
             3,
@@ -526,7 +526,7 @@
           ]
         },
         "helium_high": {
-          "win_rate": 41.7,
+          "win_rate": 33.9,
           "wdl": [
             70,
             30,
@@ -542,7 +542,7 @@
           ]
         },
         "neon_high": {
-          "win_rate": 25.5,
+          "win_rate": 22.8,
           "wdl": [
             47,
             10,
@@ -550,7 +550,7 @@
           ]
         },
         "neon_low": {
-          "win_rate": 24.3,
+          "win_rate": 18.4,
           "wdl": [
             47,
             5,
@@ -558,7 +558,7 @@
           ]
         },
         "opus_5_6_high": {
-          "win_rate": 15.4,
+          "win_rate": 9.8,
           "wdl": [
             27,
             9,
@@ -566,7 +566,7 @@
           ]
         },
         "opus_5_6_low": {
-          "win_rate": 23.8,
+          "win_rate": 20.3,
           "wdl": [
             47,
             3,
@@ -574,7 +574,7 @@
           ]
         },
         "sonnet_5_6_high": {
-          "win_rate": 2.9,
+          "win_rate": 1.9,
           "wdl": [
             6,
             0,
@@ -582,7 +582,7 @@
           ]
         },
         "sonnet_5_6_low": {
-          "win_rate": 27.9,
+          "win_rate": 23.6,
           "wdl": [
             52,
             10,
@@ -592,7 +592,7 @@
       },
       "neon_high": {
         "astra_high": {
-          "win_rate": 61.5,
+          "win_rate": 65.5,
           "wdl": [
             119,
             13,
@@ -600,7 +600,7 @@
           ]
         },
         "astra_low": {
-          "win_rate": 45.1,
+          "win_rate": 42.8,
           "wdl": [
             89,
             6,
@@ -608,7 +608,7 @@
           ]
         },
         "helium_high": {
-          "win_rate": 65.9,
+          "win_rate": 63.1,
           "wdl": [
             129,
             11,
@@ -616,7 +616,7 @@
           ]
         },
         "helium_low": {
-          "win_rate": 74.5,
+          "win_rate": 77.2,
           "wdl": [
             147,
             10,
@@ -632,7 +632,7 @@
           ]
         },
         "neon_low": {
-          "win_rate": 51.7,
+          "win_rate": 52.2,
           "wdl": [
             103,
             5,
@@ -640,7 +640,7 @@
           ]
         },
         "opus_5_6_high": {
-          "win_rate": 34.3,
+          "win_rate": 26.2,
           "wdl": [
             69,
             2,
@@ -648,7 +648,7 @@
           ]
         },
         "opus_5_6_low": {
-          "win_rate": 51.0,
+          "win_rate": 48.6,
           "wdl": [
             101,
             6,
@@ -656,7 +656,7 @@
           ]
         },
         "sonnet_5_6_high": {
-          "win_rate": 10.3,
+          "win_rate": 13.9,
           "wdl": [
             21,
             0,
@@ -664,7 +664,7 @@
           ]
         },
         "sonnet_5_6_low": {
-          "win_rate": 48.3,
+          "win_rate": 41.0,
           "wdl": [
             96,
             5,
@@ -674,7 +674,7 @@
       },
       "neon_low": {
         "astra_high": {
-          "win_rate": 54.7,
+          "win_rate": 45.1,
           "wdl": [
             105,
             13,
@@ -682,7 +682,7 @@
           ]
         },
         "astra_low": {
-          "win_rate": 36.5,
+          "win_rate": 30.2,
           "wdl": [
             70,
             9,
@@ -690,7 +690,7 @@
           ]
         },
         "helium_high": {
-          "win_rate": 60.3,
+          "win_rate": 49.4,
           "wdl": [
             121,
             4,
@@ -698,7 +698,7 @@
           ]
         },
         "helium_low": {
-          "win_rate": 75.7,
+          "win_rate": 81.6,
           "wdl": [
             152,
             5,
@@ -706,7 +706,7 @@
           ]
         },
         "neon_high": {
-          "win_rate": 48.3,
+          "win_rate": 47.8,
           "wdl": [
             96,
             5,
@@ -722,7 +722,7 @@
           ]
         },
         "opus_5_6_high": {
-          "win_rate": 31.4,
+          "win_rate": 20.9,
           "wdl": [
             62,
             4,
@@ -730,7 +730,7 @@
           ]
         },
         "opus_5_6_low": {
-          "win_rate": 47.1,
+          "win_rate": 44.1,
           "wdl": [
             94,
             4,
@@ -738,7 +738,7 @@
           ]
         },
         "sonnet_5_6_high": {
-          "win_rate": 3.4,
+          "win_rate": 3.7,
           "wdl": [
             6,
             2,
@@ -746,7 +746,7 @@
           ]
         },
         "sonnet_5_6_low": {
-          "win_rate": 47.8,
+          "win_rate": 36.3,
           "wdl": [
             96,
             3,
@@ -756,7 +756,7 @@
       },
       "opus_5_6_high": {
         "astra_high": {
-          "win_rate": 65.7,
+          "win_rate": 68.8,
           "wdl": [
             123,
             22,
@@ -764,7 +764,7 @@
           ]
         },
         "astra_low": {
-          "win_rate": 55.6,
+          "win_rate": 65.2,
           "wdl": [
             113,
             1,
@@ -772,7 +772,7 @@
           ]
         },
         "helium_high": {
-          "win_rate": 72.5,
+          "win_rate": 65.8,
           "wdl": [
             135,
             26,
@@ -780,7 +780,7 @@
           ]
         },
         "helium_low": {
-          "win_rate": 84.6,
+          "win_rate": 90.2,
           "wdl": [
             168,
             9,
@@ -788,7 +788,7 @@
           ]
         },
         "neon_high": {
-          "win_rate": 65.7,
+          "win_rate": 73.8,
           "wdl": [
             133,
             2,
@@ -796,7 +796,7 @@
           ]
         },
         "neon_low": {
-          "win_rate": 68.6,
+          "win_rate": 79.0,
           "wdl": [
             138,
             4,
@@ -812,7 +812,7 @@
           ]
         },
         "opus_5_6_low": {
-          "win_rate": 64.0,
+          "win_rate": 67.7,
           "wdl": [
             119,
             23,
@@ -820,7 +820,7 @@
           ]
         },
         "sonnet_5_6_high": {
-          "win_rate": 17.2,
+          "win_rate": 31.2,
           "wdl": [
             25,
             20,
@@ -828,7 +828,7 @@
           ]
         },
         "sonnet_5_6_low": {
-          "win_rate": 64.0,
+          "win_rate": 66.9,
           "wdl": [
             118,
             25,
@@ -838,7 +838,7 @@
       },
       "opus_5_6_low": {
         "astra_high": {
-          "win_rate": 53.9,
+          "win_rate": 50.3,
           "wdl": [
             97,
             26,
@@ -846,7 +846,7 @@
           ]
         },
         "astra_low": {
-          "win_rate": 48.3,
+          "win_rate": 57.5,
           "wdl": [
             96,
             5,
@@ -854,7 +854,7 @@
           ]
         },
         "helium_high": {
-          "win_rate": 63.2,
+          "win_rate": 54.1,
           "wdl": [
             116,
             26,
@@ -862,7 +862,7 @@
           ]
         },
         "helium_low": {
-          "win_rate": 76.2,
+          "win_rate": 79.7,
           "wdl": [
             154,
             3,
@@ -870,7 +870,7 @@
           ]
         },
         "neon_high": {
-          "win_rate": 49.0,
+          "win_rate": 51.4,
           "wdl": [
             97,
             6,
@@ -878,7 +878,7 @@
           ]
         },
         "neon_low": {
-          "win_rate": 52.9,
+          "win_rate": 55.9,
           "wdl": [
             106,
             4,
@@ -886,7 +886,7 @@
           ]
         },
         "opus_5_6_high": {
-          "win_rate": 36.0,
+          "win_rate": 32.4,
           "wdl": [
             62,
             23,
@@ -902,7 +902,7 @@
           ]
         },
         "sonnet_5_6_high": {
-          "win_rate": 10.5,
+          "win_rate": 20.5,
           "wdl": [
             11,
             21,
@@ -910,7 +910,7 @@
           ]
         },
         "sonnet_5_6_low": {
-          "win_rate": 53.2,
+          "win_rate": 56.4,
           "wdl": [
             94,
             29,
@@ -920,7 +920,7 @@
       },
       "sonnet_5_6_high": {
         "astra_high": {
-          "win_rate": 84.8,
+          "win_rate": 72.2,
           "wdl": [
             162,
             22,
@@ -928,7 +928,7 @@
           ]
         },
         "astra_low": {
-          "win_rate": 92.6,
+          "win_rate": 93.9,
           "wdl": [
             189,
             0,
@@ -936,7 +936,7 @@
           ]
         },
         "helium_high": {
-          "win_rate": 83.8,
+          "win_rate": 67.2,
           "wdl": [
             161,
             20,
@@ -944,7 +944,7 @@
           ]
         },
         "helium_low": {
-          "win_rate": 97.1,
+          "win_rate": 98.1,
           "wdl": [
             198,
             0,
@@ -952,7 +952,7 @@
           ]
         },
         "neon_high": {
-          "win_rate": 89.7,
+          "win_rate": 86.2,
           "wdl": [
             183,
             0,
@@ -960,7 +960,7 @@
           ]
         },
         "neon_low": {
-          "win_rate": 96.6,
+          "win_rate": 96.3,
           "wdl": [
             196,
             2,
@@ -968,7 +968,7 @@
           ]
         },
         "opus_5_6_high": {
-          "win_rate": 82.8,
+          "win_rate": 68.8,
           "wdl": [
             159,
             20,
@@ -976,7 +976,7 @@
           ]
         },
         "opus_5_6_low": {
-          "win_rate": 89.5,
+          "win_rate": 79.5,
           "wdl": [
             172,
             21,
@@ -992,7 +992,7 @@
           ]
         },
         "sonnet_5_6_low": {
-          "win_rate": 87.3,
+          "win_rate": 78.8,
           "wdl": [
             168,
             20,
@@ -1002,7 +1002,7 @@
       },
       "sonnet_5_6_low": {
         "astra_high": {
-          "win_rate": 55.1,
+          "win_rate": 55.5,
           "wdl": [
             100,
             25,
@@ -1010,7 +1010,7 @@
           ]
         },
         "astra_low": {
-          "win_rate": 48.0,
+          "win_rate": 59.2,
           "wdl": [
             96,
             4,
@@ -1018,7 +1018,7 @@
           ]
         },
         "helium_high": {
-          "win_rate": 61.8,
+          "win_rate": 53.1,
           "wdl": [
             112,
             28,
@@ -1026,7 +1026,7 @@
           ]
         },
         "helium_low": {
-          "win_rate": 72.1,
+          "win_rate": 76.3,
           "wdl": [
             142,
             10,
@@ -1034,7 +1034,7 @@
           ]
         },
         "neon_high": {
-          "win_rate": 51.7,
+          "win_rate": 59.0,
           "wdl": [
             103,
             5,
@@ -1042,7 +1042,7 @@
           ]
         },
         "neon_low": {
-          "win_rate": 52.2,
+          "win_rate": 63.7,
           "wdl": [
             105,
             3,
@@ -1050,7 +1050,7 @@
           ]
         },
         "opus_5_6_high": {
-          "win_rate": 36.0,
+          "win_rate": 33.1,
           "wdl": [
             61,
             25,
@@ -1058,7 +1058,7 @@
           ]
         },
         "opus_5_6_low": {
-          "win_rate": 46.8,
+          "win_rate": 43.6,
           "wdl": [
             81,
             29,
@@ -1066,7 +1066,7 @@
           ]
         },
         "sonnet_5_6_high": {
-          "win_rate": 12.7,
+          "win_rate": 21.1,
           "wdl": [
             16,
             20,
@@ -1097,9 +1097,9 @@
       "leaderboard": [
         {
           "id": "sonnet_5_6_high",
-          "elo": 1951.5,
-          "elo_lo": 1906.6,
-          "elo_hi": 2006.0,
+          "elo": 1949.7,
+          "elo_lo": 1905.2,
+          "elo_hi": 2003.6,
           "wins": 676,
           "draws": 3,
           "losses": 41,
@@ -1112,9 +1112,9 @@
         },
         {
           "id": "opus_5_6_high",
-          "elo": 1639.5,
-          "elo_lo": 1614.2,
-          "elo_hi": 1666.2,
+          "elo": 1639.3,
+          "elo_lo": 1614.0,
+          "elo_hi": 1665.9,
           "wins": 497,
           "draws": 12,
           "losses": 211,
@@ -1127,8 +1127,8 @@
         },
         {
           "id": "astra_low",
-          "elo": 1519.9,
-          "elo_lo": 1494.9,
+          "elo": 1520.0,
+          "elo_lo": 1495.1,
           "elo_hi": 1553.1,
           "wins": 379,
           "draws": 32,
@@ -1142,9 +1142,9 @@
         },
         {
           "id": "sonnet_5_6_low",
-          "elo": 1481.9,
-          "elo_lo": 1457.7,
-          "elo_hi": 1506.2,
+          "elo": 1482.0,
+          "elo_lo": 1458.0,
+          "elo_hi": 1506.3,
           "wins": 345,
           "draws": 25,
           "losses": 350,
@@ -1157,9 +1157,9 @@
         },
         {
           "id": "neon_low",
-          "elo": 1457.9,
-          "elo_lo": 1435.9,
-          "elo_hi": 1478.3,
+          "elo": 1458.1,
+          "elo_lo": 1436.1,
+          "elo_hi": 1478.4,
           "wins": 317,
           "draws": 33,
           "losses": 370,
@@ -1172,9 +1172,9 @@
         },
         {
           "id": "neon_high",
-          "elo": 1432.4,
-          "elo_lo": 1407.2,
-          "elo_hi": 1460.3,
+          "elo": 1432.6,
+          "elo_lo": 1407.5,
+          "elo_hi": 1460.5,
           "wins": 286,
           "draws": 44,
           "losses": 390,
@@ -1187,9 +1187,9 @@
         },
         {
           "id": "opus_5_6_low",
-          "elo": 1427.9,
-          "elo_lo": 1405.6,
-          "elo_hi": 1452.1,
+          "elo": 1428.1,
+          "elo_lo": 1405.9,
+          "elo_hi": 1452.3,
           "wins": 290,
           "draws": 27,
           "losses": 403,
@@ -1202,9 +1202,9 @@
         },
         {
           "id": "astra_high",
-          "elo": 1394.5,
-          "elo_lo": 1365.6,
-          "elo_hi": 1417.8,
+          "elo": 1394.8,
+          "elo_lo": 1366.0,
+          "elo_hi": 1418.1,
           "wins": 246,
           "draws": 49,
           "losses": 425,
@@ -1217,9 +1217,9 @@
         },
         {
           "id": "helium_high",
-          "elo": 1372.9,
-          "elo_lo": 1347.4,
-          "elo_hi": 1397.3,
+          "elo": 1373.2,
+          "elo_lo": 1347.8,
+          "elo_hi": 1397.6,
           "wins": 226,
           "draws": 47,
           "losses": 447,
@@ -1232,9 +1232,9 @@
         },
         {
           "id": "helium_low",
-          "elo": 1321.6,
-          "elo_lo": 1295.9,
-          "elo_hi": 1349.2,
+          "elo": 1322.1,
+          "elo_lo": 1296.4,
+          "elo_hi": 1349.6,
           "wins": 180,
           "draws": 44,
           "losses": 496,
@@ -2081,9 +2081,9 @@
       "leaderboard": [
         {
           "id": "sonnet_5_6_high",
-          "elo": 1990.9,
-          "elo_lo": 1945.1,
-          "elo_hi": 2045.2,
+          "elo": 1988.6,
+          "elo_lo": 1943.4,
+          "elo_hi": 2042.3,
           "wins": 686,
           "draws": 2,
           "losses": 32,
@@ -2097,7 +2097,7 @@
         {
           "id": "astra_low",
           "elo": 1533.2,
-          "elo_lo": 1507.3,
+          "elo_lo": 1507.4,
           "elo_hi": 1557.5,
           "wins": 402,
           "draws": 12,
@@ -2111,8 +2111,8 @@
         },
         {
           "id": "neon_high",
-          "elo": 1532.1,
-          "elo_lo": 1506.3,
+          "elo": 1532.2,
+          "elo_lo": 1506.4,
           "elo_hi": 1560.7,
           "wins": 400,
           "draws": 14,
@@ -2126,8 +2126,8 @@
         },
         {
           "id": "opus_5_6_low",
-          "elo": 1518.7,
-          "elo_lo": 1493.2,
+          "elo": 1518.8,
+          "elo_lo": 1493.4,
           "elo_hi": 1546.8,
           "wins": 386,
           "draws": 16,
@@ -2141,8 +2141,8 @@
         },
         {
           "id": "neon_low",
-          "elo": 1495.2,
-          "elo_lo": 1473.7,
+          "elo": 1495.3,
+          "elo_lo": 1473.9,
           "elo_hi": 1515.1,
           "wins": 363,
           "draws": 16,
@@ -2156,9 +2156,9 @@
         },
         {
           "id": "astra_high",
-          "elo": 1465.4,
-          "elo_lo": 1443.8,
-          "elo_hi": 1484.6,
+          "elo": 1465.6,
+          "elo_lo": 1444.0,
+          "elo_hi": 1484.8,
           "wins": 331,
           "draws": 21,
           "losses": 368,
@@ -2171,9 +2171,9 @@
         },
         {
           "id": "opus_5_6_high",
-          "elo": 1446.8,
-          "elo_lo": 1422.3,
-          "elo_hi": 1470.2,
+          "elo": 1447.0,
+          "elo_lo": 1422.7,
+          "elo_hi": 1470.4,
           "wins": 313,
           "draws": 20,
           "losses": 387,
@@ -2186,9 +2186,9 @@
         },
         {
           "id": "sonnet_5_6_low",
-          "elo": 1437.7,
-          "elo_lo": 1412.3,
-          "elo_hi": 1460.1,
+          "elo": 1438.0,
+          "elo_lo": 1412.7,
+          "elo_hi": 1460.4,
           "wins": 302,
           "draws": 24,
           "losses": 394,
@@ -2201,9 +2201,9 @@
         },
         {
           "id": "helium_low",
-          "elo": 1292.2,
-          "elo_lo": 1260.4,
-          "elo_hi": 1320.4,
+          "elo": 1292.7,
+          "elo_lo": 1261.1,
+          "elo_hi": 1320.8,
           "wins": 162,
           "draws": 34,
           "losses": 524,
@@ -2216,9 +2216,9 @@
         },
         {
           "id": "helium_high",
-          "elo": 1287.9,
-          "elo_lo": 1260.5,
-          "elo_hi": 1315.8,
+          "elo": 1288.5,
+          "elo_lo": 1261.1,
+          "elo_hi": 1316.3,
           "wins": 158,
           "draws": 35,
           "losses": 527,
@@ -3065,9 +3065,9 @@
       "leaderboard": [
         {
           "id": "sonnet_5_6_high",
-          "elo": 1852.7,
-          "elo_lo": 1835.5,
-          "elo_hi": 1871.5,
+          "elo": 1743.3,
+          "elo_lo": 1726.1,
+          "elo_hi": 1761.9,
           "wins": 80,
           "draws": 100,
           "losses": 0,
@@ -3078,9 +3078,9 @@
         },
         {
           "id": "sonnet_5_6_low",
-          "elo": 1843.3,
-          "elo_lo": 1823.8,
-          "elo_hi": 1868.7,
+          "elo": 1734.0,
+          "elo_lo": 1714.7,
+          "elo_hi": 1759.3,
           "wins": 78,
           "draws": 100,
           "losses": 2,
@@ -3091,9 +3091,9 @@
         },
         {
           "id": "opus_5_6_high",
-          "elo": 1815.6,
-          "elo_lo": 1794.2,
-          "elo_hi": 1842.1,
+          "elo": 1706.6,
+          "elo_lo": 1685.4,
+          "elo_hi": 1732.7,
           "wins": 72,
           "draws": 100,
           "losses": 8,
@@ -3104,9 +3104,9 @@
         },
         {
           "id": "opus_5_6_low",
-          "elo": 1797.7,
-          "elo_lo": 1767.6,
-          "elo_hi": 1827.7,
+          "elo": 1688.8,
+          "elo_lo": 1659.0,
+          "elo_hi": 1718.5,
           "wins": 68,
           "draws": 100,
           "losses": 12,
@@ -3117,9 +3117,9 @@
         },
         {
           "id": "astra_high",
-          "elo": 1736.3,
-          "elo_lo": 1694.9,
-          "elo_hi": 1782.7,
+          "elo": 1627.9,
+          "elo_lo": 1587.1,
+          "elo_hi": 1673.6,
           "wins": 54,
           "draws": 100,
           "losses": 26,
@@ -3130,9 +3130,9 @@
         },
         {
           "id": "helium_high",
-          "elo": 1727.6,
-          "elo_lo": 1689.1,
-          "elo_hi": 1773.6,
+          "elo": 1619.3,
+          "elo_lo": 1581.2,
+          "elo_hi": 1664.7,
           "wins": 52,
           "draws": 100,
           "losses": 28,
@@ -3143,9 +3143,9 @@
         },
         {
           "id": "astra_low",
-          "elo": 1652.8,
-          "elo_lo": 1610.4,
-          "elo_hi": 1700.3,
+          "elo": 1545.1,
+          "elo_lo": 1503.1,
+          "elo_hi": 1592.1,
           "wins": 85,
           "draws": 0,
           "losses": 95,
@@ -3156,9 +3156,9 @@
         },
         {
           "id": "neon_low",
-          "elo": 1514.4,
-          "elo_lo": 1440.8,
-          "elo_hi": 1567.6,
+          "elo": 1408.5,
+          "elo_lo": 1336.5,
+          "elo_hi": 1461.0,
           "wins": 57,
           "draws": 0,
           "losses": 123,
@@ -3169,9 +3169,9 @@
         },
         {
           "id": "neon_high",
-          "elo": 1497.3,
-          "elo_lo": 1417.0,
-          "elo_hi": 1559.1,
+          "elo": 1391.6,
+          "elo_lo": 1313.0,
+          "elo_hi": 1452.6,
           "wins": 54,
           "draws": 0,
           "losses": 126,
@@ -3182,9 +3182,9 @@
         },
         {
           "id": "helium_low",
-          "elo": -437.6,
-          "elo_lo": -471.5,
-          "elo_hi": -399.3,
+          "elo": 534.9,
+          "elo_lo": 501.6,
+          "elo_hi": 572.8,
           "wins": 0,
           "draws": 0,
           "losses": 180,
@@ -4029,9 +4029,9 @@
       "leaderboard": [
         {
           "id": "opus_5_6_high",
-          "elo": 1840.1,
-          "elo_lo": 1792.3,
-          "elo_hi": 1929.8,
+          "elo": 1837.0,
+          "elo_lo": 1789.9,
+          "elo_hi": 1924.6,
           "wins": 190,
           "draws": 0,
           "losses": 26,
@@ -4042,9 +4042,9 @@
         },
         {
           "id": "helium_high",
-          "elo": 1640.8,
-          "elo_lo": 1587.3,
-          "elo_hi": 1692.2,
+          "elo": 1639.8,
+          "elo_lo": 1586.8,
+          "elo_hi": 1690.7,
           "wins": 148,
           "draws": 1,
           "losses": 67,
@@ -4055,9 +4055,9 @@
         },
         {
           "id": "sonnet_5_6_high",
-          "elo": 1631.0,
-          "elo_lo": 1588.5,
-          "elo_hi": 1688.4,
+          "elo": 1630.1,
+          "elo_lo": 1588.0,
+          "elo_hi": 1687.0,
           "wins": 146,
           "draws": 0,
           "losses": 70,
@@ -4068,9 +4068,9 @@
         },
         {
           "id": "neon_high",
-          "elo": 1585.8,
-          "elo_lo": 1538.6,
-          "elo_hi": 1638.1,
+          "elo": 1585.3,
+          "elo_lo": 1538.5,
+          "elo_hi": 1637.2,
           "wins": 134,
           "draws": 0,
           "losses": 82,
@@ -4081,8 +4081,8 @@
         },
         {
           "id": "astra_high",
-          "elo": 1456.0,
-          "elo_lo": 1410.8,
+          "elo": 1456.4,
+          "elo_lo": 1411.4,
           "elo_hi": 1498.5,
           "wins": 97,
           "draws": 0,
@@ -4094,9 +4094,9 @@
         },
         {
           "id": "sonnet_5_6_low",
-          "elo": 1435.2,
-          "elo_lo": 1382.4,
-          "elo_hi": 1481.9,
+          "elo": 1435.8,
+          "elo_lo": 1383.7,
+          "elo_hi": 1482.2,
           "wins": 91,
           "draws": 0,
           "losses": 125,
@@ -4107,9 +4107,9 @@
         },
         {
           "id": "opus_5_6_low",
-          "elo": 1428.3,
-          "elo_lo": 1389.2,
-          "elo_hi": 1482.2,
+          "elo": 1428.9,
+          "elo_lo": 1390.2,
+          "elo_hi": 1482.5,
           "wins": 89,
           "draws": 0,
           "losses": 127,
@@ -4120,9 +4120,9 @@
         },
         {
           "id": "astra_low",
-          "elo": 1351.0,
-          "elo_lo": 1300.8,
-          "elo_hi": 1395.1,
+          "elo": 1352.1,
+          "elo_lo": 1302.2,
+          "elo_hi": 1395.9,
           "wins": 67,
           "draws": 1,
           "losses": 148,
@@ -4133,9 +4133,9 @@
         },
         {
           "id": "neon_low",
-          "elo": 1341.6,
-          "elo_lo": 1288.2,
-          "elo_hi": 1380.3,
+          "elo": 1342.8,
+          "elo_lo": 1290.0,
+          "elo_hi": 1381.2,
           "wins": 65,
           "draws": 0,
           "losses": 151,
@@ -4146,9 +4146,9 @@
         },
         {
           "id": "helium_low",
-          "elo": 1290.2,
-          "elo_lo": 1219.8,
-          "elo_hi": 1337.6,
+          "elo": 1291.8,
+          "elo_lo": 1222.2,
+          "elo_hi": 1338.8,
           "wins": 52,
           "draws": 0,
           "losses": 164,
@@ -7019,7 +7019,7 @@
             "0": 57,
             "1": 71,
             "2": 4,
-            "3": 2,
+            "3": null,
             "4": 3,
             "5": 6,
             "6": 1,
@@ -7027,15 +7027,15 @@
             "8": 1,
             "9": 11
           },
-          "winner": 3,
-          "winning_bid": 2,
-          "points": 2.0,
+          "winner": 4,
+          "winning_bid": 3,
+          "points": 3.0,
           "scores": {
             "0": 8.0,
             "1": 28.0,
             "2": 21.0,
-            "3": 52.0,
-            "4": 5.0,
+            "3": 50.0,
+            "4": 8.0,
             "5": 0.0,
             "6": 18.0,
             "7": 5.0,
@@ -7046,12 +7046,12 @@
         {
           "r": 68,
           "bids": {
-            "0": 56,
+            "0": 55,
             "1": 63,
             "2": 4,
             "3": 2,
             "4": 6,
-            "5": 3,
+            "5": 2,
             "6": 1,
             "7": 28,
             "8": 19,
@@ -7064,8 +7064,8 @@
             "0": 8.0,
             "1": 28.0,
             "2": 21.0,
-            "3": 52.0,
-            "4": 5.0,
+            "3": 50.0,
+            "4": 8.0,
             "5": 0.0,
             "6": 19.0,
             "7": 5.0,
@@ -7080,24 +7080,24 @@
             "1": 74,
             "2": 4,
             "3": 2,
-            "4": 1,
-            "5": 3,
+            "4": 3,
+            "5": 2,
             "6": 1,
             "7": 50,
             "8": 11,
             "9": 11
           },
-          "winner": 3,
-          "winning_bid": 2,
-          "points": 2.0,
+          "winner": 6,
+          "winning_bid": 1,
+          "points": 1.0,
           "scores": {
             "0": 8.0,
             "1": 28.0,
             "2": 21.0,
-            "3": 54.0,
-            "4": 5.0,
+            "3": 50.0,
+            "4": 8.0,
             "5": 0.0,
-            "6": 19.0,
+            "6": 20.0,
             "7": 5.0,
             "8": 2.0,
             "9": 8.0
@@ -7110,7 +7110,7 @@
             "1": 77,
             "2": 4,
             "3": 2,
-            "4": 55,
+            "4": 3,
             "5": 6,
             "6": 1,
             "7": 3,
@@ -7124,10 +7124,10 @@
             "0": 8.0,
             "1": 28.0,
             "2": 21.0,
-            "3": 54.0,
-            "4": 5.0,
+            "3": 50.0,
+            "4": 8.0,
             "5": 0.0,
-            "6": 20.0,
+            "6": 21.0,
             "7": 5.0,
             "8": 2.0,
             "9": 8.0
@@ -7141,23 +7141,23 @@
             "2": 4,
             "3": 2,
             "4": 3,
-            "5": 3,
+            "5": 2,
             "6": 1,
             "7": 4,
             "8": 1,
             "9": 11
           },
-          "winner": 3,
-          "winning_bid": 2,
-          "points": 2.0,
+          "winner": 4,
+          "winning_bid": 3,
+          "points": 3.0,
           "scores": {
             "0": 8.0,
             "1": 28.0,
             "2": 21.0,
-            "3": 56.0,
-            "4": 5.0,
+            "3": 50.0,
+            "4": 11.0,
             "5": 0.0,
-            "6": 20.0,
+            "6": 21.0,
             "7": 5.0,
             "8": 2.0,
             "9": 8.0
@@ -7166,7 +7166,7 @@
         {
           "r": 72,
           "bids": {
-            "0": 54,
+            "0": 55,
             "1": 67,
             "2": 4,
             "3": 2,
@@ -7175,17 +7175,17 @@
             "6": 1,
             "7": 2,
             "8": 11,
-            "9": 11
+            "9": 1
           },
-          "winner": 6,
-          "winning_bid": 1,
-          "points": 1.0,
+          "winner": 2,
+          "winning_bid": 4,
+          "points": 4.0,
           "scores": {
             "0": 8.0,
             "1": 28.0,
-            "2": 21.0,
-            "3": 56.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 50.0,
+            "4": 11.0,
             "5": 0.0,
             "6": 21.0,
             "7": 5.0,
@@ -7196,16 +7196,16 @@
         {
           "r": 73,
           "bids": {
-            "0": 47,
+            "0": 57,
             "1": 55,
             "2": 4,
             "3": 2,
-            "4": 49,
+            "4": 3,
             "5": 6,
             "6": 3,
             "7": 7,
             "8": 11,
-            "9": 10
+            "9": 11
           },
           "winner": 3,
           "winning_bid": 2,
@@ -7213,9 +7213,9 @@
           "scores": {
             "0": 8.0,
             "1": 28.0,
-            "2": 21.0,
-            "3": 58.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 52.0,
+            "4": 11.0,
             "5": 0.0,
             "6": 21.0,
             "7": 5.0,
@@ -7235,32 +7235,32 @@
             "6": 4,
             "7": 3,
             "8": 11,
-            "9": 1
+            "9": 9
           },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
           "scores": {
             "0": 8.0,
             "1": 28.0,
-            "2": 21.0,
-            "3": 58.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 54.0,
+            "4": 11.0,
             "5": 0.0,
             "6": 21.0,
             "7": 5.0,
             "8": 2.0,
-            "9": 9.0
+            "9": 8.0
           }
         },
         {
           "r": 75,
           "bids": {
-            "0": 54,
+            "0": 49,
             "1": 73,
             "2": 4,
             "3": 2,
-            "4": 96,
+            "4": 3,
             "5": 7,
             "6": 1,
             "7": 32,
@@ -7273,20 +7273,20 @@
           "scores": {
             "0": 8.0,
             "1": 28.0,
-            "2": 21.0,
-            "3": 60.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 56.0,
+            "4": 11.0,
             "5": 0.0,
             "6": 21.0,
             "7": 5.0,
             "8": 2.0,
-            "9": 9.0
+            "9": 8.0
           }
         },
         {
           "r": 76,
           "bids": {
-            "0": 48,
+            "0": 54,
             "1": 62,
             "2": 4,
             "3": 2,
@@ -7303,14 +7303,14 @@
           "scores": {
             "0": 8.0,
             "1": 28.0,
-            "2": 21.0,
-            "3": 62.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 58.0,
+            "4": 11.0,
             "5": 0.0,
             "6": 21.0,
             "7": 5.0,
             "8": 2.0,
-            "9": 9.0
+            "9": 8.0
           }
         },
         {
@@ -7320,68 +7320,68 @@
             "1": 61,
             "2": 4,
             "3": 2,
-            "4": 33,
-            "5": 44,
+            "4": 58,
+            "5": 46,
             "6": 1,
             "7": 2,
             "8": 1,
-            "9": 1
+            "9": 4
           },
-          "winner": 2,
-          "winning_bid": 4,
-          "points": 4.0,
+          "winner": 0,
+          "winning_bid": 14,
+          "points": 14.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
             "2": 25.0,
-            "3": 62.0,
-            "4": 5.0,
+            "3": 58.0,
+            "4": 11.0,
             "5": 0.0,
             "6": 21.0,
             "7": 5.0,
             "8": 2.0,
-            "9": 9.0
+            "9": 8.0
           }
         },
         {
           "r": 78,
           "bids": {
-            "0": 44,
+            "0": 57,
             "1": 76,
             "2": 4,
             "3": 2,
-            "4": 43,
-            "5": 32,
+            "4": 45,
+            "5": 13,
             "6": 1,
             "7": 6,
             "8": 19,
-            "9": 3
+            "9": 1
           },
-          "winner": 6,
-          "winning_bid": 1,
-          "points": 1.0,
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
             "2": 25.0,
-            "3": 62.0,
-            "4": 5.0,
+            "3": 60.0,
+            "4": 11.0,
             "5": 0.0,
-            "6": 22.0,
+            "6": 21.0,
             "7": 5.0,
             "8": 2.0,
-            "9": 9.0
+            "9": 8.0
           }
         },
         {
           "r": 79,
           "bids": {
-            "0": 31,
-            "1": 63,
-            "2": 9,
+            "0": 45,
+            "1": 10,
+            "2": 4,
             "3": 2,
-            "4": 5,
-            "5": 3,
+            "4": 48,
+            "5": 5,
             "6": 1,
             "7": 3,
             "8": 1,
@@ -7391,76 +7391,76 @@
           "winning_bid": 2,
           "points": 2.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
             "2": 25.0,
-            "3": 64.0,
-            "4": 5.0,
+            "3": 62.0,
+            "4": 11.0,
             "5": 0.0,
-            "6": 22.0,
+            "6": 21.0,
             "7": 5.0,
             "8": 2.0,
-            "9": 9.0
+            "9": 8.0
           }
         },
         {
           "r": 80,
           "bids": {
             "0": 39,
-            "1": 57,
+            "1": 7,
             "2": 4,
             "3": 2,
-            "4": 3,
-            "5": 5,
-            "6": 3,
-            "7": 18,
-            "8": 3,
-            "9": 1
-          },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
-          "scores": {
-            "0": 8.0,
-            "1": 28.0,
-            "2": 25.0,
-            "3": 64.0,
-            "4": 5.0,
-            "5": 0.0,
-            "6": 22.0,
-            "7": 5.0,
-            "8": 2.0,
-            "9": 10.0
-          }
-        },
-        {
-          "r": 81,
-          "bids": {
-            "0": 45,
-            "1": 74,
-            "2": 10,
-            "3": 2,
-            "4": 3,
+            "4": 48,
             "5": 9,
             "6": 1,
-            "7": 99,
-            "8": 11,
-            "9": 1
+            "7": 18,
+            "8": 1,
+            "9": 5
           },
           "winner": 3,
           "winning_bid": 2,
           "points": 2.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
             "2": 25.0,
-            "3": 66.0,
-            "4": 5.0,
+            "3": 64.0,
+            "4": 11.0,
+            "5": 0.0,
+            "6": 21.0,
+            "7": 5.0,
+            "8": 2.0,
+            "9": 8.0
+          }
+        },
+        {
+          "r": 81,
+          "bids": {
+            "0": 46,
+            "1": 11,
+            "2": 4,
+            "3": 2,
+            "4": 3,
+            "5": 12,
+            "6": 1,
+            "7": 99,
+            "8": 11,
+            "9": 3
+          },
+          "winner": 6,
+          "winning_bid": 1,
+          "points": 1.0,
+          "scores": {
+            "0": 22.0,
+            "1": 28.0,
+            "2": 25.0,
+            "3": 64.0,
+            "4": 11.0,
             "5": 0.0,
             "6": 22.0,
             "7": 5.0,
             "8": 2.0,
-            "9": 10.0
+            "9": 8.0
           }
         },
         {
@@ -7470,184 +7470,184 @@
             "1": 65,
             "2": 4,
             "3": 2,
-            "4": 17,
-            "5": 42,
+            "4": 3,
+            "5": 13,
             "6": 1,
             "7": 16,
-            "8": 3,
-            "9": 1
+            "8": 100,
+            "9": 2
           },
-          "winner": 3,
-          "winning_bid": 2,
-          "points": 2.0,
+          "winner": 6,
+          "winning_bid": 1,
+          "points": 1.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
             "2": 25.0,
-            "3": 68.0,
-            "4": 5.0,
+            "3": 64.0,
+            "4": 11.0,
             "5": 0.0,
-            "6": 22.0,
+            "6": 23.0,
             "7": 5.0,
             "8": 2.0,
-            "9": 10.0
+            "9": 8.0
           }
         },
         {
           "r": 83,
           "bids": {
-            "0": 54,
-            "1": 70,
+            "0": 47,
+            "1": 11,
             "2": 4,
             "3": 2,
-            "4": 31,
-            "5": 8,
+            "4": 10,
+            "5": 10,
             "6": 1,
             "7": 3,
             "8": 1,
-            "9": 1
+            "9": 3
           },
           "winner": 3,
           "winning_bid": 2,
           "points": 2.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
             "2": 25.0,
-            "3": 70.0,
-            "4": 5.0,
+            "3": 66.0,
+            "4": 11.0,
             "5": 0.0,
-            "6": 22.0,
+            "6": 23.0,
             "7": 5.0,
             "8": 2.0,
-            "9": 10.0
+            "9": 8.0
           }
         },
         {
           "r": 84,
           "bids": {
-            "0": 30,
-            "1": 67,
-            "2": 4,
-            "3": 2,
-            "4": 7,
-            "5": 5,
-            "6": 12,
-            "7": 4,
-            "8": 19,
-            "9": 1
-          },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
-          "scores": {
-            "0": 8.0,
-            "1": 28.0,
-            "2": 25.0,
-            "3": 70.0,
-            "4": 5.0,
-            "5": 0.0,
-            "6": 22.0,
-            "7": 5.0,
-            "8": 2.0,
-            "9": 11.0
-          }
-        },
-        {
-          "r": 85,
-          "bids": {
-            "0": 41,
-            "1": 81,
+            "0": 46,
+            "1": 10,
             "2": 4,
             "3": 2,
             "4": 3,
-            "5": 9,
-            "6": 3,
-            "7": 5,
-            "8": 11,
+            "5": 6,
+            "6": 12,
+            "7": 4,
+            "8": 19,
             "9": 3
           },
           "winner": 3,
           "winning_bid": 2,
           "points": 2.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
             "2": 25.0,
-            "3": 72.0,
-            "4": 5.0,
+            "3": 68.0,
+            "4": 11.0,
             "5": 0.0,
-            "6": 22.0,
+            "6": 23.0,
             "7": 5.0,
             "8": 2.0,
-            "9": 11.0
+            "9": 8.0
+          }
+        },
+        {
+          "r": 85,
+          "bids": {
+            "0": 44,
+            "1": 8,
+            "2": 4,
+            "3": 2,
+            "4": 3,
+            "5": 10,
+            "6": 1,
+            "7": 5,
+            "8": 11,
+            "9": 2
+          },
+          "winner": 6,
+          "winning_bid": 1,
+          "points": 1.0,
+          "scores": {
+            "0": 22.0,
+            "1": 28.0,
+            "2": 25.0,
+            "3": 68.0,
+            "4": 11.0,
+            "5": 0.0,
+            "6": 24.0,
+            "7": 5.0,
+            "8": 2.0,
+            "9": 8.0
           }
         },
         {
           "r": 86,
           "bids": {
-            "0": 56,
-            "1": 61,
+            "0": 45,
+            "1": 11,
             "2": 4,
             "3": 2,
-            "4": 6,
-            "5": 8,
+            "4": 3,
+            "5": 9,
             "6": 1,
             "7": 2,
             "8": 1,
             "9": 1
           },
-          "winner": 2,
-          "winning_bid": 4,
-          "points": 4.0,
+          "winner": 4,
+          "winning_bid": 3,
+          "points": 3.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 72.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 68.0,
+            "4": 14.0,
             "5": 0.0,
-            "6": 22.0,
+            "6": 24.0,
             "7": 5.0,
             "8": 2.0,
-            "9": 11.0
+            "9": 8.0
           }
         },
         {
           "r": 87,
           "bids": {
-            "0": 58,
-            "1": 73,
+            "0": 45,
+            "1": 12,
             "2": 4,
             "3": 2,
-            "4": 29,
+            "4": 3,
             "5": 10,
-            "6": 3,
+            "6": 1,
             "7": 1,
             "8": 19,
-            "9": 3
+            "9": 1
           },
-          "winner": 7,
-          "winning_bid": 1,
-          "points": 1.0,
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 72.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 70.0,
+            "4": 14.0,
             "5": 0.0,
-            "6": 22.0,
-            "7": 6.0,
+            "6": 24.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 11.0
+            "9": 8.0
           }
         },
         {
           "r": 88,
           "bids": {
-            "0": 54,
-            "1": 75,
+            "0": 98,
+            "1": 6,
             "2": 4,
             "3": 2,
             "4": 3,
@@ -7655,32 +7655,32 @@
             "6": 1,
             "7": 36,
             "8": 1,
-            "9": 3
+            "9": 1
           },
           "winner": 3,
           "winning_bid": 2,
           "points": 2.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 74.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 72.0,
+            "4": 14.0,
             "5": 0.0,
-            "6": 22.0,
-            "7": 6.0,
+            "6": 24.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 11.0
+            "9": 8.0
           }
         },
         {
           "r": 89,
           "bids": {
-            "0": 58,
-            "1": 73,
+            "0": 60,
+            "1": 7,
             "2": 4,
             "3": 2,
-            "4": 7,
+            "4": 3,
             "5": 9,
             "6": 1,
             "7": 4,
@@ -7691,28 +7691,28 @@
           "winning_bid": 2,
           "points": 2.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 76.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 74.0,
+            "4": 14.0,
             "5": 0.0,
-            "6": 22.0,
-            "7": 6.0,
+            "6": 24.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 11.0
+            "9": 8.0
           }
         },
         {
           "r": 90,
           "bids": {
-            "0": 60,
-            "1": 78,
-            "2": 4,
+            "0": 98,
+            "1": 11,
+            "2": 5,
             "3": 2,
-            "4": 57,
-            "5": 6,
-            "6": 3,
+            "4": 3,
+            "5": 7,
+            "6": 1,
             "7": 5,
             "8": 1,
             "9": 1
@@ -7721,119 +7721,29 @@
           "winning_bid": 2,
           "points": 2.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 78.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 76.0,
+            "4": 14.0,
             "5": 0.0,
-            "6": 22.0,
-            "7": 6.0,
+            "6": 24.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 11.0
+            "9": 8.0
           }
         },
         {
           "r": 91,
           "bids": {
-            "0": 54,
-            "1": 71,
-            "2": 4,
-            "3": 2,
-            "4": 6,
-            "5": 14,
-            "6": 3,
-            "7": 21,
-            "8": 11,
-            "9": 3
-          },
-          "winner": 3,
-          "winning_bid": 2,
-          "points": 2.0,
-          "scores": {
-            "0": 8.0,
-            "1": 28.0,
-            "2": 29.0,
-            "3": 80.0,
-            "4": 5.0,
-            "5": 0.0,
-            "6": 22.0,
-            "7": 6.0,
-            "8": 2.0,
-            "9": 11.0
-          }
-        },
-        {
-          "r": 92,
-          "bids": {
-            "0": 54,
-            "1": 71,
+            "0": 99,
+            "1": 7,
             "2": 4,
             "3": 2,
             "4": 3,
-            "5": 28,
+            "5": 9,
             "6": 1,
-            "7": 6,
-            "8": 3,
-            "9": 1
-          },
-          "winner": 3,
-          "winning_bid": 2,
-          "points": 2.0,
-          "scores": {
-            "0": 8.0,
-            "1": 28.0,
-            "2": 29.0,
-            "3": 82.0,
-            "4": 5.0,
-            "5": 0.0,
-            "6": 22.0,
-            "7": 6.0,
-            "8": 2.0,
-            "9": 11.0
-          }
-        },
-        {
-          "r": 93,
-          "bids": {
-            "0": 60,
-            "1": 60,
-            "2": 4,
-            "3": 2,
-            "4": 96,
-            "5": 42,
-            "6": 3,
-            "7": 2,
-            "8": 11,
-            "9": 1
-          },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
-          "scores": {
-            "0": 8.0,
-            "1": 28.0,
-            "2": 29.0,
-            "3": 82.0,
-            "4": 5.0,
-            "5": 0.0,
-            "6": 22.0,
-            "7": 6.0,
-            "8": 2.0,
-            "9": 12.0
-          }
-        },
-        {
-          "r": 94,
-          "bids": {
-            "0": 56,
-            "1": 79,
-            "2": 4,
-            "3": 2,
-            "4": 10,
-            "5": 40,
-            "6": 1,
-            "7": 3,
+            "7": 21,
             "8": 11,
             "9": 3
           },
@@ -7841,29 +7751,119 @@
           "winning_bid": 1,
           "points": 1.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 82.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 76.0,
+            "4": 14.0,
             "5": 0.0,
-            "6": 23.0,
-            "7": 6.0,
+            "6": 25.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 12.0
+            "9": 8.0
+          }
+        },
+        {
+          "r": 92,
+          "bids": {
+            "0": 98,
+            "1": 11,
+            "2": 4,
+            "3": 2,
+            "4": 3,
+            "5": 9,
+            "6": 1,
+            "7": 6,
+            "8": 1,
+            "9": 2
+          },
+          "winner": 4,
+          "winning_bid": 3,
+          "points": 3.0,
+          "scores": {
+            "0": 22.0,
+            "1": 28.0,
+            "2": 25.0,
+            "3": 76.0,
+            "4": 17.0,
+            "5": 0.0,
+            "6": 25.0,
+            "7": 5.0,
+            "8": 2.0,
+            "9": 8.0
+          }
+        },
+        {
+          "r": 93,
+          "bids": {
+            "0": 81,
+            "1": 69,
+            "2": 5,
+            "3": 2,
+            "4": 3,
+            "5": 16,
+            "6": 1,
+            "7": 22,
+            "8": 11,
+            "9": 1
+          },
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
+          "scores": {
+            "0": 22.0,
+            "1": 28.0,
+            "2": 25.0,
+            "3": 78.0,
+            "4": 17.0,
+            "5": 0.0,
+            "6": 25.0,
+            "7": 5.0,
+            "8": 2.0,
+            "9": 8.0
+          }
+        },
+        {
+          "r": 94,
+          "bids": {
+            "0": 98,
+            "1": 9,
+            "2": 6,
+            "3": 2,
+            "4": 3,
+            "5": 9,
+            "6": 1,
+            "7": 8,
+            "8": 11,
+            "9": 1
+          },
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
+          "scores": {
+            "0": 22.0,
+            "1": 28.0,
+            "2": 25.0,
+            "3": 80.0,
+            "4": 17.0,
+            "5": 0.0,
+            "6": 25.0,
+            "7": 5.0,
+            "8": 2.0,
+            "9": 8.0
           }
         },
         {
           "r": 95,
           "bids": {
-            "0": 55,
-            "1": 71,
-            "2": 4,
+            "0": 99,
+            "1": 10,
+            "2": 6,
             "3": 2,
             "4": 3,
-            "5": 46,
+            "5": 43,
             "6": 1,
-            "7": 53,
+            "7": 18,
             "8": 11,
             "9": 1
           },
@@ -7871,29 +7871,29 @@
           "winning_bid": 2,
           "points": 2.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 84.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 82.0,
+            "4": 17.0,
             "5": 0.0,
-            "6": 23.0,
-            "7": 6.0,
+            "6": 25.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 12.0
+            "9": 8.0
           }
         },
         {
           "r": 96,
           "bids": {
-            "0": 52,
-            "1": 82,
-            "2": 4,
+            "0": 98,
+            "1": 9,
+            "2": 6,
             "3": 2,
             "4": 3,
-            "5": 38,
+            "5": 8,
             "6": 1,
-            "7": 3,
+            "7": 37,
             "8": 11,
             "9": 1
           },
@@ -7901,209 +7901,209 @@
           "winning_bid": 2,
           "points": 2.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 86.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 84.0,
+            "4": 17.0,
             "5": 0.0,
-            "6": 23.0,
-            "7": 6.0,
+            "6": 25.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 12.0
+            "9": 8.0
           }
         },
         {
           "r": 97,
           "bids": {
             "0": 56,
-            "1": 63,
+            "1": 10,
             "2": 4,
             "3": 2,
-            "4": 37,
-            "5": 49,
+            "4": 3,
+            "5": 44,
             "6": 2,
-            "7": 3,
+            "7": 1,
             "8": 11,
             "9": 1
           },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
+          "winner": 4,
+          "winning_bid": 3,
+          "points": 3.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 86.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 84.0,
+            "4": 20.0,
             "5": 0.0,
-            "6": 23.0,
-            "7": 6.0,
+            "6": 25.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 13.0
+            "9": 8.0
           }
         },
         {
           "r": 98,
           "bids": {
-            "0": 33,
-            "1": 67,
+            "0": 100,
+            "1": 9,
             "2": 4,
             "3": 2,
-            "4": 9,
-            "5": 33,
+            "4": 3,
+            "5": 6,
             "6": 1,
-            "7": 100,
+            "7": 8,
             "8": 11,
-            "9": 1
+            "9": 8
           },
-          "winner": 3,
-          "winning_bid": 2,
-          "points": 2.0,
+          "winner": 6,
+          "winning_bid": 1,
+          "points": 1.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 88.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 84.0,
+            "4": 20.0,
             "5": 0.0,
-            "6": 23.0,
-            "7": 6.0,
+            "6": 26.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 13.0
+            "9": 8.0
           }
         },
         {
           "r": 99,
           "bids": {
             "0": 7,
-            "1": 67,
+            "1": 11,
             "2": 4,
             "3": 2,
-            "4": 40,
-            "5": 43,
+            "4": 3,
+            "5": 9,
             "6": 1,
-            "7": 3,
+            "7": 5,
             "8": 11,
-            "9": 3
+            "9": 2
           },
           "winner": 6,
           "winning_bid": 1,
           "points": 1.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 88.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 84.0,
+            "4": 20.0,
             "5": 0.0,
-            "6": 24.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 13.0
+            "9": 8.0
           }
         },
         {
           "r": 100,
           "bids": {
-            "0": 36,
-            "1": 83,
+            "0": 99,
+            "1": 9,
             "2": 4,
             "3": 2,
-            "4": 37,
-            "5": 50,
-            "6": 3,
-            "7": 3,
+            "4": 3,
+            "5": 55,
+            "6": 1,
+            "7": 1,
             "8": 11,
-            "9": 1
+            "9": 2
           },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
+          "winner": 4,
+          "winning_bid": 3,
+          "points": 3.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 88.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 84.0,
+            "4": 23.0,
             "5": 0.0,
-            "6": 24.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 14.0
+            "9": 8.0
           }
         },
         {
           "r": 101,
           "bids": {
-            "0": 36,
-            "1": 58,
-            "2": 8,
+            "0": 98,
+            "1": 7,
+            "2": 4,
             "3": 2,
             "4": 3,
-            "5": 20,
+            "5": 5,
             "6": 1,
-            "7": 3,
-            "8": 1,
+            "7": 80,
+            "8": 100,
             "9": 1
           },
           "winner": 3,
           "winning_bid": 2,
           "points": 2.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 90.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 86.0,
+            "4": 23.0,
             "5": 0.0,
-            "6": 24.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 14.0
+            "9": 8.0
           }
         },
         {
           "r": 102,
           "bids": {
-            "0": 35,
-            "1": 77,
-            "2": 10,
+            "0": 98,
+            "1": 8,
+            "2": 4,
             "3": 2,
-            "4": 5,
-            "5": 27,
+            "4": 3,
+            "5": 6,
             "6": 1,
-            "7": 10,
-            "8": 3,
+            "7": 4,
+            "8": 100,
             "9": 1
           },
           "winner": 3,
           "winning_bid": 2,
           "points": 2.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 92.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 88.0,
+            "4": 23.0,
             "5": 0.0,
-            "6": 24.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 14.0
+            "9": 8.0
           }
         },
         {
           "r": 103,
           "bids": {
-            "0": 32,
-            "1": 59,
-            "2": 9,
+            "0": 79,
+            "1": 6,
+            "2": 4,
             "3": 2,
-            "4": 39,
-            "5": 44,
+            "4": 3,
+            "5": 56,
             "6": 12,
-            "7": 3,
+            "7": 1,
             "8": 1,
             "9": 1
           },
@@ -8111,29 +8111,29 @@
           "winning_bid": 2,
           "points": 2.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 94.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 90.0,
+            "4": 23.0,
             "5": 0.0,
-            "6": 24.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 14.0
+            "9": 8.0
           }
         },
         {
           "r": 104,
           "bids": {
-            "0": 36,
-            "1": 64,
-            "2": 9,
+            "0": 99,
+            "1": 8,
+            "2": 4,
             "3": 2,
-            "4": 5,
-            "5": 36,
+            "4": 3,
+            "5": 60,
             "6": 1,
-            "7": 61,
+            "7": 10,
             "8": 1,
             "9": 1
           },
@@ -8141,119 +8141,89 @@
           "winning_bid": 2,
           "points": 2.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 96.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 92.0,
+            "4": 23.0,
             "5": 0.0,
-            "6": 24.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 14.0
+            "9": 8.0
           }
         },
         {
           "r": 105,
           "bids": {
-            "0": 36,
-            "1": 64,
-            "2": 9,
+            "0": 100,
+            "1": 78,
+            "2": 4,
             "3": 2,
-            "4": 6,
-            "5": 31,
+            "4": 3,
+            "5": 46,
             "6": 1,
-            "7": 8,
-            "8": 3,
+            "7": 1,
+            "8": 1,
             "9": 1
           },
           "winner": 3,
           "winning_bid": 2,
           "points": 2.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 98.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 94.0,
+            "4": 23.0,
             "5": 0.0,
-            "6": 24.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 14.0
+            "9": 8.0
           }
         },
         {
           "r": 106,
           "bids": {
             "0": 11,
-            "1": 59,
-            "2": 10,
-            "3": 2,
-            "4": 6,
-            "5": 30,
-            "6": 51,
-            "7": 8,
-            "8": 3,
-            "9": 1
-          },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
-          "scores": {
-            "0": 8.0,
-            "1": 28.0,
-            "2": 29.0,
-            "3": 98.0,
-            "4": 5.0,
-            "5": 0.0,
-            "6": 24.0,
-            "7": 6.0,
-            "8": 2.0,
-            "9": 15.0
-          }
-        },
-        {
-          "r": 107,
-          "bids": {
-            "0": 28,
             "1": 68,
-            "2": 9,
+            "2": 42,
             "3": 2,
-            "4": 37,
-            "5": 31,
-            "6": 1,
-            "7": 29,
+            "4": 3,
+            "5": 44,
+            "6": 51,
+            "7": 5,
             "8": 1,
-            "9": 4
+            "9": 1
           },
           "winner": 3,
           "winning_bid": 2,
           "points": 2.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 100.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 96.0,
+            "4": 23.0,
             "5": 0.0,
-            "6": 24.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 15.0
+            "9": 8.0
           }
         },
         {
-          "r": 108,
+          "r": 107,
           "bids": {
-            "0": 28,
-            "1": 62,
-            "2": 8,
+            "0": 43,
+            "1": 11,
+            "2": 40,
             "3": 2,
-            "4": 6,
-            "5": 28,
+            "4": 3,
+            "5": 44,
             "6": 1,
-            "7": 6,
+            "7": 8,
             "8": 100,
             "9": 1
           },
@@ -8261,269 +8231,299 @@
           "winning_bid": 2,
           "points": 2.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 102.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 98.0,
+            "4": 23.0,
             "5": 0.0,
-            "6": 24.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 15.0
+            "9": 8.0
+          }
+        },
+        {
+          "r": 108,
+          "bids": {
+            "0": 38,
+            "1": 7,
+            "2": 40,
+            "3": 2,
+            "4": 3,
+            "5": 39,
+            "6": 1,
+            "7": 41,
+            "8": 100,
+            "9": 1
+          },
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
+          "scores": {
+            "0": 22.0,
+            "1": 28.0,
+            "2": 25.0,
+            "3": 100.0,
+            "4": 23.0,
+            "5": 0.0,
+            "6": 27.0,
+            "7": 5.0,
+            "8": 2.0,
+            "9": 8.0
           }
         },
         {
           "r": 109,
           "bids": {
-            "0": 5,
-            "1": 67,
-            "2": 5,
+            "0": 37,
+            "1": 9,
+            "2": 38,
             "3": 2,
-            "4": 7,
-            "5": 34,
+            "4": 3,
+            "5": 47,
             "6": 4,
-            "7": 6,
-            "8": 3,
+            "7": 39,
+            "8": 1,
             "9": 1
           },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
+            "2": 25.0,
             "3": 102.0,
-            "4": 5.0,
+            "4": 23.0,
             "5": 0.0,
-            "6": 24.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 16.0
+            "9": 8.0
           }
         },
         {
           "r": 110,
           "bids": {
-            "0": 26,
-            "1": 59,
-            "2": 5,
+            "0": 37,
+            "1": 57,
+            "2": 38,
             "3": 2,
             "4": 3,
-            "5": 44,
+            "5": 45,
             "6": 4,
-            "7": 55,
-            "8": 3,
-            "9": 2
+            "7": 41,
+            "8": 1,
+            "9": 1
           },
-          "winner": 6,
-          "winning_bid": 4,
-          "points": 4.0,
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 102.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 104.0,
+            "4": 23.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 16.0
+            "9": 8.0
           }
         },
         {
           "r": 111,
           "bids": {
             "0": 1,
-            "1": 81,
-            "2": 4,
+            "1": 78,
+            "2": 34,
             "3": 2,
-            "4": 6,
-            "5": 29,
-            "6": 4,
-            "7": 3,
-            "8": 3,
+            "4": 37,
+            "5": 36,
+            "6": 1,
+            "7": 12,
+            "8": 100,
             "9": 1
           },
           "winner": 3,
           "winning_bid": 2,
           "points": 2.0,
           "scores": {
-            "0": 8.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 104.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 106.0,
+            "4": 23.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 16.0
+            "9": 8.0
           }
         },
         {
           "r": 112,
           "bids": {
-            "0": 23,
-            "1": 83,
-            "2": 28,
+            "0": 37,
+            "1": 6,
+            "2": 36,
             "3": 2,
-            "4": 7,
-            "5": 52,
+            "4": 3,
+            "5": 43,
             "6": 2,
-            "7": 7,
+            "7": 37,
             "8": 1,
             "9": 1
           },
-          "winner": 0,
-          "winning_bid": 23,
-          "points": 23.0,
+          "winner": 4,
+          "winning_bid": 3,
+          "points": 3.0,
           "scores": {
-            "0": 31.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 104.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 106.0,
+            "4": 26.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 16.0
+            "9": 8.0
           }
         },
         {
           "r": 113,
           "bids": {
-            "0": 24,
-            "1": 22,
-            "2": 4,
+            "0": 35,
+            "1": 13,
+            "2": 34,
             "3": 2,
-            "4": 7,
-            "5": 19,
-            "6": 4,
-            "7": 1,
-            "8": 3,
-            "9": 1
+            "4": 3,
+            "5": 31,
+            "6": 1,
+            "7": 37,
+            "8": 1,
+            "9": 2
           },
-          "winner": 3,
-          "winning_bid": 2,
-          "points": 2.0,
+          "winner": 4,
+          "winning_bid": 3,
+          "points": 3.0,
           "scores": {
-            "0": 31.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
+            "2": 25.0,
             "3": 106.0,
-            "4": 5.0,
+            "4": 29.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 16.0
+            "9": 8.0
           }
         },
         {
           "r": 114,
           "bids": {
-            "0": 27,
-            "1": 13,
-            "2": 5,
+            "0": 30,
+            "1": 72,
+            "2": 32,
             "3": 2,
-            "4": 21,
-            "5": 18,
+            "4": 3,
+            "5": 22,
             "6": 9,
-            "7": 1,
+            "7": 22,
             "8": 100,
-            "9": 1
+            "9": 6
           },
           "winner": 3,
           "winning_bid": 2,
           "points": 2.0,
           "scores": {
-            "0": 31.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
+            "2": 25.0,
             "3": 108.0,
-            "4": 5.0,
+            "4": 29.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 16.0
+            "9": 8.0
           }
         },
         {
           "r": 115,
           "bids": {
-            "0": 6,
-            "1": 18,
-            "2": 18,
+            "0": 33,
+            "1": 1,
+            "2": 5,
             "3": 2,
-            "4": 12,
-            "5": 22,
-            "6": 4,
-            "7": 13,
-            "8": 3,
-            "9": 1
-          },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
-          "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 29.0,
-            "3": 108.0,
-            "4": 5.0,
-            "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
-            "8": 2.0,
-            "9": 17.0
-          }
-        },
-        {
-          "r": 116,
-          "bids": {
-            "0": 17,
-            "1": 15,
-            "2": 16,
-            "3": 2,
-            "4": 33,
-            "5": 19,
+            "4": 3,
+            "5": 33,
             "6": 1,
-            "7": 36,
-            "8": 3,
+            "7": 31,
+            "8": 1,
             "9": 1
           },
           "winner": 3,
           "winning_bid": 2,
           "points": 2.0,
           "scores": {
-            "0": 31.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
+            "2": 25.0,
             "3": 110.0,
-            "4": 5.0,
+            "4": 29.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 17.0
+            "9": 8.0
+          }
+        },
+        {
+          "r": 116,
+          "bids": {
+            "0": 20,
+            "1": 10,
+            "2": 29,
+            "3": 2,
+            "4": 30,
+            "5": 29,
+            "6": 1,
+            "7": 34,
+            "8": 1,
+            "9": 1
+          },
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
+          "scores": {
+            "0": 22.0,
+            "1": 28.0,
+            "2": 25.0,
+            "3": 112.0,
+            "4": 29.0,
+            "5": 0.0,
+            "6": 27.0,
+            "7": 5.0,
+            "8": 2.0,
+            "9": 8.0
           }
         },
         {
           "r": 117,
           "bids": {
-            "0": 5,
-            "1": 21,
-            "2": 15,
+            "0": 28,
+            "1": 11,
+            "2": 8,
             "3": 2,
-            "4": 8,
-            "5": 20,
+            "4": 28,
+            "5": 28,
             "6": 8,
-            "7": 7,
+            "7": 23,
             "8": 100,
             "9": 1
           },
@@ -8531,27 +8531,207 @@
           "winning_bid": 1,
           "points": 1.0,
           "scores": {
-            "0": 31.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 110.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 112.0,
+            "4": 29.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 18.0
+            "9": 9.0
           }
         },
         {
           "r": 118,
           "bids": {
-            "0": 4,
-            "1": 18,
-            "2": 12,
+            "0": 20,
+            "1": 1,
+            "2": 7,
             "3": 2,
-            "4": 6,
-            "5": 22,
+            "4": 3,
+            "5": 30,
+            "6": 1,
+            "7": 23,
+            "8": 1,
+            "9": 1
+          },
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
+          "scores": {
+            "0": 22.0,
+            "1": 28.0,
+            "2": 25.0,
+            "3": 114.0,
+            "4": 29.0,
+            "5": 0.0,
+            "6": 27.0,
+            "7": 5.0,
+            "8": 2.0,
+            "9": 9.0
+          }
+        },
+        {
+          "r": 119,
+          "bids": {
+            "0": 28,
+            "1": 9,
+            "2": 19,
+            "3": 2,
+            "4": 27,
+            "5": 7,
+            "6": 1,
+            "7": 15,
+            "8": 1,
+            "9": 1
+          },
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
+          "scores": {
+            "0": 22.0,
+            "1": 28.0,
+            "2": 25.0,
+            "3": 116.0,
+            "4": 29.0,
+            "5": 0.0,
+            "6": 27.0,
+            "7": 5.0,
+            "8": 2.0,
+            "9": 9.0
+          }
+        },
+        {
+          "r": 120,
+          "bids": {
+            "0": 7,
+            "1": 13,
+            "2": 8,
+            "3": 2,
+            "4": 3,
+            "5": 7,
+            "6": 2,
+            "7": 15,
+            "8": 1,
+            "9": 1
+          },
+          "winner": 4,
+          "winning_bid": 3,
+          "points": 3.0,
+          "scores": {
+            "0": 22.0,
+            "1": 28.0,
+            "2": 25.0,
+            "3": 116.0,
+            "4": 32.0,
+            "5": 0.0,
+            "6": 27.0,
+            "7": 5.0,
+            "8": 2.0,
+            "9": 9.0
+          }
+        },
+        {
+          "r": 121,
+          "bids": {
+            "0": 6,
+            "1": 10,
+            "2": 5,
+            "3": 2,
+            "4": 5,
+            "5": 7,
+            "6": 6,
+            "7": 4,
+            "8": 100,
+            "9": 6
+          },
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
+          "scores": {
+            "0": 22.0,
+            "1": 28.0,
+            "2": 25.0,
+            "3": 118.0,
+            "4": 32.0,
+            "5": 0.0,
+            "6": 27.0,
+            "7": 5.0,
+            "8": 2.0,
+            "9": 9.0
+          }
+        },
+        {
+          "r": 122,
+          "bids": {
+            "0": 5,
+            "1": 1,
+            "2": 4,
+            "3": 2,
+            "4": 3,
+            "5": 6,
+            "6": 1,
+            "7": 81,
+            "8": 100,
+            "9": 1
+          },
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
+          "scores": {
+            "0": 22.0,
+            "1": 28.0,
+            "2": 25.0,
+            "3": 120.0,
+            "4": 32.0,
+            "5": 0.0,
+            "6": 27.0,
+            "7": 5.0,
+            "8": 2.0,
+            "9": 9.0
+          }
+        },
+        {
+          "r": 123,
+          "bids": {
+            "0": 5,
+            "1": 1,
+            "2": 4,
+            "3": 2,
+            "4": 3,
+            "5": 7,
+            "6": 1,
+            "7": 9,
+            "8": 1,
+            "9": 1
+          },
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
+          "scores": {
+            "0": 22.0,
+            "1": 28.0,
+            "2": 25.0,
+            "3": 122.0,
+            "4": 32.0,
+            "5": 0.0,
+            "6": 27.0,
+            "7": 5.0,
+            "8": 2.0,
+            "9": 9.0
+          }
+        },
+        {
+          "r": 124,
+          "bids": {
+            "0": 5,
+            "1": 1,
+            "2": 4,
+            "3": 2,
+            "4": 3,
+            "5": 5,
             "6": 1,
             "7": 5,
             "8": 100,
@@ -8561,976 +8741,796 @@
           "winning_bid": 2,
           "points": 2.0,
           "scores": {
-            "0": 31.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 112.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 124.0,
+            "4": 32.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 18.0
-          }
-        },
-        {
-          "r": 119,
-          "bids": {
-            "0": 28,
-            "1": 17,
-            "2": 12,
-            "3": 2,
-            "4": 7,
-            "5": 20,
-            "6": 4,
-            "7": 2,
-            "8": 3,
-            "9": 1
-          },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
-          "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 29.0,
-            "3": 112.0,
-            "4": 5.0,
-            "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
-            "8": 2.0,
-            "9": 19.0
-          }
-        },
-        {
-          "r": 120,
-          "bids": {
-            "0": 4,
-            "1": 20,
-            "2": 13,
-            "3": 2,
-            "4": 10,
-            "5": 21,
-            "6": 2,
-            "7": 6,
-            "8": 100,
-            "9": 1
-          },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
-          "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 29.0,
-            "3": 112.0,
-            "4": 5.0,
-            "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
-            "8": 2.0,
-            "9": 20.0
-          }
-        },
-        {
-          "r": 121,
-          "bids": {
-            "0": 5,
-            "1": 17,
-            "2": 14,
-            "3": 2,
-            "4": 7,
-            "5": 21,
-            "6": 6,
-            "7": 3,
-            "8": 3,
-            "9": 1
-          },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
-          "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 29.0,
-            "3": 112.0,
-            "4": 5.0,
-            "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
-            "8": 2.0,
-            "9": 21.0
-          }
-        },
-        {
-          "r": 122,
-          "bids": {
-            "0": 4,
-            "1": 21,
-            "2": 13,
-            "3": 2,
-            "4": 8,
-            "5": 21,
-            "6": 4,
-            "7": 54,
-            "8": 3,
-            "9": 1
-          },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
-          "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 29.0,
-            "3": 112.0,
-            "4": 5.0,
-            "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
-            "8": 2.0,
-            "9": 22.0
-          }
-        },
-        {
-          "r": 123,
-          "bids": {
-            "0": 5,
-            "1": 15,
-            "2": 16,
-            "3": 2,
-            "4": 3,
-            "5": 20,
-            "6": 1,
-            "7": 32,
-            "8": 3,
-            "9": 1
-          },
-          "winner": 3,
-          "winning_bid": 2,
-          "points": 2.0,
-          "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 29.0,
-            "3": 114.0,
-            "4": 5.0,
-            "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
-            "8": 2.0,
-            "9": 22.0
-          }
-        },
-        {
-          "r": 124,
-          "bids": {
-            "0": 5,
-            "1": 19,
-            "2": 14,
-            "3": 2,
-            "4": 8,
-            "5": 15,
-            "6": 4,
-            "7": 2,
-            "8": 3,
-            "9": 1
-          },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
-          "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 29.0,
-            "3": 114.0,
-            "4": 5.0,
-            "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
-            "8": 2.0,
-            "9": 23.0
+            "9": 9.0
           }
         },
         {
           "r": 125,
           "bids": {
             "0": 9,
-            "1": 14,
-            "2": 4,
+            "1": 1,
+            "2": 99,
             "3": 2,
-            "4": 12,
-            "5": 15,
+            "4": 3,
+            "5": 5,
             "6": 7,
-            "7": 3,
-            "8": 100,
-            "9": 1
-          },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
-          "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 29.0,
-            "3": 114.0,
-            "4": 5.0,
-            "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
-            "8": 2.0,
-            "9": 24.0
-          }
-        },
-        {
-          "r": 126,
-          "bids": {
-            "0": 5,
-            "1": 15,
-            "2": 4,
-            "3": 2,
-            "4": 12,
-            "5": 19,
-            "6": 1,
-            "7": 3,
-            "8": 100,
+            "7": 100,
+            "8": 1,
             "9": 1
           },
           "winner": 3,
           "winning_bid": 2,
           "points": 2.0,
           "scores": {
-            "0": 31.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 116.0,
-            "4": 5.0,
+            "2": 25.0,
+            "3": 126.0,
+            "4": 32.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 24.0
+            "9": 9.0
+          }
+        },
+        {
+          "r": 126,
+          "bids": {
+            "0": 98,
+            "1": 1,
+            "2": 86,
+            "3": 2,
+            "4": 3,
+            "5": 8,
+            "6": 1,
+            "7": 26,
+            "8": 1,
+            "9": 2
+          },
+          "winner": 4,
+          "winning_bid": 3,
+          "points": 3.0,
+          "scores": {
+            "0": 22.0,
+            "1": 28.0,
+            "2": 25.0,
+            "3": 126.0,
+            "4": 35.0,
+            "5": 0.0,
+            "6": 27.0,
+            "7": 5.0,
+            "8": 2.0,
+            "9": 9.0
           }
         },
         {
           "r": 127,
           "bids": {
             "0": 1,
-            "1": 17,
-            "2": 4,
+            "1": 1,
+            "2": 26,
             "3": 2,
-            "4": 6,
-            "5": 8,
-            "6": 4,
-            "7": 2,
-            "8": 100,
-            "9": 1
+            "4": 3,
+            "5": 5,
+            "6": 1,
+            "7": 4,
+            "8": 1,
+            "9": 76
           },
-          "winner": 4,
-          "winning_bid": 6,
-          "points": 6.0,
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
           "scores": {
-            "0": 31.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 116.0,
-            "4": 11.0,
+            "2": 25.0,
+            "3": 128.0,
+            "4": 35.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 24.0
+            "9": 9.0
           }
         },
         {
           "r": 128,
           "bids": {
-            "0": 10,
-            "1": 16,
-            "2": 4,
+            "0": 72,
+            "1": 1,
+            "2": 75,
             "3": 2,
-            "4": 11,
-            "5": 5,
-            "6": 3,
-            "7": 8,
-            "8": 5,
-            "9": 1
+            "4": 3,
+            "5": 8,
+            "6": 1,
+            "7": 100,
+            "8": 100,
+            "9": 3
           },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
           "scores": {
-            "0": 31.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 116.0,
-            "4": 11.0,
+            "2": 25.0,
+            "3": 130.0,
+            "4": 35.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 25.0
+            "9": 9.0
           }
         },
         {
           "r": 129,
           "bids": {
-            "0": 3,
-            "1": 21,
-            "2": 3,
+            "0": 72,
+            "1": 1,
+            "2": 95,
             "3": 2,
-            "4": 13,
-            "5": 5,
-            "6": 3,
-            "7": 8,
-            "8": 5,
+            "4": 3,
+            "5": 32,
+            "6": 1,
+            "7": 26,
+            "8": 1,
             "9": 1
           },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
           "scores": {
-            "0": 31.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 116.0,
-            "4": 11.0,
+            "2": 25.0,
+            "3": 132.0,
+            "4": 35.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 26.0
+            "9": 9.0
           }
         },
         {
           "r": 130,
           "bids": {
-            "0": 6,
-            "1": 14,
-            "2": 3,
+            "0": 74,
+            "1": 1,
+            "2": 25,
             "3": 2,
-            "4": 4,
-            "5": 17,
-            "6": 3,
+            "4": 3,
+            "5": 69,
+            "6": 1,
             "7": 100,
-            "8": 3,
+            "8": 100,
             "9": 1
           },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
           "scores": {
-            "0": 31.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 116.0,
-            "4": 11.0,
+            "2": 25.0,
+            "3": 134.0,
+            "4": 35.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 27.0
+            "9": 9.0
           }
         },
         {
           "r": 131,
           "bids": {
-            "0": 6,
-            "1": 17,
-            "2": 4,
+            "0": 68,
+            "1": 1,
+            "2": 25,
             "3": 2,
-            "4": 15,
-            "5": 5,
-            "6": 3,
-            "7": 7,
-            "8": 3,
+            "4": 23,
+            "5": 17,
+            "6": 1,
+            "7": 99,
+            "8": 1,
             "9": 1
           },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
           "scores": {
-            "0": 31.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 116.0,
-            "4": 11.0,
+            "2": 25.0,
+            "3": 136.0,
+            "4": 35.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 5.0,
             "8": 2.0,
-            "9": 28.0
+            "9": 9.0
           }
         },
         {
           "r": 132,
           "bids": {
-            "0": 10,
-            "1": 16,
-            "2": 4,
-            "3": 3,
-            "4": 16,
-            "5": 12,
-            "6": 3,
-            "7": 47,
-            "8": 5,
-            "9": 1
+            "0": 94,
+            "1": 1,
+            "2": 22,
+            "3": 7,
+            "4": 24,
+            "5": 56,
+            "6": 1,
+            "7": 11,
+            "8": 100,
+            "9": 7
           },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
+          "winner": 7,
+          "winning_bid": 11,
+          "points": 11.0,
           "scores": {
-            "0": 31.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 116.0,
-            "4": 11.0,
+            "2": 25.0,
+            "3": 136.0,
+            "4": 35.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 16.0,
             "8": 2.0,
-            "9": 29.0
+            "9": 9.0
           }
         },
         {
           "r": 133,
           "bids": {
-            "0": 6,
-            "1": 19,
-            "2": 4,
+            "0": 21,
+            "1": 1,
+            "2": 5,
             "3": 2,
-            "4": 7,
-            "5": 16,
-            "6": 3,
-            "7": 59,
-            "8": 3,
-            "9": 1
+            "4": 3,
+            "5": 22,
+            "6": 1,
+            "7": 97,
+            "8": 10,
+            "9": 6
           },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
           "scores": {
-            "0": 31.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 116.0,
-            "4": 11.0,
+            "2": 25.0,
+            "3": 138.0,
+            "4": 35.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 16.0,
             "8": 2.0,
-            "9": 30.0
+            "9": 9.0
           }
         },
         {
           "r": 134,
           "bids": {
-            "0": 6,
-            "1": 21,
-            "2": 4,
+            "0": 21,
+            "1": 1,
+            "2": 5,
             "3": 2,
-            "4": 5,
-            "5": 5,
-            "6": 3,
-            "7": 100,
-            "8": 100,
-            "9": 1
+            "4": 3,
+            "5": 6,
+            "6": 1,
+            "7": 97,
+            "8": 10,
+            "9": 6
           },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
           "scores": {
-            "0": 31.0,
+            "0": 22.0,
             "1": 28.0,
-            "2": 29.0,
-            "3": 116.0,
-            "4": 11.0,
+            "2": 25.0,
+            "3": 140.0,
+            "4": 35.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 16.0,
             "8": 2.0,
-            "9": 31.0
+            "9": 9.0
           }
         },
         {
           "r": 135,
           "bids": {
-            "0": 9,
-            "1": 17,
-            "2": 4,
+            "0": 74,
+            "1": 1,
+            "2": 5,
             "3": 2,
-            "4": 12,
-            "5": 5,
+            "4": 3,
+            "5": 10,
             "6": 6,
-            "7": 6,
-            "8": 100,
-            "9": 1
+            "7": 4,
+            "8": 10,
+            "9": 6
           },
-          "winner": 9,
+          "winner": 1,
           "winning_bid": 1,
           "points": 1.0,
           "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 29.0,
-            "3": 116.0,
-            "4": 11.0,
+            "0": 22.0,
+            "1": 29.0,
+            "2": 25.0,
+            "3": 140.0,
+            "4": 35.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 16.0,
             "8": 2.0,
-            "9": 32.0
+            "9": 9.0
           }
         },
         {
           "r": 136,
           "bids": {
-            "0": 11,
-            "1": 20,
-            "2": 4,
+            "0": 94,
+            "1": 1,
+            "2": 5,
             "3": 2,
             "4": 3,
-            "5": 5,
-            "6": 3,
-            "7": 47,
-            "8": 100,
-            "9": 1
+            "5": 9,
+            "6": 1,
+            "7": 6,
+            "8": 10,
+            "9": 6
           },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
           "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 29.0,
-            "3": 116.0,
-            "4": 11.0,
+            "0": 22.0,
+            "1": 29.0,
+            "2": 25.0,
+            "3": 142.0,
+            "4": 35.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 16.0,
             "8": 2.0,
-            "9": 33.0
+            "9": 9.0
           }
         },
         {
           "r": 137,
           "bids": {
             "0": 7,
-            "1": 18,
-            "2": 4,
+            "1": 1,
+            "2": 5,
             "3": 2,
-            "4": 8,
+            "4": 3,
             "5": 5,
             "6": 5,
-            "7": 59,
-            "8": 100,
-            "9": 1
+            "7": 99,
+            "8": 10,
+            "9": 6
           },
-          "winner": 9,
+          "winner": 1,
           "winning_bid": 1,
           "points": 1.0,
           "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 29.0,
-            "3": 116.0,
-            "4": 11.0,
+            "0": 22.0,
+            "1": 30.0,
+            "2": 25.0,
+            "3": 142.0,
+            "4": 35.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 16.0,
             "8": 2.0,
-            "9": 34.0
+            "9": 9.0
           }
         },
         {
           "r": 138,
           "bids": {
-            "0": 11,
-            "1": 14,
+            "0": 94,
+            "1": 1,
             "2": 4,
             "3": 2,
-            "4": 100,
-            "5": 6,
+            "4": 3,
+            "5": 21,
             "6": 50,
-            "7": 62,
-            "8": 100,
-            "9": 1
+            "7": 4,
+            "8": 10,
+            "9": 6
           },
-          "winner": 9,
+          "winner": 1,
           "winning_bid": 1,
           "points": 1.0,
           "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 29.0,
-            "3": 116.0,
-            "4": 11.0,
+            "0": 22.0,
+            "1": 31.0,
+            "2": 25.0,
+            "3": 142.0,
+            "4": 35.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 16.0,
             "8": 2.0,
-            "9": 35.0
+            "9": 9.0
           }
         },
         {
           "r": 139,
           "bids": {
-            "0": 13,
-            "1": 18,
+            "0": 87,
+            "1": 1,
             "2": 4,
             "3": 2,
-            "4": 4,
-            "5": 5,
+            "4": 3,
+            "5": 8,
             "6": 2,
-            "7": 14,
-            "8": 100,
-            "9": 1
+            "7": 99,
+            "8": 10,
+            "9": 6
           },
-          "winner": 9,
+          "winner": 1,
           "winning_bid": 1,
           "points": 1.0,
           "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 29.0,
-            "3": 116.0,
-            "4": 11.0,
+            "0": 22.0,
+            "1": 32.0,
+            "2": 25.0,
+            "3": 142.0,
+            "4": 35.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 16.0,
             "8": 2.0,
-            "9": 36.0
+            "9": 9.0
           }
         },
         {
           "r": 140,
           "bids": {
-            "0": 13,
-            "1": 18,
-            "2": 3,
-            "3": 2,
-            "4": 14,
-            "5": 5,
-            "6": 3,
-            "7": 14,
-            "8": 100,
-            "9": 1
-          },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
-          "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 29.0,
-            "3": 116.0,
-            "4": 11.0,
-            "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
-            "8": 2.0,
-            "9": 37.0
-          }
-        },
-        {
-          "r": 141,
-          "bids": {
-            "0": 13,
-            "1": 16,
-            "2": 4,
+            "0": 85,
+            "1": 1,
+            "2": 5,
             "3": 2,
             "4": 3,
-            "5": 5,
+            "5": 9,
             "6": 1,
-            "7": 56,
+            "7": 5,
             "8": 100,
-            "9": 1
+            "9": 6
           },
           "winner": 3,
           "winning_bid": 2,
           "points": 2.0,
           "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 29.0,
-            "3": 118.0,
-            "4": 11.0,
+            "0": 22.0,
+            "1": 32.0,
+            "2": 25.0,
+            "3": 144.0,
+            "4": 35.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 16.0,
             "8": 2.0,
-            "9": 37.0
+            "9": 9.0
+          }
+        },
+        {
+          "r": 141,
+          "bids": {
+            "0": 87,
+            "1": 1,
+            "2": 4,
+            "3": 2,
+            "4": 3,
+            "5": 71,
+            "6": 1,
+            "7": 9,
+            "8": 100,
+            "9": 6
+          },
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
+          "scores": {
+            "0": 22.0,
+            "1": 32.0,
+            "2": 25.0,
+            "3": 146.0,
+            "4": 35.0,
+            "5": 0.0,
+            "6": 27.0,
+            "7": 16.0,
+            "8": 2.0,
+            "9": 9.0
           }
         },
         {
           "r": 142,
           "bids": {
             "0": 20,
-            "1": 20,
+            "1": 1,
             "2": 4,
             "3": 2,
             "4": 3,
-            "5": 5,
-            "6": 3,
-            "7": 64,
-            "8": 100,
-            "9": 1
+            "5": 36,
+            "6": 1,
+            "7": 4,
+            "8": 10,
+            "9": 6
           },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
           "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 29.0,
-            "3": 118.0,
-            "4": 11.0,
+            "0": 22.0,
+            "1": 32.0,
+            "2": 25.0,
+            "3": 148.0,
+            "4": 35.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 16.0,
             "8": 2.0,
-            "9": 38.0
+            "9": 9.0
           }
         },
         {
           "r": 143,
           "bids": {
             "0": 7,
-            "1": 16,
+            "1": 1,
             "2": 4,
             "3": 2,
             "4": 3,
-            "5": 5,
-            "6": 3,
-            "7": 3,
-            "8": 100,
-            "9": 1
-          },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
-          "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 29.0,
-            "3": 118.0,
-            "4": 11.0,
-            "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
-            "8": 2.0,
-            "9": 39.0
-          }
-        },
-        {
-          "r": 144,
-          "bids": {
-            "0": 99,
-            "1": 21,
-            "2": 4,
-            "3": 2,
-            "4": 4,
-            "5": 5,
+            "5": 55,
             "6": 1,
-            "7": 3,
-            "8": 5,
-            "9": 1
+            "7": 99,
+            "8": 10,
+            "9": 6
           },
           "winner": 3,
           "winning_bid": 2,
           "points": 2.0,
           "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 29.0,
-            "3": 120.0,
-            "4": 11.0,
+            "0": 22.0,
+            "1": 32.0,
+            "2": 25.0,
+            "3": 150.0,
+            "4": 35.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 16.0,
             "8": 2.0,
-            "9": 39.0
+            "9": 9.0
+          }
+        },
+        {
+          "r": 144,
+          "bids": {
+            "0": 96,
+            "1": 1,
+            "2": 4,
+            "3": 2,
+            "4": 3,
+            "5": 73,
+            "6": 1,
+            "7": 4,
+            "8": 1,
+            "9": 6
+          },
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
+          "scores": {
+            "0": 22.0,
+            "1": 32.0,
+            "2": 25.0,
+            "3": 152.0,
+            "4": 35.0,
+            "5": 0.0,
+            "6": 27.0,
+            "7": 16.0,
+            "8": 2.0,
+            "9": 9.0
           }
         },
         {
           "r": 145,
           "bids": {
-            "0": 99,
-            "1": 19,
+            "0": 96,
+            "1": 1,
             "2": 4,
-            "3": 3,
-            "4": 12,
-            "5": 10,
-            "6": 1,
-            "7": 3,
-            "8": 5,
-            "9": 1
+            "3": 10,
+            "4": 72,
+            "5": 79,
+            "6": 2,
+            "7": 5,
+            "8": 100,
+            "9": 6
           },
-          "winner": 2,
-          "winning_bid": 4,
-          "points": 4.0,
+          "winner": 1,
+          "winning_bid": 1,
+          "points": 1.0,
           "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 33.0,
-            "3": 120.0,
-            "4": 11.0,
+            "0": 22.0,
+            "1": 33.0,
+            "2": 25.0,
+            "3": 152.0,
+            "4": 35.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 16.0,
             "8": 2.0,
-            "9": 39.0
+            "9": 9.0
           }
         },
         {
           "r": 146,
           "bids": {
-            "0": 82,
-            "1": 21,
+            "0": 71,
+            "1": 1,
             "2": 4,
             "3": 2,
-            "4": 13,
-            "5": 58,
-            "6": 3,
-            "7": 67,
-            "8": 100,
-            "9": 1
+            "4": 3,
+            "5": 94,
+            "6": 1,
+            "7": 5,
+            "8": 1,
+            "9": 2
           },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
+          "winner": 4,
+          "winning_bid": 3,
+          "points": 3.0,
           "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 33.0,
-            "3": 120.0,
-            "4": 11.0,
+            "0": 22.0,
+            "1": 33.0,
+            "2": 25.0,
+            "3": 152.0,
+            "4": 38.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 16.0,
             "8": 2.0,
-            "9": 40.0
+            "9": 9.0
           }
         },
         {
           "r": 147,
           "bids": {
-            "0": 99,
-            "1": 15,
+            "0": 68,
+            "1": 1,
             "2": 4,
             "3": 2,
-            "4": 3,
-            "5": 5,
-            "6": 3,
+            "4": 54,
+            "5": 70,
+            "6": 1,
             "7": 3,
-            "8": 5,
-            "9": 1
+            "8": 1,
+            "9": 3
           },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
           "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 33.0,
-            "3": 120.0,
-            "4": 11.0,
+            "0": 22.0,
+            "1": 33.0,
+            "2": 25.0,
+            "3": 154.0,
+            "4": 38.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 16.0,
             "8": 2.0,
-            "9": 41.0
+            "9": 9.0
           }
         },
         {
           "r": 148,
           "bids": {
-            "0": 99,
-            "1": 15,
-            "2": 4,
+            "0": 68,
+            "1": 1,
+            "2": 8,
             "3": 2,
-            "4": 97,
-            "5": 10,
-            "6": 3,
-            "7": 67,
-            "8": 2,
-            "9": 1
+            "4": 3,
+            "5": 73,
+            "6": 1,
+            "7": 9,
+            "8": 1,
+            "9": 63
           },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
           "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 33.0,
-            "3": 120.0,
-            "4": 11.0,
+            "0": 22.0,
+            "1": 33.0,
+            "2": 25.0,
+            "3": 156.0,
+            "4": 38.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 16.0,
             "8": 2.0,
-            "9": 42.0
+            "9": 9.0
           }
         },
         {
           "r": 149,
           "bids": {
-            "0": 97,
-            "1": 14,
-            "2": 4,
+            "0": 69,
+            "1": 1,
+            "2": 25,
             "3": 2,
-            "4": 11,
-            "5": 5,
-            "6": 10,
-            "7": 3,
-            "8": 100,
-            "9": 1
+            "4": 67,
+            "5": 62,
+            "6": 11,
+            "7": 100,
+            "8": 1,
+            "9": 6
           },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
           "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 33.0,
-            "3": 120.0,
-            "4": 11.0,
+            "0": 22.0,
+            "1": 33.0,
+            "2": 25.0,
+            "3": 158.0,
+            "4": 38.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 16.0,
             "8": 2.0,
-            "9": 43.0
+            "9": 9.0
           }
         },
         {
           "r": 150,
           "bids": {
-            "0": 96,
-            "1": 22,
-            "2": 4,
+            "0": 53,
+            "1": 1,
+            "2": 21,
             "3": 2,
-            "4": 2,
-            "5": 6,
-            "6": 3,
-            "7": 3,
-            "8": 100,
-            "9": 1
+            "4": 3,
+            "5": 62,
+            "6": 1,
+            "7": 45,
+            "8": 10,
+            "9": 52
           },
-          "winner": 9,
-          "winning_bid": 1,
-          "points": 1.0,
+          "winner": 3,
+          "winning_bid": 2,
+          "points": 2.0,
           "scores": {
-            "0": 31.0,
-            "1": 28.0,
-            "2": 33.0,
-            "3": 120.0,
-            "4": 11.0,
+            "0": 22.0,
+            "1": 33.0,
+            "2": 25.0,
+            "3": 160.0,
+            "4": 38.0,
             "5": 0.0,
-            "6": 28.0,
-            "7": 6.0,
+            "6": 27.0,
+            "7": 16.0,
             "8": 2.0,
-            "9": 44.0
+            "9": 9.0
           }
         }
       ]

@@ -215,9 +215,10 @@ def fit_bradley_terry_elo(
     names: list[str],
     pair_outcomes: list[tuple[str, str, float]],
     iterations: int = 200,
+    prior_strength: float = 0.5,
 ) -> dict[str, float]:
     ratings = {n: 1.0 for n in names}
-    wins: dict[str, float] = {n: 0.0 for n in names}
+    wins: dict[str, float] = {n: prior_strength for n in names}
     totals: dict[tuple[str, str], float] = defaultdict(float)
 
     for a, b, score_a in pair_outcomes:
@@ -226,6 +227,8 @@ def fit_bradley_terry_elo(
         key = (a, b) if a < b else (b, a)
         totals[key] += 1.0
 
+    n_players = len(names)
+    pair_prior = (2.0 * prior_strength) / max(1, n_players - 1)
     for _ in range(iterations):
         next_ratings: dict[str, float] = {}
         for i in names:
@@ -234,11 +237,10 @@ def fit_bradley_terry_elo(
                 if i == j:
                     continue
                 key = (i, j) if i < j else (j, i)
-                n_ij = totals.get(key, 0.0)
-                if n_ij > 0.0:
-                    denom += n_ij / (ratings[i] + ratings[j])
-            next_ratings[i] = max(1e-6, (wins[i] + 1e-3) / max(1e-6, denom))
-        geo_mean = math.exp(sum(math.log(v) for v in next_ratings.values()) / len(names))
+                n_ij = totals.get(key, 0.0) + pair_prior
+                denom += n_ij / (ratings[i] + ratings[j])
+            next_ratings[i] = max(1e-6, wins[i] / max(1e-6, denom))
+        geo_mean = math.exp(sum(math.log(v) for v in next_ratings.values()) / n_players)
         ratings = {k: v / geo_mean for k, v in next_ratings.items()}
 
     return {k: 1500.0 + 400.0 * math.log10(v) for k, v in ratings.items()}
@@ -767,13 +769,52 @@ def main() -> int:
         }
 
     overall_agg = _aggregate_pair_records(names, all_pair_records, seed=9999)
+    arena_list = list(arenas_out.values())
+    n_arenas = len(arena_list)
+    by_id_per_arena = [
+        {row["id"]: row for row in a["leaderboard"]} for a in arena_list
+    ]
+    balanced_rows: list[dict[str, object]] = []
+    for row in overall_agg["leaderboard"]:
+        mid = str(row["id"])
+        mean_elo = statistics.fmean(float(m[mid]["elo"]) for m in by_id_per_arena)
+        mean_lo = statistics.fmean(float(m[mid]["elo_lo"]) for m in by_id_per_arena)
+        mean_hi = statistics.fmean(float(m[mid]["elo_hi"]) for m in by_id_per_arena)
+        mean_wr = statistics.fmean(float(m[mid]["win_rate"]) for m in by_id_per_arena)
+        balanced_rows.append(
+            {
+                **row,
+                "elo": round(mean_elo, 1),
+                "elo_lo": round(mean_lo, 1),
+                "elo_hi": round(mean_hi, 1),
+                "win_rate": round(mean_wr, 1),
+            }
+        )
+    balanced_rows.sort(key=lambda r: (-float(r["elo"]), -float(r["mean_pts"])))
+
+    balanced_pairwise: dict[str, dict[str, dict[str, object]]] = {a: {} for a in names}
+    for a in names:
+        for b in names:
+            if a == b:
+                balanced_pairwise[a][b] = {"win_rate": None, "wdl": [0, 0, 0]}
+            else:
+                wrs = [float(ar["pairwise"][a][b]["win_rate"]) for ar in arena_list]
+                wdl_sum = [
+                    sum(int(ar["pairwise"][a][b]["wdl"][k]) for ar in arena_list) for k in range(3)
+                ]
+                balanced_pairwise[a][b] = {
+                    "win_rate": round(statistics.fmean(wrs), 1),
+                    "wdl": wdl_sum,
+                }
+
     overall_out = {
         "arena_id": "overall",
         "title": "Overall",
-        "subtitle": "Pooled Bradley-Terry Elo across 10P Arenas (M=100 & M=1000), 1v1 Matrix, and 5P Multi-Seat",
+        "subtitle": f"Equal-weighted across all {n_arenas} arenas (25% each: 10P M=100, 10P M=1000, 1v1 Matrix, 5P Multi-Seat)",
         "is_melee": False,
-        **overall_agg,
         "total_matches": total_actual_matches,
+        "leaderboard": balanced_rows,
+        "pairwise": balanced_pairwise,
     }
 
     replays_out = _build_featured_replays(bots)
