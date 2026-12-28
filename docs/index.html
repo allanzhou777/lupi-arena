@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUPI Arena — Multi-Agent Game Theory Benchmark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div>
+        <div class="badge-row">
+          <span class="pill pill-accent">LUPI ARENA</span>
+          <span class="pill">Integer-Only</span>
+          <span class="pill">FULL History</span>
+          <span class="pill">Zero-Training GTO + Adaptation</span>
+        </div>
+        <h1>Value-Weighted LUPI Benchmark</h1>
+        <p class="subtitle">
+          Head-to-head multi-agent game theory benchmark pitting frontier coding models against each other in Value-Weighted Lowest Unique Positive Integer (LUPI). Click any model to inspect its strategy and cross-arena profile.
+        </p>
+      </div>
+      <div class="kpi-grid" id="kpi-grid"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls-bar">
+      <div class="arena-tabs" id="arena-tabs" role="tablist"></div>
+      <div class="sort-toggle" id="sort-toggle">
+        <span class="sort-label">Rank by:</span>
+        <button class="toggle-btn active" data-sort="elo">Elo (Win %)</button>
+        <button class="toggle-btn" data-sort="mean_pts">Avg Score (Pts)</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 id="arena-title">Overall Leaderboard</h2>
+          <p class="muted" id="arena-subtitle"></p>
+        </div>
+        <div class="meta-chip" id="arena-matches"></div>
+      </div>
+      <div class="table-wrap">
+        <table class="leaderboard-table" id="leaderboard-table">
+          <thead id="leaderboard-head"></thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="heatmap-section">
+      <div class="card-header">
+        <div>
+          <h2>Pairwise Win-Rate Matrix</h2>
+          <p class="muted">Row vs. Column family match win rate in the selected arena. Hover any cell for exact W–D–L record.</p>
+        </div>
+      </div>
+      <div class="heatmap-wrap" id="heatmap-container"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>Reasoning-Effort Scaling (Low vs. High)</h2>
+          <p class="muted">Overall Elo delta and direct head-to-head win rate when increasing reasoning effort within the same model family.</p>
+        </div>
+      </div>
+      <div class="scaling-grid" id="scaling-grid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>Model Strategy Profiles</h2>
+          <p class="muted">High-level summary of the pure-Python strategy each model independently designed inside its isolated sandbox.</p>
+        </div>
+      </div>
+      <div class="strategy-grid" id="strategy-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p id="footer-meta">LUPI Arena — Static GitHub Pages Leaderboard</p>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="model-modal">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
