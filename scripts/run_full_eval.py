@@ -50,9 +50,10 @@ def fit_bradley_terry_elo(
     names: list[str],
     pair_outcomes: list[tuple[str, str, float]],
     iterations: int = 200,
+    prior_strength: float = 0.5,
 ) -> dict[str, float]:
     ratings = {n: 1.0 for n in names}
-    wins: dict[str, float] = {n: 0.0 for n in names}
+    wins: dict[str, float] = {n: prior_strength for n in names}
     totals: dict[tuple[str, str], float] = defaultdict(float)
 
     for a, b, score_a in pair_outcomes:
@@ -61,6 +62,8 @@ def fit_bradley_terry_elo(
         key = (a, b) if a < b else (b, a)
         totals[key] += 1.0
 
+    n_players = len(names)
+    pair_prior = (2.0 * prior_strength) / max(1, n_players - 1)
     for _ in range(iterations):
         next_ratings: dict[str, float] = {}
         for i in names:
@@ -69,11 +72,10 @@ def fit_bradley_terry_elo(
                 if i == j:
                     continue
                 key = (i, j) if i < j else (j, i)
-                n_ij = totals.get(key, 0.0)
-                if n_ij > 0.0:
-                    denom += n_ij / (ratings[i] + ratings[j])
-            next_ratings[i] = max(1e-6, (wins[i] + 1e-3) / max(1e-6, denom))
-        geo_mean = math.exp(sum(math.log(v) for v in next_ratings.values()) / len(names))
+                n_ij = totals.get(key, 0.0) + pair_prior
+                denom += n_ij / (ratings[i] + ratings[j])
+            next_ratings[i] = max(1e-6, wins[i] / max(1e-6, denom))
+        geo_mean = math.exp(sum(math.log(v) for v in next_ratings.values()) / n_players)
         ratings = {k: v / geo_mean for k, v in next_ratings.items()}
 
     return {k: 1500.0 + 400.0 * math.log10(v) for k, v in ratings.items()}

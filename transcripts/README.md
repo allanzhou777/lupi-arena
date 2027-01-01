@@ -15,5 +15,7 @@ Expected files (one per submitted bot):
 To capture a trace while running an interactive CLI session in an isolated sandbox:
 
 ```bash
-(cd /tmp/lupi-eval-<model> && script -q "/Users/allanzhou/Downloads/code repos/lupi-arena/transcripts/<model>.log" <cli-command>)
+(cd /tmp/lupi-eval-<model> && script -q "$REPO_ROOT/transcripts/<model>.log" <cli-command>)
 ```
+
+Note: raw `transcripts/*.log` files are gitignored by default to avoid committing terminal escape sequences or local machine paths.

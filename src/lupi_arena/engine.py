@@ -23,7 +23,7 @@ from lupi_arena.types import (
 SEAT_SEED_MIXER = 0x9E3779B97F4A7C15
 OPAQUE_ID_MIN = 100_000
 OPAQUE_ID_MAX = 999_999
-HARD_TIMEOUT_MULTIPLIER = 4.0
+HARD_TIMEOUT_MULTIPLIER = 8.0
 MIN_HARD_TIMEOUT_SECONDS = 0.05
 
 
@@ -205,7 +205,7 @@ def run_match(
     for idx, (pid, (family, bot_cls)) in enumerate(zip(seat_ids, ordered_specs, strict=True)):
         seat_families[pid] = family
         seat_seed = _derive_seat_seed(match_rng, idx)
-        t0 = time.perf_counter()
+        t0 = time.process_time()
         try:
             with _hard_deadline(config.init_timeout_ms):
                 instance = bot_cls(player_id=pid, config=bot_config, seed=seat_seed)
@@ -213,7 +213,7 @@ def run_match(
             bots[pid] = None
             init_errors[pid] = f"init exception: {type(exc).__name__}: {exc}"
             continue
-        elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        elapsed_ms = (time.process_time() - t0) * 1000.0
         if elapsed_ms > config.init_timeout_ms:
             bots[pid] = None
             init_errors[pid] = (
@@ -243,7 +243,7 @@ def run_match(
                 bid_elapsed_ms[pid] = 0.0
                 continue
 
-            t0 = time.perf_counter()
+            t0 = time.process_time()
             try:
                 with _hard_deadline(config.round_timeout_ms):
                     raw_bid = bot.bid(r)
@@ -251,9 +251,9 @@ def run_match(
                 forfeits[pid] = f"exception: {type(exc).__name__}: {exc}"
                 forfeit_counts[pid] += 1
                 all_bids[pid] = None
-                bid_elapsed_ms[pid] = (time.perf_counter() - t0) * 1000.0
+                bid_elapsed_ms[pid] = (time.process_time() - t0) * 1000.0
                 continue
-            elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            elapsed_ms = (time.process_time() - t0) * 1000.0
             bid_elapsed_ms[pid] = elapsed_ms
 
             if elapsed_ms > config.round_timeout_ms:
@@ -296,14 +296,14 @@ def run_match(
             if bot is None:
                 continue
             bot_view = _build_bot_round_view(full_result, pid, config.history_visibility)
-            t0 = time.perf_counter()
+            t0 = time.process_time()
             try:
                 with _hard_deadline(config.round_timeout_ms):
                     bot.on_round_end(bot_view)
             except Exception:
                 hook_errors[pid] += 1
                 continue
-            hook_ms = (time.perf_counter() - t0) * 1000.0
+            hook_ms = (time.process_time() - t0) * 1000.0
             if bid_elapsed_ms[pid] + hook_ms > config.round_timeout_ms:
                 hook_errors[pid] += 1
 

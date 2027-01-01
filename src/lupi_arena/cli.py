@@ -154,10 +154,11 @@ def main(argv: list[str] | None = None) -> int:
             payloads.append(_run_and_collect(families, cfg, args))
     else:
         game_cfg = GameConfig(
-            mode=GameMode.INTEGER,
+            mode=GameMode(args.mode),
             num_players=args.players,
             num_rounds=args.rounds,
             max_value=None if args.unbounded else args.max_value,
+            float_quantization=args.quantization,
             hide_num_players=args.hide_num_players,
             history_visibility=history_vis,
         )

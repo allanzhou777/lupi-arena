@@ -29,7 +29,9 @@ pythonpath = ["src", "."]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+extend-exclude = ["bots/*_bot.py"]
 
 [tool.ruff.lint.per-file-ignores]
 "src/lupi_arena/engine.py" = ["BLE001"]
 "src/lupi_arena/validator.py" = ["BLE001"]
+"bots/reference_bots.py" = ["RUF046", "PLR1730"]

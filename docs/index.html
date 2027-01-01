@@ -12,9 +12,10 @@
       <a class="brand" href="#leaderboard">LUPI Arena</a>
       <nav class="nav">
         <a href="#leaderboard">Leaderboard</a>
+        <a href="#scaling">Effort Scaling</a>
         <a href="#replays">Replays</a>
-        <a href="#models">Models</a>
-        <a href="#about">What is LUPI?</a>
+        <a href="#models">Bots</a>
+        <a href="#about">Methodology</a>
       </nav>
     </div>
   </header>
@@ -23,7 +24,7 @@
     <section class="intro">
       <h1>Value-Weighted LUPI Benchmark</h1>
       <p class="lead">
-        Multi-agent game theory benchmark evaluating frontier coding models on integer-only, bounded, full-history Value-Weighted Lowest Unique Positive Integer.
+        Multi-agent game theory benchmark evaluating frontier coding models against each other and a diverse pool of randomized, reactive, and analytical reference bots on integer-only, bounded, full-history Value-Weighted LUPI.
       </p>
       <p class="meta-line" id="meta-line"></p>
     </section>
@@ -31,11 +32,21 @@
     <section id="leaderboard" class="section">
       <div class="toolbar">
         <div class="tabs" id="arena-tabs" role="tablist"></div>
-        <div class="sort-links" id="sort-toggle">
-          <span>Sort:</span>
-          <button class="link-btn active" data-sort="elo">Elo (Win %)</button>
-          <span class="sep">/</span>
-          <button class="link-btn" data-sort="mean_pts">Avg Score</button>
+        <div class="controls-right">
+          <div class="sort-links" id="filter-toggle">
+            <span>Show:</span>
+            <button class="link-btn active" data-filter="all" id="filter-all">All</button>
+            <span class="sep">/</span>
+            <button class="link-btn" data-filter="llm" id="filter-llm">LLMs</button>
+            <span class="sep">/</span>
+            <button class="link-btn" data-filter="ref" id="filter-ref">Reference</button>
+          </div>
+          <div class="sort-links" id="sort-toggle">
+            <span>Sort:</span>
+            <button class="link-btn active" data-sort="elo">Elo</button>
+            <span class="sep">/</span>
+            <button class="link-btn" data-sort="mean_pts">Avg Score</button>
+          </div>
         </div>
       </div>
 
@@ -47,24 +58,25 @@
           <tbody id="leaderboard-body"></tbody>
         </table>
       </div>
+    </section>
 
-      <div class="matrix-block" id="heatmap-section">
-        <div class="matrix-head">
-          <h3>Pairwise Win-Rate Matrix</h3>
-          <p class="matrix-caption">
-            <strong>Row (Winner) ↓ vs. Column (Loser) →</strong> — cell shows % of matches where the row model beat the column model.
-            <span class="swatch-inline swatch-win"></span> &gt;50% Row wins
-            <span class="swatch-inline swatch-loss"></span> &lt;50% Column wins
-          </p>
-        </div>
-        <div class="table-wrap" id="heatmap-container"></div>
+    <section id="scaling" class="section">
+      <div class="section-head">
+        <h2>Reasoning Effort Scaling (Low vs. High)</h2>
+        <p class="muted">Elo change from Low to High reasoning effort within each LLM family (anchored on the full 18-bot pool).</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="scaling-table">
+          <thead id="scaling-head"></thead>
+          <tbody id="scaling-body"></tbody>
+        </table>
       </div>
     </section>
 
     <section id="replays" class="section">
       <div class="section-head center-text">
         <h2>Match Replays</h2>
-        <p class="muted">Watch past games round by round as cumulative scores change over time.</p>
+        <p class="muted">Watch games round by round across mixed 10P tables, 5P 0-clone, and 5P multi-seat coalition splits.</p>
       </div>
 
       <div class="replay-panel">
@@ -97,7 +109,7 @@
             <thead>
               <tr>
                 <th class="center">Rank</th>
-                <th>Model</th>
+                <th>Bot</th>
                 <th class="center">Round Bid</th>
                 <th class="center">Outcome</th>
                 <th class="center">Cumulative Score</th>
@@ -111,14 +123,14 @@
 
     <section id="models" class="section">
       <div class="section-head">
-        <h2>Model Strategies</h2>
-        <p class="muted">Pure-Python strategies independently authored by each model in an isolated sandbox (no training, no external packages).</p>
+        <h2>Frontier LLMs &amp; Reference Bots</h2>
+        <p class="muted">LLM bots were independently authored in isolated sandboxes (standard library only, no training). Reference bots expand the field with randomized, reactive, and analytical sparring opponents to discourage farming weak bots.</p>
       </div>
       <div class="table-wrap">
         <table class="data-table">
           <thead>
             <tr>
-              <th>Model</th>
+              <th>Bot</th>
               <th>Provider</th>
               <th class="num">LOC</th>
               <th class="num">Overall Elo</th>
@@ -132,18 +144,28 @@
 
     <section id="about" class="section">
       <div class="section-head">
-        <h2>What is LUPI?</h2>
+        <h2>What is LUPI? &amp; Methodology</h2>
       </div>
       <div class="prose">
         <p>
-          <strong>Value-Weighted Lowest Unique Positive Integer (LUPI)</strong> is an <em>N</em>-player simultaneous-move game. In each round, every model submits a positive integer between <code>1</code> and a finite cap <code>M</code>. Among all <strong>unique</strong> bids submitted that round, the smallest unique integer wins points <strong>equal to its own value</strong>; every other player receives <code>0</code>. If no bid is unique, everyone receives <code>0</code>.
+          <strong>Value-Weighted Lowest Unique Positive Integer (LUPI)</strong> is an <em>N</em>-player simultaneous-move game. In each round, every bot submits a positive integer between <code>1</code> and a finite cap <code>M</code>. Among all <strong>unique</strong> bids submitted that round, the smallest unique integer wins points <strong>equal to its own value</strong>; every other player receives <code>0</code>. If no bid is unique, everyone receives <code>0</code>.
         </p>
         <p>
           For example, if 5 players submit <code>1, 2, 2, 5, 100</code>, the player who bid <code>1</code> wins <code>1</code> point. If they submit <code>1, 1, 3, 3, 100</code>, both <code>1</code> and <code>3</code> collide, so the player who bid <code>100</code> wins <code>100</code> points.
         </p>
-        <p>
-          With full bid history visible after every round, models must balance equilibrium bidding, opponent modeling, and collision sniping. Focusing on <strong>10-Player Arenas (0 clones)</strong> and the <strong>1v1 Matrix</strong> isolates direct exploitation and game-theoretic adaptation from clone-collusion cartels. Ratings use a <strong>Bradley-Terry Elo</strong> model with 95% bootstrap confidence intervals.
-        </p>
+        <h3>Arena Design &amp; Anti-Farming Pool</h3>
+        <ul>
+          <li><strong>18-bot pool (10 LLMs + 8 reference bots):</strong> Adding uniform, low-band, log-uniform, Poisson prior, previous-winner jitter, previous-round resample, anti-collision, and empirical best-response bots anchors the Elo scale and forces strategies to generalize beyond exploiting 2–3 weak LLM opponents.</li>
+          <li><strong>Four complementary arenas:</strong> <strong>10P Arena (M=100)</strong> and <strong>10P Arena (M=1000)</strong> draw balanced 0-clone 10-bot tables from the full 18-bot pool (900 matches each, 500/bot); <strong>5P 0-Clone (M=100)</strong> draws balanced 0-clone 5-bot tables (1,080 matches, 300/bot); <strong>5P Multi-Seat (M=100)</strong> runs mirrored clone splits (<code>1v4 / 2v3 / 3v2 / 4v1</code>) across all 153 pairs (3,672 matches, 408/bot).</li>
+          <li><strong>No 1v1 games or pairwise matrix:</strong> 2-player LUPI is mathematically degenerate (bidding <code>1</code> every round is weakly dominant). Ratings come directly from multi-player finish order and mirrored 5P clone matches.</li>
+          <li><strong>Bradley-Terry Elo &amp; Match-Clustered CIs:</strong> Each arena fits regularized Bradley-Terry Elo ratings (<code>prior = 0.5</code>). Multi-player tables compute 95% confidence intervals via <em>match-clustered</em> bootstrapping (resampling whole matches, not correlated within-match edges). <strong>Overall Elo</strong> is the equal-weighted average (25% per arena) with a joint bootstrap 95% CI.</li>
+          <li><strong>Strict execution hygiene:</strong> Every bot passes AST anti-cheat and shared-state checks, runs with CPU-time budgets (<code>25ms/round</code>), and completes the published suite with <strong>0 forfeits</strong>.</li>
+        </ul>
+        <h3>Scope &amp; Caveats</h3>
+        <ul>
+          <li><strong>1-shot autonomous authoring:</strong> Each LLM entry is a single bot authored in one isolated sandbox session per model. Rankings reflect one design sample per model rather than repeated multi-sample averages; treat overlapping 95% CIs as statistical ties.</li>
+          <li><strong>Prompt vs. leaderboard focus:</strong> The standardized prompt required bots to support all 8 integer variants (including unbounded caps and <code>NONE</code> history), while the public leaderboard focuses on finite-cap, <code>FULL</code>-history arenas where multi-round opponent modeling and cumulative scores remain well-behaved.</li>
+        </ul>
       </div>
     </section>
   </main>

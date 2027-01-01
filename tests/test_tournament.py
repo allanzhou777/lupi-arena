@@ -126,3 +126,30 @@ def test_unbounded_integer_tournament_zero_forfeits() -> None:
     assert summary["min"].forfeit_rate == 0.0
     assert summary["uniform"].forfeit_rate == 0.0
     assert len(summarize_by_split(results)) >= 1
+
+
+def test_cli_float_mode_and_quantization(tmp_path) -> None:
+    out_file = tmp_path / "float_results.json"
+    code = cli_main(
+        [
+            "--bot",
+            "bots.baselines:MinValueBot",
+            "--bot",
+            "bots.baselines:UniformRandomBot",
+            "--mode",
+            "float",
+            "--quantization",
+            "0.5",
+            "--players",
+            "3",
+            "--rounds",
+            "5",
+            "--matches-per-split",
+            "1",
+            "--output",
+            str(out_file),
+        ]
+    )
+    assert code == 0
+    payload = json.loads(out_file.read_text(encoding="utf-8"))
+    assert payload[0]["variant"].startswith("float|")
